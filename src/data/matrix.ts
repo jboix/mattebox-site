@@ -1143,26 +1143,65 @@ export const matrix: readonly MatrixGroup[] = [
         },
       },
       {
-        label: '360° video in a VR headset',
-        feature: '360° video in a VR headset',
-        oursNote: 'A headset session through WebXR, one picture for both eyes',
+        label: 'Stereoscopic 360° video',
+        feature: 'Stereoscopic 360° video',
+        oursNote: 'Read from DASH or MP4, or set on the source',
+        cells: {
+          shaka: {
+            support: 'no',
+            note: 'Its source at v5.3.0 draws the same picture in both halves of its stereoscopic mode',
+            source:
+              'https://github.com/shaka-project/shaka-player/blob/v5.3.0/ui/vr_webgl.js#L543-L556',
+          },
+          videojs: { support: 'unstated' },
+          bitmovin: {
+            support: 'yes',
+            note: "A content type of sbs or tab, set in the source's config",
+            source: 'https://cdn.bitmovin.com/player/web/8/docs/enums/VR.VRContentType.html',
+          },
+          theoplayer: {
+            support: 'yes',
+            note: "Side by side or top and bottom, set in the source's config",
+            source:
+              'https://optiview.dolby.com/docs/theoplayer/v11/api-reference/web/types/VRStereoMode.html',
+          },
+        },
+      },
+      {
+        label: '360° video in a WebXR headset',
+        feature: '360° video in a WebXR headset',
+        cells: {
+          shaka: {
+            support: 'no',
+            note: 'Its source at v5.3.0 asks for no WebXR session',
+            source: 'https://github.com/shaka-project/shaka-player/blob/v5.3.0/ui/vr_manager.js',
+          },
+          videojs: { support: 'unstated' },
+          bitmovin: { support: 'unstated' },
+          theoplayer: { support: 'unstated' },
+        },
+      },
+      {
+        label: '360° video split in two for a phone in a viewer',
+        feature: '360° video split in two for a phone in a viewer',
+        oursNote: 'Where the page turns it on. Not on an iPhone',
         cells: {
           shaka: {
             support: 'yes',
-            note: 'A stereoscopic mode, where each eye gets half of the screen. Its VR docs state no WebXR session',
+            note: 'A stereoscopic mode, where each eye gets half of the screen',
             source:
               'https://github.com/shaka-project/shaka-player/blob/v5.3.0/docs/tutorials/ui-customization.md#L84-L85',
           },
           videojs: { support: 'unstated' },
           bitmovin: {
             support: 'yes',
-            note: 'A stereo mode, with the config of a Cardboard device. Its VR API states no WebXR session',
+            note: 'A stereo mode, with the config of a Cardboard device',
             source:
               'https://cdn.bitmovin.com/player/web/8/docs/interfaces/VR.VRConfig.html#cardboard',
           },
           theoplayer: {
             support: 'yes',
-            note: 'A stereo mode. Its VR API states no WebXR session',
+            note: 'A stereo mode',
             source:
               'https://optiview.dolby.com/docs/theoplayer/v11/api-reference/web/interfaces/VR.html#stereo',
           },

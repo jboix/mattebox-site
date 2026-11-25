@@ -546,15 +546,27 @@ export const featureGroups: readonly FeatureGroup[] = [
       { name: 'Playback speed menu', by: player, doc: ['player', 'the-element', 'The elements'] },
       {
         name: '360° video',
-        note: 'Equirectangular and 180°, turned by a drag, the wheel, a game controller or the device',
+        note: 'Equirectangular and 180°, turned by a drag, the W, A, S and D keys, a game controller or the device',
         by: ['360', ...engine],
         doc: ['360', '360-video', 'The element'],
       },
       {
-        name: '360° video in a VR headset',
-        note: 'A button shows the view in the headset, through WebXR, and the viewer looks around with their head',
+        name: 'Stereoscopic 360° video',
+        note: 'A frame that holds a picture for each eye, top and bottom or side by side. Each eye gets its own in a headset and on the split screen',
+        by: ['360', ...engine],
+        doc: ['360', '360-video', 'Frame packing'],
+      },
+      {
+        name: '360° video in a WebXR headset',
+        note: 'A button shows the view in the headset, and the viewer looks around with their head',
         by: ['360'],
-        doc: ['360', '360-video', 'Headsets'],
+        doc: ['360', '360-video', 'WebXR'],
+      },
+      {
+        name: '360° video split in two for a phone in a viewer',
+        note: 'One half of the screen for each eye, where the page turns it on. Not on an iPhone',
+        by: ['360'],
+        doc: ['360', '360-video', 'The split screen'],
       },
       {
         name: 'Headless core',
