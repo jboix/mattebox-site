@@ -172,6 +172,18 @@ export const books: readonly Book[] = [
     chapters: guide(playerGuide, ['15-live-captions']),
   },
   {
+    id: 'transcript',
+    name: 'Transcript',
+    packageName: '@mattebox/player-transcript',
+    summary:
+      'The subtitles of a programme as a list of lines with a search, in a panel over the player.',
+    group: 'Player',
+    repository: 'mattebox-player',
+    tagPrefix: '@mattebox/player-transcript-v',
+    manifest: 'packages/transcript/package.json',
+    chapters: guide(playerGuide, ['17-transcript']),
+  },
+  {
     id: '360',
     name: '360° video',
     packageName: '@mattebox/player-360',

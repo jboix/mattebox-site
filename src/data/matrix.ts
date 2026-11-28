@@ -488,6 +488,17 @@ export const matrix: readonly MatrixGroup[] = [
         },
       },
       {
+        label: 'Transcript with a search',
+        feature: 'Transcript with a search',
+        oursNote: 'On demand, from subtitles with segments of their own',
+        cells: {
+          shaka: { support: 'unstated' },
+          videojs: { support: 'unstated' },
+          bitmovin: { support: 'unstated' },
+          theoplayer: { support: 'unstated' },
+        },
+      },
+      {
         label: 'Localized track names',
         feature: 'Localized track names',
         cells: {

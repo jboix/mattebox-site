@@ -304,6 +304,18 @@ export const featureGroups: readonly FeatureGroup[] = [
         doc: ['live-captions', 'live-captions', 'The element'],
       },
       {
+        name: 'Transcript with a search',
+        note: 'The subtitles as a list of lines. A press on a line seeks to it, and the matches of a search are marked on the seek bar',
+        by: ['transcript', ...engine],
+        doc: ['transcript', 'transcript', 'The panel'],
+      },
+      {
+        name: 'Transcript search of your own',
+        note: 'A function of your page answers the search, from your server',
+        by: ['transcript'],
+        doc: ['transcript', 'transcript', 'A search of your own'],
+      },
+      {
         name: 'Subtitle size and background',
         note: 'Set by the viewer in the subtitles menu',
         by: player,
