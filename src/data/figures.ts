@@ -37,6 +37,15 @@ export const figures: readonly Figure[] = [
     alt: 'The quality menu open over the picture, listing Auto and five renditions.',
     caption: 'A menu opens over the picture and never leaves it.',
   },
+  // The heading was renamed after player 0.17: each name has an entry, for the versions that have it.
+  {
+    book: 'player',
+    chapter: 'the-element',
+    after: 'Custom controls',
+    file: 'player-menu.jpg',
+    alt: 'The quality menu open over the picture, listing Auto and five renditions.',
+    caption: 'A menu opens over the picture and never leaves it.',
+  },
   {
     book: 'player',
     chapter: 'the-element',
@@ -45,10 +54,28 @@ export const figures: readonly Figure[] = [
     alt: 'The player on a phone: the title at the top, one time readout, and fewer controls.',
     caption: 'The compact tier, on a phone held upright.',
   },
+  // Renamed after player 0.17 too.
+  {
+    book: 'player',
+    chapter: 'the-element',
+    after: 'Layout tiers: compact, regular, wide',
+    file: 'player-compact.jpg',
+    alt: 'The player on a phone: the title at the top, one time readout, and fewer controls.',
+    caption: 'The compact tier, on a phone held upright.',
+  },
   {
     book: 'playlist',
     chapter: 'playlist',
     after: 'The list',
+    file: 'playlist.jpg',
+    alt: 'The playlist over the right of the picture, with artwork, titles and lengths.',
+    caption: 'The list a viewer opens from the bar.',
+  },
+  // Renamed after playlist's last release too.
+  {
+    book: 'playlist',
+    chapter: 'playlist',
+    after: 'The list panel',
     file: 'playlist.jpg',
     alt: 'The playlist over the right of the picture, with artwork, titles and lengths.',
     caption: 'The list a viewer opens from the bar.',

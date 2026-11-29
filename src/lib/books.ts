@@ -184,6 +184,18 @@ export const books: readonly Book[] = [
     chapters: guide(playerGuide, ['17-transcript']),
   },
   {
+    id: 'subtitle-translation',
+    name: 'Subtitle translation',
+    packageName: '@mattebox/player-subtitle-translation',
+    summary:
+      'The subtitles in a language the stream lacks, translated by the browser on the device.',
+    group: 'Player',
+    repository: 'mattebox-player',
+    tagPrefix: '@mattebox/player-subtitle-translation-v',
+    manifest: 'packages/subtitle-translation/package.json',
+    chapters: guide(playerGuide, ['18-subtitle-translation']),
+  },
+  {
     id: '360',
     name: '360° video',
     packageName: '@mattebox/player-360',

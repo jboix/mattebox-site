@@ -488,6 +488,22 @@ export const matrix: readonly MatrixGroup[] = [
         },
       },
       {
+        label: 'Subtitle translation',
+        feature: 'Subtitle translation',
+        oursNote: 'In Chrome and Edge on a desktop',
+        cells: {
+          shaka: {
+            support: 'partial',
+            note: "Of the captions it writes from speech, not of the stream's subtitles",
+            source:
+              'https://github.com/shaka-project/shaka-player/blob/v5.3.0/docs/tutorials/accessibility.md#L43-L51',
+          },
+          videojs: { support: 'unstated' },
+          bitmovin: { support: 'unstated' },
+          theoplayer: { support: 'unstated' },
+        },
+      },
+      {
         label: 'Transcript with a search',
         feature: 'Transcript with a search',
         oursNote: 'On demand, from subtitles with segments of their own',
