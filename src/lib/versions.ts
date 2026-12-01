@@ -120,3 +120,23 @@ export function bookVersions(
   };
   return [next, ...released];
 }
+
+/**
+ * The version of a book that a link from a released page of another book goes to. A released
+ * page keeps the heading it was written against, and the other book renames headings between
+ * releases. The order is the latest release, then the unreleased version, then the older
+ * releases from the newest.
+ *
+ * @param versions - The book's versions, `next` first, then the releases from the newest.
+ * @param has - Whether a version has what the link points at.
+ * @returns The first version that has it, or nothing when none does.
+ */
+export function versionWith<Version extends BookVersion>(
+  versions: readonly Version[],
+  has: (version: Version) => boolean,
+): Version | undefined {
+  const latest = versions.filter((version) => version.latest);
+  const next = versions.filter((version) => version.next && !version.latest);
+  const older = versions.filter((version) => !version.latest && !version.next);
+  return [...latest, ...next, ...older].find(has);
+}

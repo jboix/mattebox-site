@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { bookVersions, pickReleases } from './versions.ts';
+import { bookVersions, pickReleases, versionWith } from './versions.ts';
 
 describe('pickReleases', () => {
   const tags = [
@@ -49,5 +49,37 @@ describe('bookVersions', () => {
   test('gives the home to next while the book has no release', () => {
     const [next] = bookVersions('playlist', [], '0.0.0');
     expect(next).toMatchObject({ id: 'next', path: 'docs/playlist/', latest: true, next: true });
+  });
+});
+
+describe('versionWith', () => {
+  const versions = bookVersions(
+    'player',
+    pickReleases(['v0.17.0', 'v0.18.0', 'v0.19.0'], 'v'),
+    '0.19.0',
+  );
+  const having =
+    (...ids: readonly string[]) =>
+    (version: { readonly id: string }) =>
+      ids.includes(version.id);
+
+  test('takes the latest release when it has the section', () => {
+    expect(versionWith(versions, having('next', 'v0.19', 'v0.18'))?.id).toBe('v0.19');
+  });
+
+  test('takes the unreleased version for a section added since the latest release', () => {
+    expect(versionWith(versions, having('next', 'v0.17'))?.id).toBe('next');
+  });
+
+  test('takes the newest older release for a section renamed since', () => {
+    expect(versionWith(versions, having('v0.17', 'v0.18'))?.id).toBe('v0.18');
+  });
+
+  test('finds nothing when no version has the section', () => {
+    expect(versionWith(versions, having())).toBeUndefined();
+  });
+
+  test('takes next for a book with no release', () => {
+    expect(versionWith(bookVersions('playlist', [], '0.0.0'), having('next'))?.id).toBe('next');
   });
 });

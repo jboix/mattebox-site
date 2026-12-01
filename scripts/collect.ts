@@ -33,7 +33,7 @@ import {
 } from '../src/lib/markdown.ts';
 import { parseSizeChart } from '../src/lib/size-chart.ts';
 import { joinBase } from '../src/lib/url.ts';
-import { type BookVersion, bookVersions, pickReleases } from '../src/lib/versions.ts';
+import { type BookVersion, bookVersions, pickReleases, versionWith } from '../src/lib/versions.ts';
 
 const root = new URL('../', import.meta.url).pathname;
 const output = join(root, '.docs');
@@ -144,17 +144,84 @@ function assetOf(place: Place, path: string): string | undefined {
 }
 
 /**
- * Where another book's pages are, seen from a page: its main branch from a page of a main
- * branch, since both describe what is not released yet, and its latest release otherwise.
+ * The text of a chapter at a ref.
+ *
+ * @param repository - The repository's folder.
+ * @param ref - The tag or branch.
+ * @param chapter - The chapter.
+ * @returns The chapter's title and body, or nothing when the ref lacks the chapter.
+ */
+function chapterAt(
+  repository: string,
+  ref: string,
+  chapter: Chapter,
+): { readonly title: string; readonly body: string } | undefined {
+  const bytes = fileAt(repository, ref, chapter.source);
+  if (bytes === undefined) return undefined;
+  const text = new TextDecoder().decode(bytes);
+  const whole = splitTitle(text, chapter.title ?? chapter.slug);
+  const body = chapter.section === undefined ? whole.body : sectionOf(text, chapter.section);
+  return body === undefined ? undefined : { title: chapter.title ?? whole.title, body };
+}
+
+/** The heading ids already read, by repository, ref and chapter. */
+const idsRead = new Map<string, ReadonlySet<string> | undefined>();
+
+/**
+ * The ids of a chapter's headings at a ref.
+ *
+ * @param repository - The repository's folder.
+ * @param ref - The tag or branch.
+ * @param chapter - The chapter.
+ * @returns The ids, or nothing when the ref lacks the chapter.
+ */
+function idsAt(repository: string, ref: string, chapter: Chapter): ReadonlySet<string> | undefined {
+  const key = [repository, ref, chapter.source, chapter.section ?? ''].join('\n');
+  if (!idsRead.has(key)) {
+    const read = chapterAt(repository, ref, chapter);
+    idsRead.set(key, read === undefined ? undefined : headingIds(read.body));
+  }
+  return idsRead.get(key);
+}
+
+/** A page of the site, and whether the link's anchor is in it. */
+interface Page {
+  readonly path: string;
+  readonly anchored: boolean;
+}
+
+/**
+ * The page of another book's chapter, seen from a page.
+ *
+ * - From a page of a main branch it is the other book's main branch, since both describe what
+ *   is not released yet. The anchor stays as written: a guide on main can still be corrected,
+ *   and the link check reports an anchor that is missing.
+ * - From a released page it is the version {@link versionWith} picks. A release's text does not
+ *   change, so when the other book no longer has the heading in any version, the link goes to
+ *   the chapter without the anchor.
  *
  * @param place - Where the link is.
- * @param book - The other book.
- * @returns The folder of that book's pages.
+ * @param book - The other book, in the same repository.
+ * @param chapter - The chapter the link points at.
+ * @param id - The id of the heading the link points at, empty for none.
+ * @returns The page.
  */
-function homeIn(place: Place, book: Book): string {
+function pageIn(place: Place, book: Book, chapter: Chapter, id: string): Page {
   const versions = place.all.get(book.id) ?? [];
-  const wanted = versions.find((each) => (place.version.next ? each.next : each.latest));
-  return (wanted ?? versions.find((each) => each.latest))?.path ?? `docs/${book.id}/`;
+  const latest = versions.find((each) => each.latest);
+  const pageAt = (version: BookVersion | undefined) =>
+    `${version?.path ?? `docs/${book.id}/`}${chapter.slug}/`;
+  if (place.version.next) {
+    return { path: pageAt(versions.find((each) => each.next) ?? latest), anchored: true };
+  }
+  const idsIn = (version: BookVersion) => idsAt(place.repository, version.ref, chapter);
+  const withChapter = versionWith(versions, (each) => idsIn(each) !== undefined);
+  if (id === '') return { path: pageAt(withChapter ?? latest), anchored: true };
+  const withHeading = versionWith(versions, (each) => idsIn(each)?.has(id) ?? false);
+  return {
+    path: pageAt(withHeading ?? withChapter ?? latest),
+    anchored: withHeading !== undefined,
+  };
 }
 
 /**
@@ -162,17 +229,18 @@ function homeIn(place: Place, book: Book): string {
  *
  * @param place - Where the link is.
  * @param path - The file's path in the repository.
- * @returns The page's path inside the site, or nothing for a file the site does not publish.
+ * @param id - The id of the heading the link points at, empty for none.
+ * @returns The page, or nothing for a file the site does not publish.
  */
-function pageOf(place: Place, path: string): string | undefined {
+function pageOf(place: Place, path: string, id: string): Page | undefined {
   const inBook = (book: Book) =>
     book.chapters.find((each) => each.source === path && !each.section);
   const own = inBook(place.book);
-  if (own !== undefined) return `${place.version.path}${own.slug}/`;
+  if (own !== undefined) return { path: `${place.version.path}${own.slug}/`, anchored: true };
   for (const book of books) {
     if (book.repository !== place.book.repository) continue;
     const chapter = inBook(book);
-    if (chapter !== undefined) return `${homeIn(place, book)}${chapter.slug}/`;
+    if (chapter !== undefined) return pageIn(place, book, chapter, id);
   }
   return undefined;
 }
@@ -206,8 +274,10 @@ function rewrite(place: Place, url: string, image: boolean): Rewritten {
     if (asset !== undefined)
       return className === undefined ? { url: asset } : { url: asset, className };
   }
-  const page = pageOf(place, path);
-  if (page !== undefined) return { url: `${joinBase(base, page)}${anchor}` };
+  const page = pageOf(place, path, anchor.slice(1));
+  if (page !== undefined) {
+    return { url: `${joinBase(base, page.path)}${page.anchored ? anchor : ''}` };
+  }
   return { url: `${githubUrl(place.book.repository, place.version.ref, path)}${anchor}` };
 }
 
@@ -237,13 +307,9 @@ function figuresOf(book: Book, chapter: Chapter): Insert[] {
  */
 function writeChapter(place: Omit<Place, 'ids'>, order: number): ManifestChapter | undefined {
   const { book, version, chapter } = place;
-  const bytes = fileAt(place.repository, version.ref, chapter.source);
-  if (bytes === undefined) return undefined;
-  const text = new TextDecoder().decode(bytes);
-  const whole = splitTitle(text, chapter.title ?? chapter.slug);
-  const body = chapter.section === undefined ? whole.body : sectionOf(text, chapter.section);
-  if (body === undefined) return undefined;
-  const title = chapter.title ?? whole.title;
+  const read = chapterAt(place.repository, version.ref, chapter);
+  if (read === undefined) return undefined;
+  const { title, body } = read;
   const full = { ...place, ids: headingIds(body) };
   const front = {
     title,
