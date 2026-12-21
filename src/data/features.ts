@@ -859,6 +859,61 @@ export const featureGroups: readonly FeatureGroup[] = [
     ],
   },
   {
+    id: 'videojs',
+    title: 'In Video.js',
+    summary: 'The engine as the media of a Video.js 10 player. You keep your player and its skin.',
+    features: [
+      {
+        name: 'Media element for Video.js 10',
+        note: '<mattebox-video> goes where Video.js takes a <video>, and the controls of the skin drive the engine',
+        by: ['videojs', ...engine],
+        doc: ['videojs', 'html', 'Add the player'],
+      },
+      {
+        name: 'Media component for React',
+        note: 'MatteboxVideo in the player of @videojs/react, under StrictMode and with server rendering',
+        by: ['videojs'],
+        doc: ['videojs', 'react', 'Render the component'],
+      },
+      {
+        name: 'An engine preset per import',
+        note: 'The import names the preset, and your bundle gets its stages and no others',
+        by: ['videojs', ...engine],
+        doc: ['videojs', 'stages', 'Presets'],
+      },
+      {
+        name: 'Quality, audio and captions menus of the Video.js skin',
+        note: 'They list what the stream has, and a pick selects it in the engine',
+        by: ['videojs'],
+        doc: ['videojs', 'what-videojs-receives'],
+      },
+      {
+        name: 'Live streams in the live player of Video.js',
+        note: 'The live button seeks to the edge the engine plays at',
+        by: ['videojs'],
+        doc: ['videojs', 'what-videojs-receives', 'The live player of Video.js'],
+      },
+      {
+        name: 'DRM license servers in the shape Video.js uses',
+        note: 'One per key system, on the source',
+        by: ['videojs', ...engine],
+        doc: ['videojs', 'sources-and-drm', 'DRM'],
+      },
+      {
+        name: 'Chapters and scrub images in the Video.js time slider',
+        note: 'From the manifest or from a file you name',
+        by: ['videojs', ...engine],
+        doc: ['videojs', 'chapters-and-scrub-images', 'From the manifest'],
+      },
+      {
+        name: 'Audio player of Video.js',
+        note: '<mattebox-audio> and MatteboxAudio, for a stream without video',
+        by: ['videojs'],
+        doc: ['videojs', 'audio', 'In HTML'],
+      },
+    ],
+  },
+  {
     id: 'diagnostics',
     title: 'Diagnostics',
     summary: 'See what the player did, and send it to someone who can read it.',

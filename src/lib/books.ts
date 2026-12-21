@@ -5,7 +5,11 @@
  */
 
 /** A repository the docs are read from. */
-export type RepositoryName = 'mattebox' | 'mattebox-player' | 'mattebox-receiver';
+export type RepositoryName =
+  | 'mattebox'
+  | 'mattebox-player'
+  | 'mattebox-receiver'
+  | 'mattebox-videojs-adapter';
 
 /** One chapter of a book. */
 export interface Chapter {
@@ -23,7 +27,7 @@ export interface Chapter {
 }
 
 /** A group of books on the docs home. */
-type BookGroup = 'Engine' | 'Player' | 'Casting';
+type BookGroup = 'Engine' | 'Player' | 'Casting' | 'Other players';
 
 /** One deliverable's docs. */
 export interface Book {
@@ -257,6 +261,29 @@ export const books: readonly Book[] = [
     tagPrefix: '@mattebox/cast-receiver-v',
     manifest: 'packages/cast-receiver/package.json',
     chapters: guide('docs/guide', ['01-getting-started', '02-loads', '03-deployment']),
+  },
+  {
+    id: 'videojs',
+    name: 'Video.js adapter',
+    packageName: '@mattebox/videojs',
+    summary:
+      'A media element for HTML and a media component for React that play HLS and DASH in Video.js 10 through the engine.',
+    group: 'Other players',
+    repository: 'mattebox-videojs-adapter',
+    tagPrefix: 'v',
+    manifest: 'package.json',
+    chapters: guide('docs/guide', [
+      '01-html',
+      '02-react',
+      '03-stages',
+      '04-sources-and-drm',
+      '05-what-videojs-receives',
+      '06-chapters-and-scrub-images',
+      '07-engine-features',
+      '08-limits',
+      '09-live-seek-bar',
+      '10-audio',
+    ]),
   },
 ];
 

@@ -16,6 +16,7 @@ export const repositories = {
   player: `${github}/mattebox-player`,
   receiver: `${github}/mattebox-receiver`,
   editor: `${github}/mattebox-player-editor`,
+  videojs: `${github}/mattebox-videojs-adapter`,
   site: `${github}/mattebox-site`,
 } as const;
 
