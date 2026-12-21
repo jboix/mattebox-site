@@ -199,6 +199,18 @@ export const featureGroups: readonly FeatureGroup[] = [
       },
       { name: 'Quality menu', by: player, doc: ['player', 'the-element', 'Control elements'] },
       {
+        name: 'Rendition marks in the quality menu',
+        note: 'HD, 4K, 8K, the frame rate, HDR and Dolby Vision beside each rendition, read from the stream',
+        by: player,
+        doc: ['player', 'the-element', 'Quality names'],
+      },
+      {
+        name: 'Data saver',
+        note: 'Three levels in the quality menu. Each is a cap on the bitrate that you set, and shows the data an hour takes',
+        by: player,
+        doc: ['player', 'the-element', 'Data saver: the saver attribute'],
+      },
+      {
         name: 'Video menu',
         note: 'The versions in the manifest, and versions at their own URLs',
         by: player,
@@ -320,6 +332,12 @@ export const featureGroups: readonly FeatureGroup[] = [
         note: 'A function of your page answers the search, from your server',
         by: ['transcript'],
         doc: ['transcript', 'transcript', 'Custom search: the search property'],
+      },
+      {
+        name: 'Text of your own over the picture',
+        note: 'An element of your page gives the lines. The player draws them in the size and the background the viewer chose for the subtitles',
+        by: player,
+        doc: ['player', 'the-element', 'Text over the picture: player.captions'],
       },
       {
         name: 'Subtitle size and background',
@@ -558,6 +576,18 @@ export const featureGroups: readonly FeatureGroup[] = [
         note: 'An element inside a menu adds items, lists and links to it',
         by: player,
         doc: ['player', 'the-element', 'Add items to a menu: menuAddition()'],
+      },
+      {
+        name: 'Settings menu',
+        note: 'One button for several menus. Each menu inside is a row that opens its page',
+        by: player,
+        doc: ['player', 'the-element', 'Settings menu: mbx-settings-menu'],
+      },
+      {
+        name: 'Controls outside the player',
+        note: 'A button, a seek bar, a menu or a panel anywhere in the page names its player with a for attribute',
+        by: player,
+        doc: ['player', 'the-element', 'Controls outside the player: the for attribute'],
       },
       {
         name: 'Layouts by player width',
