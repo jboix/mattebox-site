@@ -66,9 +66,10 @@ function linksOf(file: string, text: string): FoundLink[] {
  */
 function sitePath(link: FoundLink): string | undefined {
   const url = link.url.replaceAll('&amp;', '&');
-  // The host also serves the project's other pages, the demos: only what is under the base is
-  // this site's.
-  if (url.startsWith(`${site}${base}`) && base !== '/') return url.slice(site.length);
+  // A link that names this site in full is checked like a relative one: a chapter of one
+  // repository links a chapter of another this way. With a base, the host also serves the
+  // project's other pages, the demos: only what is under the base is this site's.
+  if (url.startsWith(`${site}${base}`)) return url.slice(site.length);
   if (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) return undefined;
   return (
     new URL(url, `https://host${servedPath(link.file)}`).pathname + new URL(url, 'https://h').hash
