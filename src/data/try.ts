@@ -62,6 +62,13 @@ export const tryables: readonly Tryable[] = [
     book: '360',
   },
   {
+    name: 'TV demo',
+    what: 'The player on a TV screen with a remote control beside it. Press the remote or the arrow keys to move the focus, and copy the markup the page writes for you.',
+    href: hosted.tv,
+    source: repositories.player,
+    book: 'tv',
+  },
+  {
     name: 'Cast receiver',
     what: "The receiver page a Chromecast loads, running under Google's real receiver framework in a desktop browser.",
     href: hosted.receiver,

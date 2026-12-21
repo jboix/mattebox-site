@@ -27,6 +27,7 @@ export const hosted = {
   reels: 'https://demo.mattebox.ch/reels.html',
   ads: 'https://demo.mattebox.ch/ads.html',
   view360: 'https://demo.mattebox.ch/360.html',
+  tv: 'https://demo.mattebox.ch/tv.html',
   editor: 'https://editor.mattebox.ch/',
   receiver: 'https://cast.mattebox.ch/',
 } as const;
