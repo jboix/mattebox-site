@@ -32,9 +32,9 @@
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
-    "@mattebox/player": "^0.20.0",
+    "@mattebox/player": "^0.21.1",
     "astro": "^7.4.14",
-    "mattebox": "^0.21.4"
+    "mattebox": "^0.21.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
