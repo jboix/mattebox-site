@@ -6,10 +6,7 @@
 
 /** A repository the docs are read from. */
 export type RepositoryName =
-  | 'mattebox'
-  | 'mattebox-player'
-  | 'mattebox-receiver'
-  | 'mattebox-videojs-adapter';
+  'mattebox' | 'mattebox-player' | 'mattebox-receiver' | 'mattebox-videojs-adapter';
 
 /** One chapter of a book. */
 export interface Chapter {
