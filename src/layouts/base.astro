@@ -34,9 +34,12 @@ interface Props {
   servedAt?: string;
   /** The site path of the page that stands for this one, such as the latest release's doc. */
   canonicalPath?: string;
+  /** The site path of the page's Markdown, for a tool that reads text. */
+  markdownPath?: string;
 }
 
-const { title, tagline, description, type, current, servedAt, canonicalPath } = Astro.props;
+const { title, tagline, description, type, current, servedAt, canonicalPath, markdownPath } =
+  Astro.props;
 ---
 
 <!doctype html>
@@ -66,6 +69,11 @@ const { title, tagline, description, type, current, servedAt, canonicalPath } = 
       {...servedAt === undefined ? {} : { servedAt }}
       {...canonicalPath === undefined ? {} : { canonicalPath }}
     />
+    {
+      markdownPath !== undefined && (
+        <link rel="alternate" type="text/markdown" href={link(markdownPath)} />
+      )
+    }
     <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />

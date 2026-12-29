@@ -51,7 +51,6 @@ const chapters = await Promise.all(
       version={version}
       slug={entry.data.chapter}
       title={entry.data.title}
-      description={entry.data.description}
       source={entry.data.source}
       headings={rendered.headings}
     >
@@ -62,7 +61,6 @@ const chapters = await Promise.all(
       book={book}
       version={version}
       title={`${book.name} docs`}
-      description={`${book.summary} The docs of ${book.packageName}.`}
     >
       <p>{book.summary}</p>
       <pre><code>npm install {book.packageName}</code></pre>

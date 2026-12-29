@@ -1,7 +1,9 @@
 ---
 /**
- * The footer: the site's pages, what a reader can try, the repositories, and the licence.
+ * The footer: the docs, what a reader can try, the guides, the repositories, and the licence.
  */
+
+import { guides } from '../data/guides.ts';
 import { collectedBooks, latestOf } from '../lib/docs.ts';
 import { hosted, repositories } from '../lib/site.ts';
 import { link } from '../lib/url.ts';
@@ -33,6 +35,12 @@ const books = collectedBooks();
         <li><a href={link('try/')}>All of them</a></li>
       </ul>
     </nav>
+    <nav aria-label="Guides">
+      <h2>Guides</h2>
+      <ul>
+        {guides.map((guide) => <li><a href={link(guide.path)}>{guide.name}</a></li>)}
+      </ul>
+    </nav>
     <nav aria-label="Source">
       <h2>Source</h2>
       <ul>
@@ -58,7 +66,7 @@ const books = collectedBooks();
 
   .columns {
     display: grid;
-    grid-template-columns: 1.6fr repeat(3, 1fr);
+    grid-template-columns: 1.4fr repeat(4, 1fr);
     gap: 32px;
   }
 

@@ -81,7 +81,16 @@ The addresses say where a page is:
 | `/docs/player/v0.7/the-element/` | An older release               |
 | `/docs/player/next/the-element/` | The main branch                |
 
-To add a chapter or a book, edit `src/lib/books.ts`.
+To add a chapter or a book, edit `src/lib/books.ts`, and give the page a title
+and a description for search results in `src/data/search.ts`.
+
+## Text for coding assistants
+
+- `/llms.txt` says which package to install, with code, and lists the chapters.
+- `/llms-full.txt` holds every chapter of the latest releases.
+- A chapter's address with `.md` in place of the last slash is its Markdown.
+
+The build writes all three from the same docs as the pages.
 
 ## The screenshots
 

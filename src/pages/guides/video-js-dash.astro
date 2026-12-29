@@ -1,0 +1,133 @@
+---
+/** DASH, low latency and DRM in Video.js 10, through the adapter. */
+import CodeBlock from '../../components/code-block.astro';
+import Guide from '../../layouts/guide.astro';
+import { link } from '../../lib/url.ts';
+
+const install = 'npm install @mattebox/videojs mattebox @videojs/html@~10.9.0';
+const html = `<script type="module">
+  import '@videojs/html/video/player';
+  import '@videojs/html/video/skin';
+  import '@mattebox/videojs/html/dual';
+</script>
+
+<video-player>
+  <video-skin>
+    <mattebox-video src="https://example.com/manifest.mpd" playsinline></mattebox-video>
+  </video-skin>
+</video-player>`;
+const react = `import '@videojs/react/video/skin.css';
+import { MatteboxVideo } from '@mattebox/videojs/react/dual';
+import { VideoPlayer, VideoSkin } from '@videojs/react/video';
+
+export const Player = () => (
+  <VideoPlayer>
+    <VideoSkin>
+      <MatteboxVideo src="https://example.com/manifest.mpd" playsInline />
+    </VideoSkin>
+  </VideoPlayer>
+);`;
+const drm = `import '@mattebox/videojs/html/dual-drm';
+
+const media = document.querySelector('mattebox-video');
+media.source = {
+  src: 'https://example.com/protected/manifest.mpd',
+  drm: {
+    'com.widevine.alpha': { licenseUrl: 'https://license.example.com/widevine' },
+    'com.microsoft.playready': { licenseUrl: 'https://license.example.com/playready' },
+  },
+};`;
+const presets = [
+  ['dash', 'DASH'],
+  ['dual', 'HLS and DASH'],
+  ['dual-ts', 'HLS and DASH, with MPEG-TS segments in HLS'],
+  ['dual-drm', 'HLS and DASH, with Widevine, PlayReady and FairPlay'],
+  ['dual-ll', 'Low-latency HLS and low-latency DASH'],
+  ['full', 'All of the above, with thumbnails, chapters and more'],
+] as const;
+---
+
+<Guide
+  title="Play DASH in Video.js 10, with HLS and DRM"
+  description="Play MPEG-DASH, HLS, low-latency streams and DRM in Video.js 10 with one media element, in HTML and in React. With the code to copy."
+  heading="DASH in Video.js 10"
+  lede="Video.js 10 plays a stream through a media element. @mattebox/videojs is one that plays DASH and HLS with the same element, in HTML and in React."
+>
+  <h2 id="options">The options in Video.js 10</h2>
+  <ul>
+    <li>
+      The engine of Video.js 10 itself, SPF, plays{' '}
+      <a
+        href="https://github.com/videojs/video.js/blob/main/packages/spf/src/playback/engines/hls-video.ts"
+        >HLS with fMP4 segments</a
+      >. It does not play DASH.
+    </li>
+    <li>
+      Video.js 10 has a separate <a
+        href="https://github.com/videojs/video.js/tree/main/packages/adapters/dash-video"
+        >media element for DASH</a
+      >, built on dash.js.
+    </li>
+    <li>
+      <code>@mattebox/videojs</code> plays both protocols through the Mattebox engine. The rest of
+      this page uses it.
+    </li>
+  </ul>
+
+  <h2 id="html">In HTML</h2>
+  <CodeBlock code={install} lang="sh" />
+  <CodeBlock code={html} lang="html" />
+
+  <h2 id="react">In React</h2>
+  <p>Install <code>@videojs/react@~10.9.0</code> in place of <code>@videojs/html</code>.</p>
+  <CodeBlock code={react} lang="tsx" />
+  <p>
+    The quality, audio and captions menus of the skin list what the stream has. See{' '}
+    <a href={link('docs/videojs/what-videojs-receives/')}>what Video.js receives</a>.
+  </p>
+
+  <h2 id="presets">Choose what it plays</h2>
+  <p>The last part of the import is a preset. It decides what your bundle holds.</p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Preset</th>
+        <th scope="col">Plays</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        presets.map(([name, what]) => (
+          <tr>
+            <td>
+              <code>{name}</code>
+            </td>
+            <td>{what}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>
+    <a href={link('docs/videojs/stages/')}>Declaring stages</a> lists every preset and shows how to
+    choose the parts yourself.
+  </p>
+
+  <h2 id="drm">DASH with DRM</h2>
+  <p>Import a <code>-drm</code> preset and give the source a license server per key system.</p>
+  <CodeBlock code={drm} lang="js" />
+
+  <h2 id="limits">What it does not do</h2>
+  <ul>
+    <li>AirPlay does not hand the stream to an Apple TV.</li>
+    <li>Cast does not hand the stream to a Chromecast.</li>
+    <li>It works with Video.js 10.9. It is not a plugin for Video.js 8.</li>
+  </ul>
+
+  <h2 id="next">Next</h2>
+  <ul>
+    <li><a href="https://videojs.mattebox.ch/">Try your stream in the demo</a></li>
+    <li><a href={link('docs/videojs/html/')}>Get started in HTML</a></li>
+    <li><a href={link('docs/videojs/react/')}>Get started in React</a></li>
+  </ul>
+</Guide>

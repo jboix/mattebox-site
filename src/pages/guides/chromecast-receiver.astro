@@ -1,0 +1,120 @@
+---
+/** A Chromecast sender and a custom receiver, from the page to a registered application. */
+import CodeBlock from '../../components/code-block.astro';
+import Guide from '../../layouts/guide.astro';
+import { link } from '../../lib/url.ts';
+
+const sender = `<mattebox-player src="https://example.com/master.m3u8" controls="custom">
+  <mbx-casting></mbx-casting>
+  <mbx-control-bar>
+    <mbx-play-button></mbx-play-button>
+    <mbx-seek-bar></mbx-seek-bar>
+    <mbx-cast-button receiver="APPLICATION_ID"></mbx-cast-button>
+  </mbx-control-bar>
+</mattebox-player>
+
+<script type="module">
+  import '@mattebox/player';
+  import '@mattebox/player-cast';
+</script>`;
+const page = `<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+
+<mattebox-player controls="custom">
+  <mbx-title></mbx-title>
+  <mbx-spinner></mbx-spinner>
+  <mbx-control-bar>
+    <mbx-current-time></mbx-current-time>
+    <mbx-seek-bar></mbx-seek-bar>
+    <mbx-duration></mbx-duration>
+  </mbx-control-bar>
+</mattebox-player>`;
+const script = `import { createReceiver } from '@mattebox/cast-receiver';
+import { MatteboxPlayerElement } from '@mattebox/player';
+import full from 'mattebox/presets/full';
+
+const receiver = createReceiver({ preset: full });
+MatteboxPlayerElement.define({
+  handlers: receiver.handlers(),
+  connectors: receiver.connectors(),
+});
+receiver.start(document.querySelector('mattebox-player'));`;
+---
+
+<Guide
+  title="Build a Chromecast sender and receiver for HLS and DASH"
+  description="Add a cast button to a web page, build a custom Chromecast receiver that plays HLS and DASH with Widevine, register it, and test it without a device."
+  heading="A Chromecast sender and receiver"
+  lede="A sender is the page with the cast button. A receiver is the page the Chromecast opens to play the stream. This guide builds both."
+>
+  <h2 id="which">Do you need a receiver of your own?</h2>
+  <ul>
+    <li>
+      The cast button uses Google's Default Media Receiver when you name no receiver. You then build
+      the sender alone.
+    </li>
+    <li>
+      Build a receiver to choose the engine, send tokens with the requests, use your content API, or
+      show your own screens.
+    </li>
+  </ul>
+
+  <h2 id="sender">1. The sender</h2>
+  <CodeBlock code="npm install @mattebox/player @mattebox/player-cast mattebox" lang="sh" />
+  <CodeBlock code={sender} lang="html" />
+  <p>
+    The button loads Google's sender SDK, and starts and ends the session. During a cast, play,
+    pause, the seek bar and the volume drive the Chromecast. Leave <code>receiver</code> out to use
+    the Default Media Receiver. See <a href={link('docs/cast-sender/casting/')}>Casting</a>.
+  </p>
+
+  <h2 id="receiver">2. The receiver page</h2>
+  <CodeBlock
+    code="npm install @mattebox/cast-receiver @mattebox/player @mattebox/player-core mattebox"
+    lang="sh"
+  />
+  <p>
+    The page loads Google's receiver framework, and holds a player. It needs no buttons, because
+    nobody can click on a television.
+  </p>
+  <CodeBlock code={page} lang="html" />
+  <CodeBlock code={script} lang="js" />
+  <p>
+    The <code>full</code> preset plays HLS and DASH, fMP4 and MPEG-TS segments, and DRM. A receiver
+    needs them all, because the sender chooses the stream.
+  </p>
+
+  <h2 id="drm">3. DRM and tokens</h2>
+  <p>
+    A Chromecast plays Widevine, and not FairPlay. The cast button sends the license server of the
+    source to the receiver. <a href={link('docs/cast-receiver/loads/')}>Loads</a> shows how to add
+    headers to the license request and how to change what a sender asked for.
+  </p>
+
+  <h2 id="register">4. Register it</h2>
+  <ol>
+    <li>Host the page over HTTPS.</li>
+    <li>
+      Add a Custom Receiver in the <a href="https://cast.google.com/publish"
+        >Google Cast developer console</a
+      >, with the address of the page.
+    </li>
+    <li>Add your test device by its serial number, and restart it.</li>
+    <li>Put the application id in the <code>receiver</code> attribute of the cast button.</li>
+  </ol>
+
+  <h2 id="test">Test without a device</h2>
+  <p>
+    The playground opens your receiver page beside the controls of a sender, in a desktop browser.
+    It runs Google's real framework, and needs no registration.
+  </p>
+  <CodeBlock code="npx @mattebox/cast-playground http://localhost:5173/" lang="sh" />
+
+  <h2 id="next">Next</h2>
+  <ul>
+    <li><a href={link('docs/cast-receiver/getting-started/')}>The receiver, option by option</a></li>
+    <li>
+      <a href={link('docs/cast-receiver/deployment/')}>Deployment, registration and the playground</a>
+    </li>
+    <li><a href="https://cast.mattebox.ch/">Open the example receiver</a></li>
+  </ul>
+</Guide>

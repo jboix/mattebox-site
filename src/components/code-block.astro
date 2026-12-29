@@ -1,0 +1,14 @@
+---
+/** A block of code in the colours of the docs, for a page that is not Markdown. */
+import { Code } from 'astro:components';
+import { codeThemes } from '../lib/code-themes.ts';
+
+interface Props {
+  code: string;
+  lang: 'html' | 'js' | 'sh' | 'tsx';
+}
+
+const { code, lang } = Astro.props;
+---
+
+<Code code={code} lang={lang} themes={codeThemes} defaultColor={false} />

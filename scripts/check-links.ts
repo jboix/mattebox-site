@@ -1,6 +1,6 @@
 /**
  * Checks every internal link of the built site: each `href` and `src` of the HTML pages, and each
- * Markdown link of the text files (`llms.txt`), must name a file of `dist/`, and each `#fragment`
+ * Markdown link of the text files (`llms.txt` and the docs' `.md`), must name a file of `dist/`, and each `#fragment`
  * an `id` on its page. Run after the build; it exits with an error when a link is broken.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -116,7 +116,7 @@ function problemOf(path: string): string | undefined {
 
 const files = filesOf(dist)
   .map((path) => relative(dist, path))
-  .filter((file) => /\.(html|txt)$/.test(file) && !file.startsWith('pagefind/'));
+  .filter((file) => /\.(html|txt|md)$/.test(file) && !file.startsWith('pagefind/'));
 const broken = files.flatMap((file) =>
   linksOf(file, readFileSync(join(dist, file), 'utf8')).flatMap((link) => {
     const path = sitePath(link);

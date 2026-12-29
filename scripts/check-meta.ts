@@ -1,7 +1,7 @@
 /**
  * Checks the head of every built page: a title no other page has, a description, a canonical
  * address under the site's address and base, the OpenGraph tags with absolute addresses, and
- * JSON-LD that parses. Run after the build; it exits with an error when a page falls short.
+ * JSON-LD that parses. Each address of the sitemap must be its page's own canonical address. Run after the build; it exits with an error when a page falls short.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -108,6 +108,16 @@ const report = pagesOf(dist).flatMap((path) => {
   titles.set(title, page);
   return problems.map((problem) => `${page}: ${problem}`);
 });
+/** A sitemap that lists a page with another canonical address asks a crawler for both. */
+const listed = [
+  ...readFileSync(join(dist, 'sitemap-0.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g),
+].map((match) => match[1] ?? '');
+for (const address of listed) {
+  const html = readFileSync(join(dist, address.slice(siteBase.length), 'index.html'), 'utf8');
+  if (!html.includes(`<link rel="canonical" href="${address}"`)) {
+    report.push(`sitemap: ${address} is not the canonical address of its page`);
+  }
+}
 process.stdout.write(`Checked the head of ${titles.size} pages.\n`);
 if (report.length > 0) {
   process.stderr.write(`${report.join('\n')}\n`);

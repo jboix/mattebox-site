@@ -1,0 +1,167 @@
+---
+/** Mattebox for a page that plays with Shaka Player today. */
+import CallTable from '../../components/call-table.astro';
+import CodeBlock from '../../components/code-block.astro';
+import SizeBars from '../../components/size-bars.astro';
+import { matrix, matrixCheckedOn, rivals } from '../../data/matrix.ts';
+import Guide from '../../layouts/guide.astro';
+import { ours, readSizes } from '../../lib/sizes.ts';
+import { link } from '../../lib/url.ts';
+
+const sizes = readSizes();
+const shaka = rivals.find((rival) => rival.id === 'shaka');
+const theirs = sizes.player.rows.find((row) => row.label === shaka?.chartLabel);
+if (shaka === undefined || theirs === undefined) throw new Error('No Shaka Player to compare.');
+
+const rows = matrix.flatMap((group) => group.rows).filter((row) => row.feature !== undefined);
+const inBoth = rows.filter((row) => row.cells.shaka.support === 'yes').length;
+/** The features of Mattebox that Shaka Player does not state in full. */
+const differ = rows.filter((row) => row.cells.shaka.support !== 'yes');
+const says = { yes: 'Yes', partial: 'In part', no: 'No', unstated: 'Not stated' } as const;
+
+const before = `import shaka from 'shaka-player';
+
+const player = new shaka.Player();
+await player.attach(video);
+player.configure({
+  drm: { servers: { 'com.widevine.alpha': 'https://license.example.com/widevine' } },
+});
+await player.load('https://example.com/manifest.mpd');`;
+const after = `import dualDrm from 'mattebox/presets/dual-drm';
+
+const engine = dualDrm();
+await engine.attach(video);
+engine.drm.setLicenseUrls({
+  'com.widevine.alpha': 'https://license.example.com/widevine',
+});
+engine.load('https://example.com/manifest.mpd');`;
+const element = `<mattebox-player src="https://example.com/manifest.mpd"></mattebox-player>
+
+<script type="module">
+  import '@mattebox/player';
+</script>`;
+const calls = [
+  ['Load a stream', 'await player.load(url)', 'engine.load(url)'],
+  ['Start at a position', 'player.load(url, 600)', 'engine.load(url, { start: 600 })'],
+  ['Preload the next source', 'player.preload(url)', 'engine.preload(url)'],
+  ['List the qualities', 'player.getVideoTracks()', 'engine.quality.selectable'],
+  ['Choose a quality', 'player.selectVideoTrack(track)', 'engine.quality.pin(id)'],
+  [
+    'Go back to automatic',
+    "player.configure('abr.enabled', true)",
+    'engine.quality.auto()',
+  ],
+  [
+    'Cap the quality',
+    "player.configure('abr.restrictions.maxHeight', 720)",
+    "engine.quality.constrain('app', { maxHeight: 720 })",
+  ],
+  ['Choose an audio track', 'player.selectAudioTrack(track)', 'engine.tracks.select(id)'],
+  ['Choose subtitles', 'player.selectTextTrack(track)', 'engine.tracks.select(id)'],
+  ['Go to the live edge', 'player.goToLive()', 'engine.live.seekToEdge()'],
+  ['Listen to errors', "player.addEventListener('error', fn)", "engine.on('error', fn)"],
+  ['Free the video', 'await player.destroy()', 'await engine.detach()'],
+] as const;
+---
+
+<Guide
+  title="Shaka Player alternative for HLS and DASH"
+  description="Move from Shaka Player to Mattebox: measured bundle sizes, the features each one states, the same calls side by side, and when to stay with Shaka Player."
+  heading="An alternative to Shaka Player"
+  lede="Mattebox plays HLS and DASH with DRM, as Shaka Player does, from an engine and a player that are separate packages. This page compares the two and shows how to move."
+>
+  <h2 id="size">Size</h2>
+  <p>
+    The Mattebox player with every engine feature is {ours(sizes.player).toFixed(1)} KB. Shaka
+    Player with its interface is {theirs.kilobytes.toFixed(1)} KB. One script bundles both, and the{' '}
+    <a href={link('compare/')}>comparison page</a> says what each size counts.
+  </p>
+  <SizeBars chart={sizes.engine} first="Mattebox" />
+  <p>The chart shows the engines alone, without a player interface.</p>
+
+  <h2 id="features">Features</h2>
+  <p>
+    The comparison page asks about {rows.length} features of Mattebox. Shaka Player{' '}
+    {shaka.version} states {inBoth} of them in full: HLS, DASH, low latency, Widevine, PlayReady,
+    FairPlay, subtitles, thumbnails and casting among them. These are the others, checked on{' '}
+    {matrixCheckedOn}:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Feature of Mattebox</th>
+        <th scope="col">Shaka Player</th>
+        <th scope="col">Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        differ.map((row) => (
+          <tr>
+            <th scope="row">{row.label}</th>
+            <td>
+              {row.cells.shaka.source === undefined ? (
+                says[row.cells.shaka.support]
+              ) : (
+                <a href={row.cells.shaka.source}>{says[row.cells.shaka.support]}</a>
+              )}
+            </td>
+            <td>{row.cells.shaka.note}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>
+    "Not stated" means the docs and the source of Shaka Player say nothing either way.
+  </p>
+
+  <h2 id="replace">Replace Shaka Player</h2>
+  <p>With Shaka Player:</p>
+  <CodeBlock code={before} lang="js" />
+  <p>With the Mattebox engine:</p>
+  <CodeBlock code={after} lang="js" />
+  <p>
+    The <code>dual-drm</code> preset plays HLS and DASH with fMP4 segments and DRM. The{' '}
+    <code>full</code> preset adds MPEG-TS segments, low latency, thumbnails and trick play. See{' '}
+    <a href={link('docs/engine/presets-and-stages/')}>presets and stages</a>.
+  </p>
+  <p>In place of the Shaka Player interface, use the player element:</p>
+  <CodeBlock code={element} lang="html" />
+
+  <h2 id="calls">The same calls</h2>
+  <CallTable from="Shaka Player" rows={calls} />
+  <ul>
+    <li>
+      <code>engine.quality.pin()</code> turns adaptive bitrate off by itself. You do not configure
+      it first.
+    </li>
+    <li>
+      Mattebox reports a failed load through its <code>error</code> event. <code>load</code> does
+      not return a promise.
+    </li>
+    <li>
+      Request and response filters for licenses are options of the <code>eme-core</code> stage. See
+      the <a href={link('docs/engine/drm/')}>DRM chapter</a>.
+    </li>
+  </ul>
+
+  <h2 id="stay">When to stay with Shaka Player</h2>
+  <ul>
+    <li>
+      You need its controls in a language Mattebox does not ship. Shaka Player has 48, and Mattebox
+      has 12.
+    </li>
+    <li>
+      You need an API that does not change. Mattebox is before version 1.0, so a minor release can
+      change its API.
+    </li>
+  </ul>
+
+  <h2 id="next">Next</h2>
+  <ul>
+    <li><a href={link('docs/engine/getting-started/')}>Get started with the engine</a></li>
+    <li><a href={link('docs/player/getting-started/')}>Get started with the player</a></li>
+    <li><a href="https://demo.mattebox.ch/">Load your stream in the player demo</a></li>
+  </ul>
+</Guide>

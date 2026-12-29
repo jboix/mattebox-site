@@ -6,6 +6,7 @@
  * screen the left column moves into the header's menu.
  */
 import DocsNav from '../components/docs-nav.astro';
+import { searchEntry } from '../data/search.ts';
 import type { CollectedBook, CollectedVersion } from '../lib/docs.ts';
 import { latestOf, needsLine } from '../lib/docs.ts';
 import { link } from '../lib/url.ts';
@@ -25,13 +26,12 @@ interface Props {
   /** The chapter shown, or nothing on the version's home. */
   slug?: string;
   title: string;
-  description: string;
   /** The page's source on GitHub. */
   source?: string;
   headings?: readonly Heading[];
 }
 
-const { book, version, slug, title, description, source, headings = [] } = Astro.props;
+const { book, version, slug, title, source, headings = [] } = Astro.props;
 const latest = latestOf(book);
 const versionName = version.next ? 'next' : version.version;
 /** The latest release's page for the same chapter, which stands for this one to a crawler. */
@@ -39,17 +39,19 @@ const sameInLatest =
   slug === undefined || latest.chapters.some((chapter) => chapter.slug === slug)
     ? `${latest.path}${slug === undefined ? '' : `${slug}/`}`
     : undefined;
-const pageTitle = `${title} · ${book.name}${version.latest ? '' : ` (${versionName})`}`;
+const search = searchEntry(book.id, slug);
+const pageTitle = `${search.title}${version.latest ? '' : ` (${book.name} ${versionName})`}`;
 const outline = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const needs = needsLine(version);
 ---
 
 <Base
   title={pageTitle}
-  description={description}
+  description={search.description}
   type="article"
   current="docs"
   {...version.latest || sameInLatest === undefined ? {} : { canonicalPath: sameInLatest }}
+  {...version.latest && slug !== undefined ? { markdownPath: `${version.path}${slug}.md` } : {}}
 >
   <DocsNav slot="menu" book={book} version={version} {...slug === undefined ? {} : { slug }} />
   <div class="container docs">
