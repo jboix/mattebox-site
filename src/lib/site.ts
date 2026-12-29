@@ -31,4 +31,5 @@ export const hosted = {
   tv: 'https://demo.mattebox.ch/tv.html',
   editor: 'https://editor.mattebox.ch/',
   receiver: 'https://cast.mattebox.ch/',
+  videojs: 'https://videojs.mattebox.ch/',
 } as const;

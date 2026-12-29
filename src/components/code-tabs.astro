@@ -1,0 +1,136 @@
+---
+/**
+ * Code in tabs: one tab for each way to do the same thing, the first one selected. A tab can hold
+ * several blocks.
+ */
+interface Props {
+  /** Starts the ids of the tabs and of their panels, so it is unique on the page. */
+  id: string;
+  /** Names the tab list for assistive technology. */
+  label: string;
+  /** The tabs, in order. */
+  tabs: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly blocks: readonly string[];
+  }[];
+}
+
+const { id, label, tabs } = Astro.props;
+---
+
+<div class="code-tabs" data-tabs>
+  <div class="tabs" role="tablist" aria-label={label}>
+    {
+      tabs.map((each, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${id}-tab-${each.id}`}
+          aria-controls={`${id}-${each.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+        >
+          {each.label}
+        </button>
+      ))
+    }
+  </div>
+  {
+    tabs.map((each, index) => (
+      <div
+        role="tabpanel"
+        id={`${id}-${each.id}`}
+        aria-labelledby={`${id}-tab-${each.id}`}
+        hidden={index !== 0}
+      >
+        {each.blocks.map((block) => (
+          <pre class="code"><code>{block}</code></pre>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .code-tabs {
+    margin: 24px 0 16px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+  }
+
+  /* A tab joins the code under it: the selected one takes the code block's ground. */
+  .tabs button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: transparent;
+    color: var(--color-ink-secondary);
+    font: 500 0.875rem / 1.2 var(--font-mono);
+    cursor: pointer;
+  }
+
+  .tabs button:hover {
+    color: var(--color-ink);
+  }
+
+  .tabs button[aria-selected="true"] {
+    background: var(--color-code-ground);
+    color: #e9e3d9;
+  }
+
+  .code {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    background: var(--color-code-ground);
+    color: #e9e3d9;
+    border-radius: var(--radius-card);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* The first block sits under the tabs, and a second one is a step after it. */
+  .code:first-child {
+    border-top-left-radius: 0;
+  }
+
+  .code + .code {
+    margin-top: 8px;
+  }
+</style>
+
+<script>
+  import { focusWideBoxes } from '../scripts/wide-boxes.ts';
+
+  focusWideBoxes(document.querySelectorAll<HTMLElement>('.code-tabs pre'));
+
+  // A press or an arrow key selects a tab and shows its panel.
+  for (const group of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...group.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    /** Selects a tab and shows the panel it controls. */
+    const select = (chosen: HTMLButtonElement) => {
+      for (const tab of tabs) {
+        const selected = tab === chosen;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+        if (panel !== null) panel.hidden = !selected;
+      }
+    };
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(index + step + tabs.length) % tabs.length];
+        if (next === undefined) return;
+        select(next);
+        next.focus();
+      });
+    }
+  }
+</script>

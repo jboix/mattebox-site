@@ -34,6 +34,13 @@ export const tryables: readonly Tryable[] = [
     source: repositories.editor,
   },
   {
+    name: 'Video.js demo',
+    what: 'Video.js 10 with Mattebox as its engine, in HTML and in React. Choose a stream and a preset, and copy the code the page shows.',
+    href: hosted.videojs,
+    source: repositories.videojs,
+    book: 'videojs',
+  },
+  {
     name: 'Playlist demo',
     what: 'A list of films with artwork, chapters and an up next card. Try repeat, shuffle and the list over the picture.',
     href: hosted.playlist,

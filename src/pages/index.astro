@@ -1,8 +1,9 @@
 ---
 /**
  * The home page: the pitch with the running player, the size, what is in the box, the
- * deliverables, where it runs, what to try, and the price.
+ * deliverables, where it runs, what to try, Video.js, and the price.
  */
+import CodeTabs from '../components/code-tabs.astro';
 import Hero from '../components/hero.astro';
 import Invoice from '../components/invoice.astro';
 import SizeBars from '../components/size-bars.astro';
@@ -10,7 +11,7 @@ import { featureCount, featureGroups } from '../data/features.ts';
 import { tryables } from '../data/try.ts';
 import Base from '../layouts/base.astro';
 import { collectedBooks, latestOf } from '../lib/docs.ts';
-import { siteDescription } from '../lib/site.ts';
+import { hosted, siteDescription } from '../lib/site.ts';
 import { ours, readSizes } from '../lib/sizes.ts';
 import { link } from '../lib/url.ts';
 
@@ -61,6 +62,48 @@ const installs = [
 <script src="${cdn}/@mattebox/player@${released('player')}/dist/cdn/mattebox-player.min.js" defer></script>
 
 ${element}`,
+    ],
+  },
+] as const;
+/** The adapter in Video.js 10, one tab for each of its entries. */
+const videojs = [
+  {
+    id: 'html',
+    label: 'HTML',
+    blocks: [
+      'npm install @mattebox/videojs mattebox @videojs/html@~10.9.0',
+      `<script type="module">
+  import '@videojs/html/video/player';
+  import '@videojs/html/video/skin';
+  import '@mattebox/videojs/html/hls';
+</script>
+
+<video-player>
+  <video-skin>
+    <mattebox-video
+      src="https://example.com/master.m3u8"
+      playsinline
+    ></mattebox-video>
+  </video-skin>
+</video-player>`,
+    ],
+  },
+  {
+    id: 'react',
+    label: 'React',
+    blocks: [
+      'npm install @mattebox/videojs mattebox @videojs/react@~10.9.0',
+      `import '@videojs/react/video/skin.css';
+import { MatteboxVideo } from '@mattebox/videojs/react/hls';
+import { VideoPlayer, VideoSkin } from '@videojs/react/video';
+
+export const Player = () => (
+  <VideoPlayer>
+    <VideoSkin>
+      <MatteboxVideo src="https://example.com/master.m3u8" playsInline />
+    </VideoSkin>
+  </VideoPlayer>
+);`,
     ],
   },
 ] as const;
@@ -168,38 +211,7 @@ ${element}`,
           The player is a custom element. It works in plain HTML and in any framework, from npm or
           from a CDN.
         </p>
-        <div class="install" data-tabs>
-          <div class="tabs" role="tablist" aria-label="Install from">
-            {
-              installs.map((each, index) => (
-                <button
-                  type="button"
-                  role="tab"
-                  id={`install-tab-${each.id}`}
-                  aria-controls={`install-${each.id}`}
-                  aria-selected={index === 0 ? 'true' : 'false'}
-                  tabindex={index === 0 ? 0 : -1}
-                >
-                  {each.label}
-                </button>
-              ))
-            }
-          </div>
-          {
-            installs.map((each, index) => (
-              <div
-                role="tabpanel"
-                id={`install-${each.id}`}
-                aria-labelledby={`install-tab-${each.id}`}
-                hidden={index !== 0}
-              >
-                {each.blocks.map((block) => (
-                  <pre class="code"><code>{block}</code></pre>
-                ))}
-              </div>
-            ))
-          }
-        </div>
+        <CodeTabs id="install" label="Install from" tabs={installs} />
         <p><a href={link('docs/player/getting-started/')}>Read the getting started chapter</a></p>
       </div>
       <div>
@@ -234,6 +246,24 @@ ${element}`,
         }
       </div>
       <p class="more"><a href={link('try/')}>All the demos and tools</a></p>
+    </div>
+  </section>
+
+  <section class="section tinted" id="videojs">
+    <div class="container two">
+      <div>
+        <p class="eyebrow">Video.js</p>
+        <h2 class="section-title">Use it with Video.js 10</h2>
+        <p class="lede">
+          The adapter plays HLS and DASH in Video.js 10 through the Mattebox engine. It is a media
+          element for HTML and a media component for React.
+        </p>
+        <p class="actions">
+          <a class="button button-secondary" href={hosted.videojs}>Open the demo</a>
+          <a href={link('docs/videojs/html/')}>Read the Video.js guide</a>
+        </p>
+      </div>
+      <CodeTabs id="videojs" label="Use it in" tabs={videojs} />
     </div>
   </section>
 
@@ -382,59 +412,18 @@ ${element}`,
     margin-top: 28px;
   }
 
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
   .two {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 56px;
-  }
-
-  .install {
-    margin: 24px 0 16px;
-  }
-
-  .tabs {
-    display: flex;
-    gap: 4px;
-  }
-
-  /* A tab joins the code under it: the selected one takes the code block's ground. */
-  .tabs button {
-    padding: 8px 16px;
-    border: 0;
-    border-radius: var(--radius-card) var(--radius-card) 0 0;
-    background: transparent;
-    color: var(--color-ink-secondary);
-    font: 500 0.875rem / 1.2 var(--font-mono);
-    cursor: pointer;
-  }
-
-  .tabs button:hover {
-    color: var(--color-ink);
-  }
-
-  .tabs button[aria-selected="true"] {
-    background: var(--color-code-ground);
-    color: #e9e3d9;
-  }
-
-  .code {
-    margin: 0;
-    padding: 18px 20px;
-    overflow-x: auto;
-    background: var(--color-code-ground);
-    color: #e9e3d9;
-    border-radius: var(--radius-card);
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-
-  /* The first block sits under the tabs, and a second one is a step after it. */
-  .code:first-child {
-    border-top-left-radius: 0;
-  }
-
-  .code + .code {
-    margin-top: 8px;
   }
 
   .targets {
@@ -466,31 +455,3 @@ ${element}`,
     }
   }
 </style>
-
-<script>
-  // The install tabs: a press or an arrow key selects a tab and shows its panel.
-  for (const group of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
-    const tabs = [...group.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    /** Selects a tab and shows the panel it controls. */
-    const select = (chosen: HTMLButtonElement) => {
-      for (const tab of tabs) {
-        const selected = tab === chosen;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
-        if (panel !== null) panel.hidden = !selected;
-      }
-    };
-    for (const [index, tab] of tabs.entries()) {
-      tab.addEventListener('click', () => select(tab));
-      tab.addEventListener('keydown', (event) => {
-        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-        const step = event.key === 'ArrowRight' ? 1 : -1;
-        const next = tabs[(index + step + tabs.length) % tabs.length];
-        if (next === undefined) return;
-        select(next);
-        next.focus();
-      });
-    }
-  }
-</script>
