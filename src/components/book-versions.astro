@@ -1,0 +1,49 @@
+---
+/** The versions of a book as links, the latest one filled. */
+import { type CollectedBook, menuOrder } from '../lib/docs.ts';
+import { link } from '../lib/url.ts';
+
+interface Props {
+  book: CollectedBook;
+}
+
+const { book } = Astro.props;
+---
+
+<ul class="versions mono" aria-label={`Versions of ${book.name}`}>
+  {
+    menuOrder(book).map((version) => (
+      <li>
+        <a href={link(version.path)} class:list={{ latest: version.latest }}>
+          {version.next ? 'next' : version.version}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .versions a {
+    display: block;
+    padding: 4px 10px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .versions a:hover,
+  .versions .latest {
+    background: var(--color-ink);
+    color: var(--color-ink-inverse);
+  }
+</style>

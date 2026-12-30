@@ -3,12 +3,16 @@
  * is `src/guides/<slug>.md`. A visitor reads it as a page, and a coding assistant as that file.
  */
 
+import type { IconName } from './icons.ts';
+
 /** One guide. */
 export interface GuideEntry {
   /** The name of its Markdown file, and its address under `guides/`. */
   readonly slug: string;
   /** What a link to it says. */
   readonly name: string;
+  /** The icon beside it in the list of guides. */
+  readonly icon: IconName;
   /** The title of a search result, without the site's name. At most 60 characters. */
   readonly title: string;
   /** The description of a search result and of the list of guides. At most 160 characters. */
@@ -27,6 +31,7 @@ export const guideGroups: readonly GuideGroup[] = [
     guides: [
       {
         slug: 'from-hls-js',
+        icon: 'protocols',
         name: 'Migrate from hls.js',
         title: 'Migrate from hls.js: step by step',
         description:
@@ -34,6 +39,7 @@ export const guideGroups: readonly GuideGroup[] = [
       },
       {
         slug: 'from-dash-js',
+        icon: 'quality',
         name: 'Migrate from dash.js',
         title: 'Migrate from dash.js: step by step',
         description:
@@ -41,6 +47,7 @@ export const guideGroups: readonly GuideGroup[] = [
       },
       {
         slug: 'from-shaka-player',
+        icon: 'drm',
         name: 'Migrate from Shaka Player',
         title: 'Migrate from Shaka Player: step by step',
         description:
@@ -48,6 +55,7 @@ export const guideGroups: readonly GuideGroup[] = [
       },
       {
         slug: 'from-video-js',
+        icon: 'controls',
         name: 'Migrate from Video.js 8',
         title: 'Migrate from Video.js 8: step by step',
         description:
@@ -60,6 +68,7 @@ export const guideGroups: readonly GuideGroup[] = [
     guides: [
       {
         slug: 'video-js-10',
+        icon: 'videojs',
         name: 'Use Mattebox in Video.js 10',
         title: 'Use Mattebox in Video.js 10: HLS, DASH and DRM',
         description:
@@ -67,6 +76,7 @@ export const guideGroups: readonly GuideGroup[] = [
       },
       {
         slug: 'chromecast-receiver',
+        icon: 'tv',
         name: 'Build a Chromecast receiver',
         title: 'Build a Chromecast sender and receiver for HLS and DASH',
         description:
@@ -74,6 +84,7 @@ export const guideGroups: readonly GuideGroup[] = [
       },
       {
         slug: 'chromecast-playground',
+        icon: 'diagnostics',
         name: 'Test a Chromecast receiver',
         title: 'Test a Chromecast receiver without a device',
         description:

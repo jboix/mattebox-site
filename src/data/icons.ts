@@ -1,6 +1,7 @@
-/** The icons of the areas of the player, as paths in a box of 32 by 32. Each is one filled shape. */
+/** The icons of the site, as paths in a box of 32 by 32. Each is one filled shape. */
 
-export const icons = {
+/** The areas of the player. Each has an example too. */
+const areaIcons = {
   protocols: 'M3 7h8l6 7.75h7v-4l6 5.25l-6 5.25v-4h-7L11 25H3v-2.5h6.8L15.2 16L9.8 9.5H3z',
   live: 'M16 12.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7zM10.7 9.2l1.8 1.8a7 7 0 0 0 0 10l-1.8 1.8a9.5 9.5 0 0 1 0-13.6zM21.3 9.2a9.5 9.5 0 0 1 0 13.6l-1.8-1.8a7 7 0 0 0 0-10zM6.5 5l1.8 1.8a13 13 0 0 0 0 18.4L6.5 27a15.5 15.5 0 0 1 0-22zM25.5 5a15.5 15.5 0 0 1 0 22l-1.8-1.8a13 13 0 0 0 0-18.4z',
   quality:
@@ -21,8 +22,29 @@ export const icons = {
   diagnostics: 'M3 15h6l3-9l6 20l4-11h7v2.5h-5.2L18 30L12 12.5L10.8 17.5H3z',
 } as const;
 
+/** The packages that are not an area of their own. */
+const packageIcons = {
+  layers:
+    'M16 3L29 10L16 17L3 10zM5.6 14.5L16 20.1L26.4 14.5L29 15.9L16 22.9L3 15.9zM5.6 20.4L16 26L26.4 20.4L29 21.8L16 28.8L3 21.8z',
+  sliders:
+    'M4 7.5h10v2.5H4zM15 4.75h4v8h-4zM20 7.5h8v2.5h-8zM4 14.75h4v2.5H4zM9 12h4v8H9zM14 14.75h14v2.5H14zM4 22h12v2.5H4zM17 19.25h4v8h-4zM22 22h6v2.5h-6z',
+  microphone:
+    'M16 3a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1-9 0v-8A4.5 4.5 0 0 1 16 3zM6.5 14.5H9v1a7 7 0 0 0 14 0v-1h2.5v1a9.5 9.5 0 0 1-8.25 9.4V29h-2.5v-4.1A9.5 9.5 0 0 1 6.5 15.5z',
+  lines: 'M4 6h4v3H4zM11 6h17v3H11zM4 14.5h4v3H4zM11 14.5h12v3H11zM4 23h4v3H4zM11 23h17v3H11z',
+  translation: 'M3 4h16v13h-8l-4 4v-4H3zM21.5 10.5H29V24h-4v4l-4-4h-9v-4h9.5z',
+  sphere:
+    'M16 4a12 12 0 1 1 0 24a12 12 0 1 1 0-24zM16 6.5a9.5 9.5 0 1 0 0 19a9.5 9.5 0 1 0 0-19zM6.5 16a9.5 4.75 0 1 0 19 0a9.5 4.75 0 1 0-19 0zM9 16a7 2.25 0 1 0 14 0a7 2.25 0 1 0-14 0z',
+  remote: 'M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9zM16 13a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+  screen: 'M3 5h26v18H3zM5.5 7.5v13h21v-13zM10 25.5h12V28H10z',
+} as const;
+
+export const icons = { ...areaIcons, ...packageIcons } as const;
+
+/** The name of an area of the player. */
+export type AreaName = keyof typeof areaIcons;
+
 /** The name of an icon. */
 export type IconName = keyof typeof icons;
 
 /** The name of an example: one for each area, and one for each demo that has no area. */
-export type DemoName = IconName | 'editor' | 'reels' | 'sphere' | 'receiver';
+export type DemoName = AreaName | 'editor' | 'reels' | 'sphere' | 'receiver';

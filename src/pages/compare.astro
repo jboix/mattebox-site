@@ -121,7 +121,7 @@ const hlsRival = sizes.hls.rows[1];
   description="Mattebox against Shaka Player, video.js 10, Bitmovin and THEOplayer: what each states it supports, the measured bundle sizes, licence and price."
   current="compare"
 >
-  <PageHead title="Mattebox and other players">
+  <PageHead title="Mattebox and other players" picture={link('home/still-08.jpg')}>
     <p>
       What each player states it supports, beside what it costs your viewers in bytes. Every cell
       links to its source.
@@ -139,12 +139,11 @@ const hlsRival = sizes.hls.rows[1];
       </p>
   </Band>
 
-  <Band tone="night">
+  <Band>
       <h2>Features</h2>
       <p>
-        {rows.length} features, and what each player states about them. @mattebox/player has{' '}
-        {count('mattebox', 'yes')} of them in {withEveryPackage.kilobytes.toFixed(1)} KB, with every
-        package.
+        What each player states about {rows.length} features. Choose a mark to read where the
+        project states it.
       </p>
       <ul class="legend">
         {
@@ -156,36 +155,6 @@ const hlsRival = sizes.hls.rows[1];
           ))
         }
       </ul>
-      <ul class="strips">
-        {
-          columns.map((column) => (
-            <li class:list={{ ours: column.id === 'mattebox' }}>
-              <h3>
-                {column.name}
-                <span>
-                  {count(column.id, 'yes')} of {rows.length}
-                </span>
-              </h3>
-              <div
-                class="strip"
-                role="img"
-                aria-label={legend
-                  .map(([support, meaning]) => `${meaning}: ${count(column.id, support)}`)
-                  .join(', ')}
-              >
-                {rows.map((row) => (
-                  <i class={cellOf(row, column.id).support} title={row.label} />
-                ))}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-  </Band>
-
-  <Band>
-      <h2>Each feature, with its source</h2>
-      <p>Choose a mark to read where the project states it.</p>
       <div class="scroll">
         <table class="matrix">
           <thead>
@@ -628,79 +597,11 @@ const hlsRival = sizes.hls.rows[1];
     border-bottom: 0;
   }
 
-  /* Mattebox's column has the brand's ground, so its marks and words take the ink for it. */
+  /* Mattebox's cells stand on a slightly different ground, so the eye finds them. */
   .matrix .ours,
   .licences .ours {
-    --color-ground: var(--color-vermilion);
-    --color-ink: var(--color-on-vermilion);
-    --color-ink-secondary: var(--color-on-vermilion);
-    --color-ok-ink: var(--color-on-vermilion);
-    --color-accent: var(--color-on-vermilion);
-    background: var(--color-vermilion);
-    color: var(--color-on-vermilion);
-  }
-
-  .matrix td.ours {
-    border-bottom-color: rgba(23, 23, 26, 0.25);
-  }
-
-  /* One square for each feature of the table, in its order. */
-  .strips {
-    display: grid;
-    gap: clamp(20px, 3.4vh, 32px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .strips h3 {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 0 0 8px;
-    font-size: clamp(1.5rem, 2.1vw, 2.125rem);
-  }
-
-  .strip {
-    display: flex;
-    gap: 4px;
-  }
-
-  .strip i {
-    flex: 1;
-    height: clamp(30px, 5.4vh, 46px);
-    box-sizing: border-box;
-    border: 2px solid transparent;
-    background: var(--color-paper);
-  }
-
-  .strip .partial {
-    background: linear-gradient(to top, var(--color-paper) 50%, #4c4c55 50%);
-  }
-
-  .strip .no {
-    border-color: #77777f;
-    background: none;
-  }
-
-  .strip .unstated {
-    background: #3a3a42;
-  }
-
-  .strips .ours i {
-    background: var(--color-vermilion);
-  }
-
-  @media (max-width: 900px) {
-    .strip {
-      display: grid;
-      grid-template-columns: repeat(17, 1fr);
-      gap: 3px;
-    }
-
-    .strip i {
-      height: 20px;
-    }
+    --color-ground: var(--color-surface-muted);
+    background: var(--color-ground);
   }
 
   .group-name {

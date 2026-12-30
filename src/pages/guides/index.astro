@@ -1,6 +1,7 @@
 ---
 /** The list of guides. */
 
+import Icon from '../../components/icon.astro';
 import PageHead from '../../components/page-head.astro';
 import { guideGroups } from '../../data/guides.ts';
 import Base from '../../layouts/base.astro';
@@ -13,7 +14,7 @@ import { link } from '../../lib/url.ts';
   description="Step-by-step guides: migrate from hls.js, dash.js, Shaka Player or Video.js 8, play DASH in Video.js 10, and build and test a Chromecast receiver."
   current="guides"
 >
-  <PageHead title="Step-by-step guides">
+  <PageHead title="Step-by-step guides" picture={link('home/scene-sparks.jpg')}>
     <p>
       Each guide is also a Markdown file, for a coding assistant: replace the last slash of its
       address with <code>.md</code>.
@@ -24,13 +25,16 @@ import { link } from '../../lib/url.ts';
       guideGroups.map((group) => (
         <section class="block">
           <h2>{group.name}</h2>
-          <ul class="rows">
+          <ul class="guides">
             {group.guides.map((guide) => (
               <li>
-                <h3>
-                  <a href={link(guidePath(guide.slug))}>{guide.name}</a>
-                </h3>
-                <p>{guide.description}</p>
+                <Icon name={guide.icon} size={40} />
+                <div>
+                  <h3>
+                    <a href={link(guidePath(guide.slug))}>{guide.name}</a>
+                  </h3>
+                  <p>{guide.description}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -39,3 +43,41 @@ import { link } from '../../lib/url.ts';
     }
   </div>
 </Base>
+
+<style>
+  .block h2 {
+    margin-bottom: 0.5em;
+    font-size: 2rem;
+  }
+
+  .guides {
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--color-ink);
+    list-style: none;
+  }
+
+  .guides li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .guides :global(.icon) {
+    color: var(--color-vermilion);
+  }
+
+  .guides h3 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+  }
+
+  .guides p {
+    max-width: 72ch;
+    margin: 0;
+    color: var(--color-ink-secondary);
+  }
+</style>

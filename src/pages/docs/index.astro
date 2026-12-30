@@ -1,13 +1,46 @@
 ---
 /**
- * The docs home: every book, in the site's order, with the versions it has.
+ * The docs home: the engine and the player with an example, then every other book by group, each
+ * with the versions it has.
  */
+import BookVersions from '../../components/book-versions.astro';
+import FeatureDemo from '../../components/feature-demo.astro';
+import Icon from '../../components/icon.astro';
 import PageHead from '../../components/page-head.astro';
+import type { IconName } from '../../data/icons.ts';
 import Base from '../../layouts/base.astro';
-import { collectedBooks, latestOf, menuOrder } from '../../lib/docs.ts';
+import { collectedBooks, latestOf } from '../../lib/docs.ts';
 import { link } from '../../lib/url.ts';
 
 const books = collectedBooks();
+
+/** The books most readers open first, with the example each one shows. */
+const main = { engine: 'protocols', player: 'controls' } as const;
+/** The icon of every other book, by its id. */
+const bookIcons: Readonly<Record<string, IconName>> = {
+  'player-core': 'layers',
+  playlist: 'playlist',
+  ads: 'ads',
+  preferences: 'sliders',
+  'live-captions': 'microphone',
+  transcript: 'lines',
+  'subtitle-translation': 'translation',
+  '360': 'sphere',
+  diagnostics: 'diagnostics',
+  tv: 'remote',
+  'cast-sender': 'tv',
+  'cast-receiver': 'screen',
+  videojs: 'videojs',
+};
+const mainBooks = books.flatMap((book) =>
+  book.id === 'engine' || book.id === 'player' ? [{ book, demo: main[book.id] }] : [],
+);
+const others = books.filter((book) => !(book.id in main));
+const groups = [
+  ['Player packages', others.filter((book) => book.group === 'Player')],
+  ['Casting', others.filter((book) => book.group === 'Casting')],
+  ['Other players', others.filter((book) => book.group === 'Other players')],
+] as const;
 ---
 
 <Base
@@ -15,71 +48,137 @@ const books = collectedBooks();
   description="The docs of every Mattebox deliverable: the engine, the player, and each accessory, each with its own versions."
   current="docs"
 >
-  <PageHead title="One book per deliverable">
+  <PageHead title="One book per deliverable" picture={link('home/scene-battery.jpg')}>
     <p>
       Each package is released on its own, so each book has its own versions. A page always says
       which book and which version you are reading.
     </p>
   </PageHead>
   <div class="container section">
-
-    <ul class="rows">
+    <ul class="main">
       {
-        books.map((book) => {
-          const latest = latestOf(book);
-          return (
-            <li>
-              <h2>
-                <a href={link(latest.path)}>{book.name}</a>
-              </h2>
-              <div>
-                <p>{book.summary}</p>
-                <p class="package mono">{book.packageName}</p>
-              </div>
-              <ul class="versions mono">
-                {menuOrder(book).map((version) => (
-                  <li>
-                    <a href={link(version.path)} class:list={{ latest: version.latest }}>
-                      {version.next ? 'next' : version.version}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          );
-        })
+        mainBooks.map(({ book, demo }) => (
+          <li>
+            <FeatureDemo name={demo} />
+            <h2>
+              <a href={link(latestOf(book).path)}>{book.name}</a>
+            </h2>
+            <p>{book.summary}</p>
+            <p class="package mono">{book.packageName}</p>
+            <BookVersions book={book} />
+          </li>
+        ))
       }
     </ul>
+    <button type="button" class="button button-secondary" data-pause hidden>Pause the examples</button>
+    {
+      groups.map(([name, members]) => (
+        <section>
+          <h2>{name}</h2>
+          <ul class="books">
+            {members.map((book) => (
+              <li>
+                <Icon name={bookIcons[book.id] ?? 'layers'} size={40} />
+                <div>
+                  <h3>
+                    <a href={link(latestOf(book).path)}>{book.name}</a>
+                  </h3>
+                  <p>{book.summary}</p>
+                  <p class="package mono">{book.packageName}</p>
+                </div>
+                <BookVersions book={book} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
 </Base>
 
-<style>
-  .package {
-    margin-top: 6px;
-    color: var(--color-ink-secondary);
-  }
+<script>
+  import { startDemos } from '../../scripts/demos.ts';
 
-  .versions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+  startDemos(document);
+</script>
+
+<style>
+  .main,
+  .books {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .versions a {
-    display: block;
-    padding: 4px 10px;
-    border-radius: var(--radius-control);
-    background: var(--color-surface-muted);
-    color: var(--color-ink);
-    text-decoration: none;
+  .main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    gap: 48px clamp(24px, 4vw, 64px);
+    margin-bottom: 32px;
   }
 
-  .versions a:hover,
-  .versions .latest {
-    background: var(--color-ink);
-    color: var(--color-ink-inverse);
+  .main h2 {
+    margin: 20px 0 6px;
+    font-size: 2.25rem;
+  }
+
+  p {
+    max-width: 64ch;
+    margin: 0;
+  }
+
+  .package {
+    margin: 4px 0 12px;
+    color: var(--color-ink-secondary);
+    font-size: 0.875rem;
+  }
+
+  section {
+    margin-top: clamp(48px, 8vh, 80px);
+  }
+
+  section h2 {
+    margin-bottom: 0.5em;
+    font-size: 2rem;
+  }
+
+  .books {
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .books li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 350px;
+    gap: 12px clamp(16px, 2vw, 28px);
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .books :global(.icon) {
+    color: var(--color-vermilion);
+  }
+
+  .books h3 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+  }
+
+  .books .package {
+    margin-bottom: 0;
+  }
+
+  .button[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .books li {
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .books :global(.versions) {
+      grid-column: 2;
+    }
   }
 </style>
