@@ -220,7 +220,8 @@ body:has(.home) .container {
   opacity: 1;
 }
 
-.home .styled mbx-control-bar::part(seek-row) {
+/* Play is in the middle, so the seek bar goes under the buttons that stay. */
+.home .low mbx-control-bar::part(seek-row) {
   order: 1;
 }
 

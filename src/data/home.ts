@@ -273,8 +273,17 @@ export const codeSteps: readonly CodeStep[] = [
   },
   {
     name: 'Play in the middle',
-    lines: [...middle, 'cssEnd'],
-    fresh: ['middle', 'back', 'play', 'forward', 'middleEnd'],
+    lines: [...middle, 'seekRule', 'seekOrder', 'seekRuleEnd', 'cssEnd'],
+    fresh: [
+      'seekRule',
+      'seekOrder',
+      'seekRuleEnd',
+      'middle',
+      'back',
+      'play',
+      'forward',
+      'middleEnd',
+    ],
   },
   {
     name: 'Your style',
@@ -289,15 +298,7 @@ export const codeSteps: readonly CodeStep[] = [
       'seekRuleEnd',
       'cssEnd',
     ],
-    fresh: [
-      'playRule',
-      'playColors',
-      'playShape',
-      'playRuleEnd',
-      'seekRule',
-      'seekOrder',
-      'seekRuleEnd',
-    ],
+    fresh: ['playRule', 'playColors', 'playShape', 'playRuleEnd'],
   },
 ];
 

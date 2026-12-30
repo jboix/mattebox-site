@@ -426,6 +426,7 @@ export function createFilm(page: Page, example: Example, feedStart: number): Fil
         lines,
         () => {
           box.classList.toggle('styled', key === 'c5');
+          box.classList.toggle('low', key === 'c4' || key === 'c5');
           box.classList.toggle('branded', key === 'tv2');
           box.style.pointerEvents = key === '' ? 'none' : 'auto';
         },
