@@ -1,0 +1,52 @@
+---
+/**
+ * The film on a sphere.
+ */
+import { link } from "../../lib/url.ts";
+---
+
+<section
+  class="scene"
+  data-scene="look"
+  aria-label="360° video"
+  style="--len: 4.7; color: var(--color-paper)"
+>
+  <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
+  <div class="stage">
+    <canvas
+      data-k="globe"
+      aria-label="The film on a sphere. Drag to look around"
+      style="position: absolute; z-index: 1; inset: 0; width: 100%; visibility: hidden; touch-action: pan-y; cursor: grab"
+    ></canvas>
+    <div
+      data-k="gshade"
+      aria-hidden="true"
+      style="position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(23,23,26,.8), transparent 55%); opacity: 0"
+    ></div>
+    <div style="position: absolute; z-index: 6; pointer-events: none; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); top: clamp(16px, 5vh, 52px)">
+      <div class="step-text" data-step="0" style="width: 100%; opacity: 0">
+        <h2 class="d" style="--s: clamp(38px, 5.4vw, 88px); --lh: .95">
+          360° video
+        </h2>
+        <p class="say" style="--w: 46ch">
+          The same player draws the video on a sphere, for 360° and 180° films.
+        </p>
+        <a class="more" style="pointer-events: auto" href={link("docs/360/360-video/")}>
+          360° video guide
+        </a>
+      </div>
+      <div class="step-text" data-step="1" style="width: 100%; opacity: 0">
+        <h2 class="d" style="--s: clamp(38px, 5.4vw, 88px); --lh: .95">
+          Look around
+        </h2>
+        <p class="say" style="--w: 46ch">
+          Drag the picture. In the player, the keyboard, a gamepad, a tilted phone and a VR headset
+          work too.
+        </p>
+        <a class="more" style="pointer-events: auto" href={link("docs/360/360-video/")}>
+          All the controls
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

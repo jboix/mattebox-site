@@ -1,0 +1,75 @@
+---
+/**
+ * The one player of the page. Its lane stays under the header, and the scripts move it between the slides.
+ */
+---
+
+<div
+  data-k="lane"
+  style="position: sticky; top: 64px; left: 0; width: 100%; height: 0; z-index: -1"
+>
+  <div
+    data-k="shell"
+    aria-hidden="true"
+    style="position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; visibility: hidden"
+  >
+    <i style="position: absolute; left: 34%; top: 1.7%; width: 32%; height: 3.4%; border-radius: 20px; background: var(--color-device)"></i>
+  </div>
+  <div
+    data-k="one"
+    class="poster"
+    style="position: absolute; left: 50%; top: 0; width: 100%; height: 100vh; overflow: hidden; will-change: transform"
+  >
+    <button
+      type="button"
+      data-k="go"
+      aria-label="Play the film"
+      style="display: none; position: absolute; z-index: 9; left: 50%; top: 34%; width: 76px; height: 76px; margin: -38px 0 0 -38px; padding: 0; border: 0; border-radius: 50%; background: var(--color-paper); color: var(--color-on-vermilion); align-items: center; justify-content: center; cursor: pointer"
+    >
+      <svg viewBox="0 0 32 32" width="38" height="38" fill="currentColor" aria-hidden="true">
+        <path d="M10 5l17 11-17 11z"></path>
+      </svg>
+    </button>
+    <mattebox-player
+      id="mattebox-list-film"
+      data-film="box"
+      data-k="cp"
+      controls="custom"
+      muted
+      playsinline
+      preload="auto"
+      aria-label="Clips from the film Charge, without sound"
+    >
+      <mbx-up-next></mbx-up-next>
+      <div data-c="mid" class="middle off">
+        <mbx-skip-button data-c="back" seconds="-10"></mbx-skip-button>
+        <mbx-skip-button data-c="fwd" seconds="10"></mbx-skip-button>
+      </div>
+      <mbx-control-bar data-c="bar" class="off" idle-ms="100000000">
+        <mbx-current-time data-c="cur" class="off"></mbx-current-time>
+        <mbx-seek-bar data-c="seek"></mbx-seek-bar>
+        <mbx-duration data-c="dur" class="off"></mbx-duration>
+        <mbx-previous-button data-c="prev" class="off"></mbx-previous-button>
+        <mbx-play-button data-c="play"></mbx-play-button>
+        <mbx-next-button data-c="next" class="off"></mbx-next-button>
+        <mbx-spacer data-c="spacer"></mbx-spacer>
+        <mbx-settings-menu data-c="set"></mbx-settings-menu>
+        <mbx-subtitles-menu data-c="subs"></mbx-subtitles-menu>
+        <mbx-speed-menu data-c="speed"></mbx-speed-menu>
+        <mbx-quality-menu data-c="qual"></mbx-quality-menu>
+        <mbx-pip-button data-c="pip" class="off"></mbx-pip-button>
+        <mbx-fullscreen-button data-c="fs" class="off"></mbx-fullscreen-button>
+      </mbx-control-bar>
+    </mattebox-player>
+    <canvas
+      data-k="freeze"
+      aria-hidden="true"
+      style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none"
+    ></canvas>
+    <div
+      data-k="filmshade"
+      aria-hidden="true"
+      style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,13,.9), rgba(12,12,13,.35) 50%, rgba(12,12,13,.05) 78%); pointer-events: none"
+    ></div>
+  </div>
+</div>

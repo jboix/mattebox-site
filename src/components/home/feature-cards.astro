@@ -1,0 +1,304 @@
+---
+/**
+ * Six features, each shown at work.
+ */
+import { link } from "../../lib/url.ts";
+---
+
+<section
+  data-view="cards"
+  data-point
+  aria-label="Features"
+  style="background: var(--color-night); padding: clamp(64px, 12vh, 140px) clamp(20px, 6vw, 96px)"
+>
+  <div style="max-width: 1300px; margin: 0 auto">
+    <h2 class="d" style="--s: clamp(40px, 6vw, 92px); --lh: .95">
+      Small does not mean less
+    </h2>
+    <ul style="margin-top: clamp(28px, 5vh, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr)); gap: clamp(32px, 5vh, 56px) clamp(20px, 3vw, 44px)">
+      <li style="position: relative">
+        <div
+          aria-hidden="true"
+          class="s4"
+          style="position: relative; aspect-ratio: 2 / 1; overflow: hidden; background-color: var(--color-charcoal)"
+        >
+          <div style="position: absolute; right: 16px; top: 16px; display: flex; gap: 8px">
+            <span class="mv chip" style="font: 600 14px/1 var(--font-sans)">
+              English
+            </span>
+            <span class="mv chip" style="font: 600 14px/1 var(--font-sans)">
+              Français
+            </span>
+          </div>
+          <p style="position: absolute; left: 0; right: 0; bottom: 9%; text-align: center">
+            <span style="padding: 4px 12px; background: rgba(0,0,0,.72); font: 500 clamp(17px, 1.7vw, 25px)/1.5 var(--font-sans)">
+              <span data-d="cue">[a fire crackles]</span>
+            </span>
+          </p>
+        </div>
+        <h3 class="d" style="--s: clamp(26px, 2.4vw, 34px); --lh: 1.05; margin-top: 16px">
+          <a class="lk" href={link("docs/engine/audio-and-text/#webvtt-subtitles")}>
+            Subtitles
+          </a>
+        </h3>
+        <p style="margin-top: 6px; max-width: 48ch; color: var(--color-paper-dim)">
+          WebVTT, TTML, IMSC1, CEA-608 and CEA-708. The size, the colour and the background can be
+          customised.
+        </p>
+      </li>
+      <li style="position: relative">
+        <div
+          aria-hidden="true"
+          class="s1"
+          style="position: relative; aspect-ratio: 2 / 1; overflow: hidden; background-color: var(--color-charcoal)"
+        >
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), transparent 60%)"></div>
+          <div
+            class="mv"
+            style="position: absolute; bottom: 21%; left: var(--seek); width: 26%; aspect-ratio: 16 / 9; margin-left: -13%; box-sizing: border-box; border: 2px solid var(--color-paper)"
+          >
+            <div
+              class="strip0"
+              style="position: absolute; inset: 0; background-size: 2000% auto; background-position: var(--thumb) 35%"
+            ></div>
+          </div>
+          <div style="position: absolute; left: 6%; right: 6%; bottom: 11%; height: 4px; background: rgba(255,255,255,.4)"></div>
+          <div
+            class="mv"
+            style="position: absolute; left: 6%; bottom: 11%; height: 4px; width: calc(var(--seek) - 6%); background: var(--color-vermilion)"
+          ></div>
+          <div
+            class="mv"
+            style="position: absolute; left: var(--seek); bottom: calc(11% - 5px); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff"
+          ></div>
+        </div>
+        <h3 class="d" style="--s: clamp(26px, 2.4vw, 34px); --lh: 1.05; margin-top: 16px">
+          <a class="lk" href={link("docs/engine/thumbnails/")}>
+            Thumbnails
+          </a>
+        </h3>
+        <p style="margin-top: 6px; max-width: 48ch; color: var(--color-paper-dim)">
+          From the I-frame track of the stream, from images in the manifest, or from a WebVTT file.
+        </p>
+      </li>
+      <li style="position: relative">
+        <div
+          aria-hidden="true"
+          class="s3"
+          style="position: relative; aspect-ratio: 2 / 1; overflow: hidden; background-color: var(--color-charcoal)"
+        >
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75), transparent 60%)"></div>
+          <div style="position: absolute; left: 6%; right: 6%; bottom: 24%; height: 4px; background: rgba(255,255,255,.4)"></div>
+          <div
+            class="mv"
+            style="position: absolute; left: 6%; bottom: 24%; height: 4px; width: calc(var(--live) - 6%); background: var(--color-vermilion)"
+          ></div>
+          <div
+            class="mv"
+            style="position: absolute; left: var(--live); bottom: calc(24% - 5px); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff"
+          ></div>
+          <div style="position: absolute; left: 6%; right: 6%; bottom: 8%; display: flex; justify-content: space-between; font: 600 17px/1 var(--font-sans)">
+            <span>
+              <span data-d="behind">At the live edge</span>
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 8px">
+              <span
+                class="mv"
+                style="width: 10px; height: 10px; border-radius: 50%; background: var(--dot)"
+              ></span>
+              Live
+            </span>
+          </div>
+        </div>
+        <h3 class="d" style="--s: clamp(26px, 2.4vw, 34px); --lh: 1.05; margin-top: 16px">
+          <a class="lk" href={link("docs/engine/live-streaming/")}>
+            Live, with a way back
+          </a>
+        </h3>
+        <p style="margin-top: 6px; max-width: 48ch; color: var(--color-paper-dim)">
+          Pause or go back while the stream runs, then return to live with one press.
+        </p>
+      </li>
+      <li style="position: relative">
+        <div
+          aria-hidden="true"
+          style="position: relative; aspect-ratio: 2 / 1; overflow: hidden; background-color: var(--color-charcoal)"
+        >
+          <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 48%; overflow: hidden">
+            <div class="s4" style="position: absolute; inset: 0; " data-shot="0"></div>
+            <div class="s3" style="position: absolute; inset: 0; " data-shot="1"></div>
+            <div class="s1" style="position: absolute; inset: 0; " data-shot="2"></div>
+            <div class="s2" style="position: absolute; inset: 0; " data-shot="3"></div>
+          </div>
+          <div style="position: absolute; left: 48%; right: 0; top: 0; bottom: 0; background: var(--color-charcoal)">
+            <div
+              class="mv"
+              data-cue="0"
+              style="display: flex; gap: 10px; padding: 0 12px; height: 25%; align-items: center; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.15; white-space: nowrap; transition: none"
+            >
+              <span style="font-variant-numeric: tabular-nums; opacity: .85">0:04</span>a fire
+              crackles
+            </div>
+            <div
+              class="mv"
+              data-cue="1"
+              style="display: flex; gap: 10px; padding: 0 12px; height: 25%; align-items: center; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.15; white-space: nowrap; transition: none"
+            >
+              <span style="font-variant-numeric: tabular-nums; opacity: .85">0:16</span>wind on the
+              cliffs
+            </div>
+            <div
+              class="mv"
+              data-cue="2"
+              style="display: flex; gap: 10px; padding: 0 12px; height: 25%; align-items: center; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.15; white-space: nowrap; transition: none"
+            >
+              <span style="font-variant-numeric: tabular-nums; opacity: .85">0:38</span>an alarm
+              starts
+            </div>
+            <div
+              class="mv"
+              data-cue="3"
+              style="display: flex; gap: 10px; padding: 0 12px; height: 25%; align-items: center; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.15; white-space: nowrap; transition: none"
+            >
+              <span style="font-variant-numeric: tabular-nums; opacity: .85">0:50</span>a door opens
+            </div>
+          </div>
+        </div>
+        <h3 class="d" style="--s: clamp(26px, 2.4vw, 34px); --lh: 1.05; margin-top: 16px">
+          <a class="lk" href={link("docs/transcript/transcript/")}>
+            Transcript
+          </a>
+        </h3>
+        <p style="margin-top: 6px; max-width: 48ch; color: var(--color-paper-dim)">
+          The whole text beside the film. Search it, then choose a line to go to that moment.
+        </p>
+      </li>
+      <li style="position: relative">
+        <div
+          aria-hidden="true"
+          class="s3"
+          style="position: relative; aspect-ratio: 2 / 1; overflow: hidden; background-color: var(--color-charcoal)"
+        >
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75), transparent 65%)"></div>
+          <div
+            class="d mv"
+            style="--s: clamp(18px, 1.6vw, 23px); --lh: 1.2; position: absolute; left: 6%; bottom: 24%; opacity: var(--cho)"
+          >
+            <span data-d="chapter">Opening</span>
+          </div>
+          <div
+            class="mv"
+            style="position: absolute; left: var(--c0x); width: var(--c0w); bottom: 14%; height: 4px; background: rgba(255,255,255,.4)"
+          >
+            <div
+              class="mv"
+              style="height: 100%; width: var(--c0p); background: var(--color-vermilion)"
+            ></div>
+          </div>
+          <div
+            class="mv"
+            style="position: absolute; left: var(--c1x); width: var(--c1w); bottom: 14%; height: 4px; background: rgba(255,255,255,.4)"
+          >
+            <div
+              class="mv"
+              style="height: 100%; width: var(--c1p); background: var(--color-vermilion)"
+            ></div>
+          </div>
+          <div
+            class="mv"
+            style="position: absolute; left: var(--c2x); width: var(--c2w); bottom: 14%; height: 4px; background: rgba(255,255,255,.4)"
+          >
+            <div
+              class="mv"
+              style="height: 100%; width: var(--c2p); background: var(--color-vermilion)"
+            ></div>
+          </div>
+          <div
+            class="mv"
+            style="position: absolute; left: var(--c3x); width: var(--c3w); bottom: 14%; height: 4px; background: rgba(255,255,255,.4)"
+          >
+            <div
+              class="mv"
+              style="height: 100%; width: var(--c3p); background: var(--color-vermilion)"
+            ></div>
+          </div>
+          <div
+            class="mv"
+            style="position: absolute; left: var(--chx); bottom: calc(14% - 5px); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff"
+          ></div>
+        </div>
+        <h3 class="d" style="--s: clamp(26px, 2.4vw, 34px); --lh: 1.05; margin-top: 16px">
+          <a class="lk" href={link("docs/engine/chapters/")}>
+            Chapters
+          </a>
+        </h3>
+        <p style="margin-top: 6px; max-width: 48ch; color: var(--color-paper-dim)">
+          From the manifest, a file or your own data. The seek bar splits at each chapter, and a
+          menu lists them.
+        </p>
+      </li>
+      <li style="position: relative">
+        <div
+          aria-hidden="true"
+          style="position: relative; aspect-ratio: 2 / 1; overflow: hidden; background-color: var(--color-charcoal)"
+        >
+          <div
+            class="s6 zoom"
+            data-ad="0"
+            style="position: absolute; inset: 0; transition: opacity .5s"
+          ></div>
+          <div
+            class="s7 zoom"
+            data-ad="1"
+            style="position: absolute; inset: 0; opacity: 0; transition: opacity .5s"
+          ></div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,.72), transparent 70%), linear-gradient(to top, rgba(0,0,0,.6), transparent 45%)"></div>
+          <div
+            style="position: absolute; left: 5%; top: 8%; font: 600 15px/1 var(--font-sans); font-variant-numeric: tabular-nums"
+            data-ad="info"
+          >
+            Ad 1 of 2, 0:15
+          </div>
+          <div style="position: absolute; left: 5%; top: 31%">
+            <div data-ad="head" class="d" style="--s: clamp(34px, 3.2vw, 50px); --lh: .95">
+              Charge
+            </div>
+            <div data-ad="line" style="margin-top: 6px; font-size: 16px">
+              A film by Blender Studio
+            </div>
+          </div>
+          <div style="position: absolute; left: 5%; bottom: 13%; display: flex; align-items: center; gap: 8px; font: 600 15px/1 var(--font-sans)">
+            <svg aria-hidden="true" viewBox="0 0 32 32" width="22" style="fill: var(--color-paper)">
+              <path
+                fill-rule="evenodd"
+                d="M16 3a13 13 0 1 1 0 26a13 13 0 1 1 0-26zM16 5.5a10.5 10.5 0 1 0 0 21a10.5 10.5 0 1 0 0-21zM14.5 14h3v9h-3zM14.5 9h3v3h-3z"
+              ></path>
+            </svg>
+            Learn more
+          </div>
+          <div
+            data-ad="skip"
+            style="position: absolute; right: 0; bottom: 12%; min-width: 84px; text-align: center; padding: 11px 14px; font: 600 16px/1 var(--font-sans); background: rgba(23,23,26,.8); color: var(--color-paper); font-variant-numeric: tabular-nums; transition: background-color .25s, color .25s"
+          >
+            Skip in 5
+          </div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.3)">
+            <div
+              data-ad="bar"
+              style="height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 0; background: var(--color-vermilion)"
+            ></div>
+          </div>
+        </div>
+        <h3 class="d" style="--s: clamp(26px, 2.4vw, 34px); --lh: 1.05; margin-top: 16px">
+          <a class="lk" href={link("docs/ads/ads/")}>
+            Ads
+          </a>
+        </h3>
+        <p style="margin-top: 6px; max-width: 48ch; color: var(--color-paper-dim)">
+          HLS interstitials, DASH, VMAP, VAST and SCTE-35, with the skip button and the tracking
+          beacons.
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>

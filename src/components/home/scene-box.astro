@@ -1,0 +1,282 @@
+---
+/**
+ * The first slide: the film alone, then the two formats and the engine, then the parts of the player as a stack.
+ */
+import type { PlayerPart } from "../../lib/player-parts.ts";
+import { hosted } from "../../lib/site.ts";
+import { link } from "../../lib/url.ts";
+
+interface Props {
+  /** The parts of the player, each with the size of the bundle up to it. */
+  parts: readonly PlayerPart[];
+  /** The player with DASH on demand, in kilobytes. */
+  dash: number;
+}
+
+const { parts, dash } = Astro.props;
+const [first] = parts;
+const last = parts.at(-1);
+if (first === undefined || last === undefined) throw new Error("The player has no parts.");
+const hlsText = "#EXTM3U\n#EXT-X-STREAM-INF:\n  RESOLUTION=1920x804\nv0.m3u8";
+const dashText =
+  '<MPD type="static">\n  <AdaptationSet>\n    <Representation\n      width="1920" />';
+---
+
+<section class="scene" data-scene="box" aria-label="Mattebox" style="--len: 9.44">
+  <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
+  <div class="under">
+    <div class="stage behind">
+      <svg
+        data-k="wires"
+        aria-hidden="true"
+        style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0"
+      >
+        <path data-w="0" d="M0 0" fill="none" stroke="#5a5a63" stroke-width="4"></path>
+        <path data-w="1" d="M0 0" fill="none" stroke="#5a5a63" stroke-width="4"></path>
+        <path
+          data-w="2"
+          d="M0 0"
+          fill="none"
+          stroke-width="4"
+          style="stroke: var(--color-vermilion)"
+        ></path>
+      </svg>
+      <div data-k="rig" style="position: absolute; inset: 0; z-index: 1">
+        {parts.map((part, index) => (
+          <div
+            data-plate={index}
+            data-name={part.name}
+            data-what={part.what}
+            data-size={part.kilobytes}
+            aria-hidden="true"
+            style="position: absolute; left: 50%; top: 50%; box-sizing: border-box; background: #3f3f47; border-top: 2px solid #77777f; border-right: 2px solid #5c5c65; color: var(--color-paper); visibility: hidden"
+          >
+            <div
+              data-skin
+              style="position: absolute; inset: 0; background: var(--color-vermilion)"
+            ></div>
+            <div
+              data-label
+              class="d"
+              style="--s: 24px; position: relative; display: flex; align-items: center; gap: 10px; padding: 0 14px; white-space: nowrap"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 32 32"
+                width="24"
+                height="24"
+                fill="currentColor"
+              >
+                <path fill-rule="evenodd" d={part.icon}></path>
+              </svg>
+              {part.name}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div data-k="stage" class="stage">
+    <div
+      data-k="live"
+      style="position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 clamp(20px, 6vw, 96px) var(--low, clamp(24px, 6vh, 60px)); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px"
+    >
+      <div style="max-width: 900px">
+        <h1
+          class="d"
+          style="--s: clamp(48px, min(8.4vw, 15vh), 132px); --lh: .92; letter-spacing: -.015em"
+        >
+          One engine
+          <br />
+          for HLS and DASH
+        </h1>
+        <p style="margin-top: clamp(12px, 2.4vh, 22px); max-width: 50ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45">
+          Mattebox is an open source video player with its own streaming engine. This film plays in
+          it.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(14px, 2.6vh, 26px)">
+          <div style="display: flex; gap: 10px">
+            <a
+              class="btn full"
+              style="background: var(--color-paper); color: var(--color-on-vermilion); border-color: var(--color-paper)"
+              href={link("docs/player/getting-started/")}
+            >
+              Get started
+            </a>
+            <a
+              class="btn"
+              style="border-color: var(--color-paper); color: var(--color-paper)"
+              href={hosted.demo}
+            >
+              Open the demo
+            </a>
+          </div>
+        </div>
+      </div>
+      <dl
+        class="wide figures"
+        style="gap: clamp(20px, 3vw, 44px); font-variant-numeric: tabular-nums"
+      >
+        <div>
+          <dt style="font-size: 15px">Picture</dt>
+          <dd class="d" style="--s: clamp(24px, 2.6vw, 36px); --lh: 1.1">
+            <span data-r="q">Loading</span>
+          </dd>
+        </div>
+        <div>
+          <dt style="font-size: 15px">Buffer</dt>
+          <dd class="d" style="--s: clamp(24px, 2.6vw, 36px); --lh: 1.1">
+            <span data-r="b">0 s</span>
+          </dd>
+        </div>
+        <div>
+          <dt style="font-size: 15px">Position</dt>
+          <dd class="d" style="--s: clamp(24px, 2.6vw, 36px); --lh: 1.1">
+            <span data-r="t">0:00</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <div
+      data-k="join"
+      style="position: absolute; z-index: 2; inset: 0; opacity: 0; visibility: hidden; pointer-events: none"
+    >
+      <div style="position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); top: clamp(20px, 7vh, 72px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 48px">
+        <h2 class="d" style="--s: clamp(40px, 6vw, 92px); --lh: .95">
+          HLS or DASH,
+          <br />
+          the same engine
+        </h2>
+        <p style="max-width: 46ch">
+          Mattebox does not use hls.js or dash.js. Its engine reads both formats, and the rest is
+          shared. Your code is the same for both.
+        </p>
+      </div>
+      <div data-k="dh" style="position: absolute; pointer-events: auto">
+        <button type="button" class="doc" aria-pressed="true" data-protocol="hls">
+          <b>HLS playlist</b>
+          <span aria-hidden="true">
+            {hlsText}
+          </span>
+        </button>
+      </div>
+      <div data-k="dd" style="position: absolute; pointer-events: auto">
+        <button type="button" class="doc" aria-pressed="false" data-protocol="dash">
+          <b>DASH manifest</b>
+          <span aria-hidden="true">
+            {dashText}
+          </span>
+        </button>
+      </div>
+      <div
+        data-k="eng"
+        style="position: absolute; box-sizing: border-box; background: var(--color-vermilion); color: var(--color-on-vermilion); padding: clamp(10px, 1.4vw, 22px); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden"
+      >
+        <strong class="d" style="--s: clamp(22px, 2.2vw, 34px)">
+          Mattebox engine
+        </strong>
+        <ul
+          data-k="engl"
+          style="display: flex; flex-direction: column; gap: clamp(2px, .8vh, 8px); font-weight: 500; line-height: 1.3"
+        >
+          <li>Buffer</li>
+          <li>Quality</li>
+          <li>Tracks</li>
+          <li>DRM</li>
+          <li>Errors</li>
+        </ul>
+      </div>
+      <p
+        data-k="cap"
+        style="position: absolute; font-variant-numeric: tabular-nums; line-height: 1.35"
+      >
+        <strong class="d" style="--s: 26px; --lh: 1.1">
+          <span data-r="t">0:00</span>
+        </strong>
+        &nbsp; Change the format: the film keeps its position.
+      </p>
+    </div>
+    <div
+      data-k="build"
+      style="position: absolute; z-index: 2; opacity: 0; visibility: hidden; left: clamp(20px, 6vw, 96px)"
+    >
+      <h2
+        class="d"
+        style="--s: clamp(40px, 6vw, 92px); --lh: .95; font-size: clamp(30px, 3.6vw, 56px)"
+      >
+        Then add what you need
+      </h2>
+      <p
+        aria-hidden="true"
+        class="d"
+        style="--s: clamp(64px, 11vw, 176px); --lh: .82; margin-top: clamp(6px, 3vh, 34px); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap"
+      >
+        <span data-k="kb">{first.kilobytes.toFixed(1)}</span>
+        <span style="font-size: .32em; letter-spacing: 0; margin-left: .18em">KB</span>
+      </p>
+      <p
+        data-k="partname"
+        class="d"
+        style="--s: clamp(26px, 2.4vw, 34px); --lh: 1.05; margin-top: clamp(12px, 3vh, 30px)"
+      >
+        {first.name}
+      </p>
+      <p data-k="partwhat" style="margin-top: 8px; max-width: 34ch; min-height: 4.5em">
+        {first.what}
+      </p>
+    </div>
+    <div
+      data-k="whole"
+      style="position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(24px, 6vh, 64px); padding: 0 20px; text-align: center; opacity: 0; visibility: hidden"
+    >
+      <h2 class="d" style="--s: clamp(36px, 5vw, 72px)">
+        One player, {last.kilobytes.toFixed(1)} KB
+      </h2>
+      <p style="margin: 10px auto 0; max-width: 54ch">
+        HLS and the five other parts, minified and gzipped. Leave one out and your bundle is
+        smaller. The player with DASH alone is {dash.toFixed(1)} KB.
+      </p>
+    </div>
+  </div>
+</section>
+<div
+  class="still"
+  style="background: var(--color-paper); color: var(--color-night); padding-top: 40px"
+>
+  <div>
+    <h3 class="d">HLS or DASH, the same engine</h3>
+    <p>
+      Mattebox does not use hls.js or dash.js. Its engine reads both formats, and the rest is
+      shared: the buffer, the quality, the tracks, the DRM and the errors. Your code is the same for
+      both.
+    </p>
+  </div>
+  <div>
+    <h3 class="d">Change the format while it plays</h3>
+    <p>The film keeps its position when you change between HLS and DASH.</p>
+  </div>
+</div>
+<section
+  class="still-section"
+  style="padding: 72px clamp(20px, 6vw, 96px); max-width: 1100px; margin: 0 auto; box-sizing: border-box"
+>
+  <h2 class="d" style="--s: clamp(36px, 5vw, 72px)">
+    Then add what you need
+  </h2>
+  <p style="margin-top: 14px; max-width: 54ch">
+    Each row adds one part to the player. The size is the whole bundle, minified and gzipped.
+  </p>
+  <ul style="margin-top: 32px">
+    {parts.map((part) => (
+      <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding: 16px 0; border-top: 1px solid #4a4a52">
+        <strong class="d" style="--s: 28px; --lh: 1.1; flex: 0 0 200px">
+          {part.name}
+        </strong>
+        <span style="flex: 1 1 280px">{part.what}</span>
+        <span class="d" style="--s: 28px; --lh: 1.1">
+          {part.kilobytes.toFixed(1)} KB
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

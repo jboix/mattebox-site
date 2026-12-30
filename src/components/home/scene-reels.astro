@@ -1,0 +1,153 @@
+---
+/**
+ * A playlist, then a feed of reels on a phone.
+ */
+import { link } from "../../lib/url.ts";
+---
+
+<section
+  class="scene"
+  data-scene="play"
+  aria-label="Playlist and reels"
+  style="--len: 4.75; color: var(--color-paper)"
+>
+  <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
+  <div class="under">
+    <div class="stage behind">
+      <div
+        data-reel="0"
+        style="position: absolute; left: 0; top: 0; background-size: cover; will-change: transform; visibility: hidden"
+      >
+        <div style="position: absolute; inset: 0; border-radius: inherit; background: var(--color-night)"></div>
+      </div>
+      <div
+        data-reel="1"
+        style="position: absolute; left: 0; top: 0; background-size: cover; will-change: transform; visibility: hidden"
+      >
+        <div style="position: absolute; inset: 0; border-radius: inherit; background: var(--color-night)"></div>
+      </div>
+      <div
+        data-reel="2"
+        style="position: absolute; left: 0; top: 0; background-size: cover; will-change: transform; visibility: hidden"
+      >
+        <div style="position: absolute; inset: 0; border-radius: inherit; background: var(--color-night)"></div>
+      </div>
+      <div
+        data-reel="3"
+        style="position: absolute; left: 0; top: 0; background-size: cover; will-change: transform; visibility: hidden"
+      >
+        <div style="position: absolute; inset: 0; border-radius: inherit; background: var(--color-night)"></div>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+    <div data-k="row" style="position: absolute; inset: 0; z-index: 0; isolation: isolate">
+      <div
+        data-k="plist"
+        style="position: absolute; left: 0; top: 0; z-index: 2; will-change: transform"
+      ></div>
+      <div
+        data-lab="0"
+        style="position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; visibility: hidden; color: var(--color-paper); background: linear-gradient(to top, rgba(0,0,0,.7), transparent 34%)"
+      >
+        <div style="position: absolute; left: 9%; right: 9%; bottom: 5%">
+          <strong class="d" style="--s: clamp(20px, 2vw, 30px)"></strong>
+          <div style="margin-top: 10px; height: 3px; background: rgba(255,255,255,.35)">
+            <i style="display: block; height: 100%; transform-origin: 0 0; transform: scaleX(0); background: var(--color-vermilion)"></i>
+          </div>
+        </div>
+      </div>
+      <div
+        data-lab="1"
+        style="position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; visibility: hidden; color: var(--color-paper); background: linear-gradient(to top, rgba(0,0,0,.7), transparent 34%)"
+      >
+        <div style="position: absolute; left: 9%; right: 9%; bottom: 5%">
+          <strong class="d" style="--s: clamp(20px, 2vw, 30px)"></strong>
+          <div style="margin-top: 10px; height: 3px; background: rgba(255,255,255,.35)">
+            <i style="display: block; height: 100%; transform-origin: 0 0; transform: scaleX(0); background: var(--color-vermilion)"></i>
+          </div>
+        </div>
+      </div>
+      <div
+        data-lab="2"
+        style="position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; visibility: hidden; color: var(--color-paper); background: linear-gradient(to top, rgba(0,0,0,.7), transparent 34%)"
+      >
+        <div style="position: absolute; left: 9%; right: 9%; bottom: 5%">
+          <strong class="d" style="--s: clamp(20px, 2vw, 30px)"></strong>
+          <div style="margin-top: 10px; height: 3px; background: rgba(255,255,255,.35)">
+            <i style="display: block; height: 100%; transform-origin: 0 0; transform: scaleX(0); background: var(--color-vermilion)"></i>
+          </div>
+        </div>
+      </div>
+      <div
+        data-lab="3"
+        style="position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; visibility: hidden; color: var(--color-paper); background: linear-gradient(to top, rgba(0,0,0,.7), transparent 34%)"
+      >
+        <div style="position: absolute; left: 9%; right: 9%; bottom: 5%">
+          <strong class="d" style="--s: clamp(20px, 2vw, 30px)"></strong>
+          <div style="margin-top: 10px; height: 3px; background: rgba(255,255,255,.35)">
+            <i style="display: block; height: 100%; transform-origin: 0 0; transform: scaleX(0); background: var(--color-vermilion)"></i>
+          </div>
+        </div>
+      </div>
+      <div
+        data-k="pring"
+        aria-hidden="true"
+        style="position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; visibility: hidden; box-shadow: 0 0 0 8px var(--color-device), 0 0 0 10px #6d6d77, 0 30px 70px 10px rgba(0,0,0,.5)"
+      >
+        <i style="position: absolute; left: 34%; top: 1.7%; width: 32%; height: 3.4%; border-radius: 20px; background: var(--color-device)"></i>
+      </div>
+      <div
+        data-k="pnext"
+        aria-hidden="true"
+        style="position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; visibility: hidden; color: var(--color-paper); font: 600 clamp(14px, 1.2vw, 17px)/1 var(--font-sans)"
+      >
+        <div style="display: flex; gap: 5px">
+          <b></b>
+          <b></b>
+          <b></b>
+        </div>
+        <span style="display: block; margin-top: 9px">Preloading</span>
+      </div>
+    </div>
+    <div
+      data-k="ptext"
+      style="position: absolute; z-index: 6; pointer-events: none; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); top: clamp(16px, 5vh, 52px)"
+    >
+      <div class="step-text" data-step="0" style="width: 100%">
+        <h2 class="d">One video after another</h2>
+        <p class="say" style="--w: 46ch">
+          A playlist beside the video or over it, with next, repeat and shuffle. Near the end, a
+          card offers the next one.
+        </p>
+        <a class="more" style="pointer-events: auto" href={link("docs/playlist/playlist/")}>
+          Playlist guide
+        </a>
+      </div>
+      <div class="step-text" data-step="1" style="width: 100%; opacity: 0">
+        <h2 class="d" style="--s: clamp(38px, 5.4vw, 88px); --lh: .95">
+          The next reel is ready
+        </h2>
+        <p class="say" style="--w: 46ch">
+          In a feed, preload the next reel: its manifest and its first segments. It starts when you
+          swipe.
+        </p>
+        <a class="more" style="pointer-events: auto" href={link("docs/engine/getting-started/")}>
+          How preloading works
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<div
+  class="still"
+  style="background: var(--color-night); color: var(--color-paper); padding-top: 40px"
+>
+  <div>
+    <h3 class="d">One video after another</h3>
+    <p>
+      A playlist beside the video or over it, with next, repeat and shuffle. Near the end, a card
+      offers the next one.
+    </p>
+  </div>
+</div>

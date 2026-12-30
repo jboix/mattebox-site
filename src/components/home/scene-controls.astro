@@ -1,0 +1,83 @@
+---
+/**
+ * The controls beside the code that places them.
+ */
+import { codeLines, codeSteps } from "../../data/home.ts";
+
+const [first] = codeSteps;
+if (first === undefined) throw new Error("The example has no steps.");
+---
+
+<section
+  class="scene"
+  data-scene="controls"
+  aria-label="The controls"
+  style="--len: 2.1; color: var(--color-on-vermilion)"
+>
+  <div class="ground" style="background: var(--color-vermilion)" aria-hidden="true"></div>
+  <div
+    data-k="cstage"
+    class="stage"
+    style="box-sizing: border-box; padding: clamp(16px, 3.6vh, 40px) clamp(20px, 6vw, 96px) clamp(16px, 3.6vh, 40px)"
+  >
+    <div style="height: 100%; max-width: 1500px; margin: 0 auto; display: flex; flex-direction: column">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 48px">
+        <h2
+          class="d"
+          style="--s: clamp(34px, min(4vw, 7.4vh), 62px); --lh: .95; letter-spacing: -.012em"
+        >
+          You write a tag.
+          <br />
+          You get a control
+        </h2>
+        <p class="wide" style="max-width: 38ch; font-weight: 500">
+          The controls are tags, and their look is CSS. Choose a step, or use the player yourself.
+        </p>
+      </div>
+      <fieldset class="tabs" aria-label="Steps of the example">
+        {codeSteps.map((step, index) => (
+          <button
+            type="button"
+            class="tab"
+            data-tab={index}
+            aria-pressed={index === 0 ? "true" : "false"}
+            aria-label={step.name}
+          >
+            <span class="wide">{step.name}</span>
+          </button>
+        ))}
+      </fieldset>
+      <p
+        class="narrow"
+        data-k="stepname"
+        aria-hidden="true"
+        style="font-weight: 600; line-height: 1.2; margin: -24px 0 12px"
+      >
+        {first.name}
+      </p>
+      <div class="pair">
+        <div data-slot="controls" class="hold"></div>
+        <div style="min-width: 0; min-height: 0; container-type: size; background: var(--color-night); color: var(--color-paper); overflow: hidden">
+          <code class="codebox">
+            <span class="pan" data-k="pan" style={`--k: 0; --n: ${first.lines.length}`}>
+              {Object.entries(codeLines).map(([id, line]) => {
+                const place = first.lines.indexOf(id);
+                return (
+                  <span
+                    class="cl"
+                    data-line={id}
+                    style={`transform: translate(${line.indent}ch, ${(Math.max(0, place) * 1.55).toFixed(2)}em); opacity: ${place < 0 ? 0 : 1}; visibility: ${place < 0 ? "hidden" : "visible"}; clip-path: inset(0 ${place < 0 ? "100%" : "0%"} 0 0)`}
+                  >
+                    {line.words.map(([text, kind]) => (
+                      <span class={kind}>{text}</span>
+                    ))}
+                  </span>
+                );
+              })}
+            </span>
+          </code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

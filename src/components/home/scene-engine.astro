@@ -1,0 +1,200 @@
+---
+/**
+ * What the engine does when the network changes, a segment fails, or the stream has a gap.
+ */
+import { gapSegment, levels, pins, segments } from "../../data/home.ts";
+
+/** The width of one segment on the plot, in percent. */
+const slot = 100 / segments.length;
+/** Each segment's bar. The one the stream lacks a part of is narrower. */
+const bars = segments.map((segment, index) => {
+  const cut = index === gapSegment ? slot * 0.4 : 0;
+  return {
+    index,
+    left: `calc(${index * slot + cut}% + 3px)`,
+    width: `calc(${slot - cut}% - 6px)`,
+    low: segment.level > 1,
+  };
+});
+---
+
+<section
+  class="scene"
+  data-scene="engine"
+  aria-label="The engine"
+  style="--len: 5.5; color: var(--color-night)"
+>
+  <div class="ground" style="background: var(--color-paper)" aria-hidden="true"></div>
+  <div class="stage">
+    <div
+      data-k="etext"
+      style="position: absolute; left: clamp(20px, 6vw, 96px); top: clamp(18px, 6vh, 64px)"
+    >
+      <div class="step-text" data-step="0" style="right: 0">
+        <h2 class="d" style="--s: clamp(38px, 4.4vw, 76px); --lh: .95">
+          The picture follows the network
+        </h2>
+        <p class="say" style="--w: 50ch">
+          The engine measures each download, then picks the best quality that arrives in time.
+        </p>
+      </div>
+      <div class="step-text" data-step="1" style="right: 0; opacity: 0">
+        <h2 class="d" style="--s: clamp(38px, 4.4vw, 76px); --lh: .95">
+          The network slows down
+        </h2>
+        <p class="say" style="--w: 50ch">
+          The engine takes a lower quality while there is still film in the buffer, so playback does
+          not stop.
+        </p>
+      </div>
+      <div class="step-text" data-step="2" style="right: 0; opacity: 0">
+        <h2 class="d" style="--s: clamp(38px, 4.4vw, 76px); --lh: .95">
+          A segment fails
+        </h2>
+        <p class="say" style="--w: 50ch">
+          The engine asks for it again, then plays that part in another quality.
+        </p>
+      </div>
+      <div class="step-text" data-step="3" style="right: 0; opacity: 0">
+        <h2 class="d" style="--s: clamp(38px, 4.4vw, 76px); --lh: .95">
+          The stream has a gap
+        </h2>
+        <p class="say" style="--w: 50ch">
+          The engine moves playback past the part that is missing.
+        </p>
+      </div>
+      <div class="step-text" data-step="4" style="right: 0; opacity: 0">
+        <h2 class="d" style="--s: clamp(38px, 4.4vw, 76px); --lh: .95">
+          The film did not stop
+        </h2>
+        <p class="say" style="--w: 50ch">
+          Your page can follow each of these actions: the engine reports them as events.
+        </p>
+      </div>
+    </div>
+    <dl
+      data-k="estats"
+      aria-hidden="true"
+      style="position: absolute; right: clamp(20px, 6vw, 96px); display: flex; gap: clamp(16px, 2.4vw, 36px); font-variant-numeric: tabular-nums"
+    >
+      <div style="width: clamp(80px, 9vw, 128px)">
+        <dt style="font-size: 15px">Network</dt>
+        <dd class="d" style="--s: clamp(22px, 2.4vw, 34px); --lh: 1.1">
+          <span data-e="net">3.0 Mb/s</span>
+        </dd>
+      </div>
+      <div style="width: clamp(80px, 9vw, 128px)">
+        <dt style="font-size: 15px">Quality</dt>
+        <dd class="d" style="--s: clamp(22px, 2.4vw, 34px); --lh: 1.1">
+          <span data-e="q">720p</span>
+        </dd>
+      </div>
+      <div style="width: clamp(80px, 9vw, 128px)">
+        <dt style="font-size: 15px">Buffer</dt>
+        <dd class="d" style="--s: clamp(22px, 2.4vw, 34px); --lh: 1.1">
+          <span data-e="buf">4 s</span>
+        </dd>
+      </div>
+    </dl>
+    <div data-k="plot" aria-hidden="true" style="position: absolute; right: clamp(20px, 6vw, 96px)">
+      {levels.map(([name, height]) => (
+        <div
+          style={`position: absolute; left: 0; right: 0; bottom: ${height * 100}%; border-top: 1px solid #c9c0b2`}
+        >
+          <span
+            class="d"
+            style="--s: clamp(15px, 1.4vw, 20px); position: absolute; right: 100%; top: 0; transform: translateY(-50%); padding-right: 12px"
+          >
+            {name}
+          </span>
+        </div>
+      ))}
+      {bars.map((bar) => (
+        <div
+          data-seg={bar.index}
+          style={`position: absolute; bottom: 0; left: ${bar.left}; width: ${bar.width}; overflow: hidden; background: var(--color-night)`}
+        >
+          <div class="slice frames"></div>
+          <div class:list={["slice", { "frames-low": bar.low }]}></div>
+        </div>
+      ))}
+      <div
+        data-k="lost"
+        style="position: absolute; bottom: 0; box-sizing: border-box; border: 3px dashed #c23c26; color: #a82f1b; display: flex; align-items: center; justify-content: center"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 32 32"
+          width="60%"
+          style="max-width: 44px"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        >
+          <path d="M7 7L25 25M25 7L7 25"></path>
+        </svg>
+      </div>
+      <div
+        data-k="gap"
+        style="position: absolute; bottom: 0; background: repeating-linear-gradient(135deg, #c23c26 0 3px, transparent 3px 10px)"
+      ></div>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1400 100"
+        preserveAspectRatio="none"
+        style="position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; overflow: visible"
+      >
+        <path
+          data-k="line"
+          pathLength="1"
+          d="M0 0"
+          fill="none"
+          stroke-width="5"
+          stroke-linejoin="round"
+          vector-effect="non-scaling-stroke"
+          style="stroke: var(--color-vermilion)"
+        ></path>
+      </svg>
+      <span
+        data-k="lname"
+        class="d"
+        style="--s: clamp(16px, 1.5vw, 21px); position: absolute; left: 7.6%; bottom: 121%; color: #a83a26; white-space: nowrap; opacity: 0; transition: opacity .3s"
+      >
+        Network speed
+      </span>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; border-top: 3px solid var(--color-night)"></div>
+      {pins.map((pin) => (
+        <div
+          data-pin={pin.segment}
+          class="wide"
+          style={`position: absolute; left: ${(pin.segment * 100) / segments.length}%; top: calc(100% + 10px); padding-left: 12px; border-left: 3px solid var(--color-night); font-size: 16px; line-height: 1.3; opacity: 0`}
+        >
+          <strong class="d" style="--s: 20px; --lh: 1.15; display: block">
+            {pin.what}
+          </strong>
+          {pin.result}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<div
+  class="still"
+  style="background: var(--color-paper); color: var(--color-night); padding-top: 40px"
+>
+  <div>
+    <h3 class="d">The network slows down</h3>
+    <p>
+      The engine takes a lower quality while there is still film in the buffer, so playback does not
+      stop.
+    </p>
+  </div>
+  <div>
+    <h3 class="d">A segment fails</h3>
+    <p>The engine asks for it again, then plays that part in another quality.</p>
+  </div>
+  <div>
+    <h3 class="d">The stream has a gap</h3>
+    <p>The engine moves playback past the part that is missing.</p>
+  </div>
+</div>

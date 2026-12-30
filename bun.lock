@@ -10,6 +10,8 @@
         "@fontsource/barlow-condensed": "^5.3.1",
         "@fontsource/jetbrains-mono": "^5.3.1",
         "@mattebox/player": "^0.23.0",
+        "@mattebox/player-core": "^0.11.5",
+        "@mattebox/player-playlist": "^0.7.0",
         "astro": "^7.5.3",
         "mattebox": "^0.22.0",
       },
@@ -264,6 +266,8 @@
     "@mattebox/player": ["@mattebox/player@0.23.0", "", { "dependencies": { "@mattebox/player-core": "^0.11.5" }, "peerDependencies": { "mattebox": "^0.22.0" } }, "sha512-y9nH3ziAwnKoCNPO/wvbd967CLJdG0A+Goy95CNWe5ctvg8r1bv0tvBrMTGgxbjMdA0iyzHw9CiqIH0bjig8aw=="],
 
     "@mattebox/player-core": ["@mattebox/player-core@0.11.5", "", { "peerDependencies": { "mattebox": "^0.22.0" } }, "sha512-EVP0ZQc2JcR0GJ8Q1yOE/kned1Cn2TaIVCiarNU7T66CrlNc308mz8N9XDLWINN3ptjlUg8MyDxxr/vrwssXRg=="],
+
+    "@mattebox/player-playlist": ["@mattebox/player-playlist@0.7.0", "", { "peerDependencies": { "@mattebox/player": ">=0.20.0" } }, "sha512-eEEcBbe55h+7qVYumSgVHHxHRlZ65HPZ2OOl3jVir+foqlS8E/zp3X/LWuoXv11zT9v8yuYYosktiXHfIoXRuA=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.4", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || ^2.0.0-alpha.4", "@emnapi/runtime": "^1.7.1 || ^2.0.0-alpha.4" } }, "sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g=="],
 

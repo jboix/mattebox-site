@@ -1,0 +1,55 @@
+---
+/**
+ * The last slide: the command, and the player with all its controls.
+ */
+import { repositories } from "../../lib/site.ts";
+import { link } from "../../lib/url.ts";
+---
+
+<section
+  data-pass
+  data-point
+  aria-label="Get started"
+  style="position: relative; color: var(--color-on-vermilion); padding: clamp(72px, 14vh, 160px) clamp(20px, 6vw, 96px)"
+>
+  <div class="ground" style="background: var(--color-vermilion)" aria-hidden="true"></div>
+  <div style="max-width: 1300px; margin: 0 auto">
+    <h2 class="d" style="--s: clamp(52px, 9vw, 148px); --lh: .9; letter-spacing: -.015em">
+      Add it to your page
+    </h2>
+    <div
+      class="copyline"
+      style="margin-top: clamp(24px, 5vh, 48px); display: flex; align-items: stretch"
+    >
+      <code>npm install @mattebox/player mattebox</code>
+      <button type="button" class="step copy" data-copy="npm install @mattebox/player mattebox">
+        Copy
+      </button>
+    </div>
+    <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px">
+      <a class="btn full" href={link("docs/player/getting-started/")}>
+        Get started
+      </a>
+      <a class="btn line" href={repositories.player}>
+        Source on GitHub
+      </a>
+    </div>
+    <p style="margin-top: 28px; max-width: 46ch; font-weight: 500">
+      MIT licence for every package. No licence key, and no fee per view or domain. You already use
+      Video.js 10?{" "}
+      <a style="color: inherit; text-underline-offset: 5px" href={link("guides/video-js-10/")}>
+        Play the same engine in it
+      </a>
+      .
+    </p>
+    <div data-slot="end" class="hold final"></div>
+    <button type="button" class="btn line again" data-again>
+      Start again
+    </button>
+    <p class="credit">
+      The film is made of scenes from <a href="https://studio.blender.org/films/charge/">Charge</a>{" "}
+      by Blender Studio, cut and without sound, under{" "}
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </p>
+  </div>
+</section>

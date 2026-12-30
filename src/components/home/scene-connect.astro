@@ -1,0 +1,254 @@
+---
+/**
+ * Connectors and trackers: what comes into the player, and what it sends.
+ */
+import { link } from "../../lib/url.ts";
+---
+
+<section
+  class="scene"
+  data-scene="connect"
+  aria-label="Your content and your analytics"
+  style="--len: 4.6; color: var(--color-paper)"
+>
+  <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
+  <div class="under">
+    <div class="stage behind">
+      <div data-k="cback" class="hold" style="position: absolute"></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div style="position: absolute; z-index: 4; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); top: clamp(16px, 5vh, 52px)">
+      <div class="step-text" data-step="0" style="max-width: min(100%, 520px)">
+        <h2 class="d">Bring in your content</h2>
+        <p class="say" style="--w: 44ch">
+          A connector asks your CMS, your DAM and your licence server. The player builds itself from
+          the answers.
+        </p>
+        <a class="more" href={link("docs/player-core/connectors/")}>
+          How connectors work
+        </a>
+      </div>
+      <div class="step-text" data-step="1" style="max-width: min(100%, 520px); opacity: 0">
+        <h2 class="d" style="--s: clamp(36px, 4.4vw, 76px); --lh: .95">
+          Know what they watch
+        </h2>
+        <p class="say" style="--w: 44ch">
+          A tracker sends the events you choose to your analytics and your monitoring. The player
+          has no tracking of its own.
+        </p>
+        <a class="more" href={link("docs/player/trackers/")}>
+          How trackers work
+        </a>
+      </div>
+    </div>
+    <div aria-hidden="true">
+      <div data-k="cgraph" style="position: absolute; opacity: 0">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          style="position: absolute; inset: 0; width: 100%; height: 100%"
+        >
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-opacity=".75" style="stop-color: var(--color-vermilion)"></stop>
+              <stop offset="1" stop-opacity=".08" style="stop-color: var(--color-vermilion)"></stop>
+            </linearGradient>
+          </defs>
+          <g data-k="creveal">
+            <path
+              d="M0 34C4 26 9 24 14 28S24 40 30 38S36 52 40 50S50 22 57 20S68 34 74 36S88 48 100 58V100H0Z"
+              fill="url(#cg)"
+            ></path>
+            <path
+              d="M0 34C4 26 9 24 14 28S24 40 30 38S36 52 40 50S50 22 57 20S68 34 74 36S88 48 100 58"
+              fill="none"
+              stroke-width="4"
+              vector-effect="non-scaling-stroke"
+              style="stroke: var(--color-vermilion)"
+            ></path>
+            <path
+              d="M0 96C5 78 10 70 18 68S32 66 38 70S46 84 52 84S62 70 70 67S90 66 100 66"
+              fill="none"
+              stroke-width="3"
+              vector-effect="non-scaling-stroke"
+              style="stroke: var(--color-paper)"
+            ></path>
+          </g>
+        </svg>
+        <div
+          data-ev="0"
+          style="position: absolute; left: 0%; bottom: 0; height: 100%; opacity: 0; transition: opacity .25s"
+        >
+          <i style="position: absolute; left: -1px; top: 0; bottom: 0; border-left: 2px dotted rgba(243,237,228,.5)"></i>
+          <span style="position: absolute; top: 0; left: -1px; padding: 7px 11px; border-radius: 3px; background: var(--color-paper); color: var(--color-on-vermilion); font: 600 clamp(14px, 1.2vw, 17px)/1 var(--font-sans)">
+            Play
+          </span>
+        </div>
+        <div
+          data-ev="1"
+          style="position: absolute; left: 36%; bottom: 0; height: 100%; opacity: 0; transition: opacity .25s"
+        >
+          <i style="position: absolute; left: -1px; top: 0; bottom: 0; border-left: 2px dotted rgba(243,237,228,.5)"></i>
+          <span style="position: absolute; top: 0; left: -1px; padding: 7px 11px; border-radius: 3px; background: var(--color-paper); color: var(--color-on-vermilion); font: 600 clamp(14px, 1.2vw, 17px)/1 var(--font-sans)">
+            Pause
+          </span>
+        </div>
+        <div
+          data-ev="2"
+          style="position: absolute; left: 54%; bottom: 0; height: 100%; opacity: 0; transition: opacity .25s"
+        >
+          <i style="position: absolute; left: -1px; top: 0; bottom: 0; border-left: 2px dotted rgba(243,237,228,.5)"></i>
+          <span style="position: absolute; top: 0; left: -1px; padding: 7px 11px; border-radius: 3px; background: var(--color-paper); color: var(--color-on-vermilion); font: 600 clamp(14px, 1.2vw, 17px)/1 var(--font-sans)">
+            Seek
+          </span>
+        </div>
+        <div
+          data-ev="3"
+          style="position: absolute; left: 100%; bottom: 0; height: 100%; opacity: 0; transition: opacity .25s"
+        >
+          <i style="position: absolute; left: -1px; top: 0; bottom: 0; border-left: 2px dotted rgba(243,237,228,.5)"></i>
+          <span style="position: absolute; top: 0; right: -1px; padding: 7px 11px; border-radius: 3px; background: var(--color-paper); color: var(--color-on-vermilion); font: 600 clamp(14px, 1.2vw, 17px)/1 var(--font-sans)">
+            End
+          </span>
+        </div>
+        <div
+          data-k="chand"
+          style="position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--color-paper)"
+        ></div>
+        <div
+          class="d"
+          style="--s: clamp(17px, 1.5vw, 22px); --lh: 1.2; position: absolute; left: 0; top: calc(100% + 14px); display: flex; flex-wrap: wrap; gap: 4px 28px; white-space: nowrap"
+        >
+          <span style="color: #f0745e">Analytics: viewers</span>
+          <span style="color: var(--color-paper)">Monitoring: buffer</span>
+        </div>
+      </div>
+      <div
+        data-k="cplay"
+        style="position: absolute; z-index: 1; overflow: hidden; box-shadow: 0 0 0 2px var(--color-steel)"
+      >
+        <div data-k="cpics" style="position: absolute; inset: 0; opacity: 0">
+          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), transparent 35%, transparent 70%, rgba(0,0,0,.5))"></div>
+        </div>
+        <div
+          data-k="clock"
+          style="position: absolute; left: 50%; top: 50%; width: 17%; transform: translate(-50%, -50%); color: var(--color-paper)"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 32 32"
+            width="100%"
+            fill="currentColor"
+            style="display: block; "
+          >
+            <path
+              fill-rule="evenodd"
+              d="M7 14h18v13H7zM14.75 18.5v4.5h2.5v-4.5zM9.75 14V11A6.25 6.25 0 0 1 22.25 11V14H19.75V11A3.75 3.75 0 0 0 12.25 11V14z"
+            ></path>
+          </svg>
+        </div>
+        <strong
+          data-k="ctitle"
+          class="d"
+          style="--s: clamp(22px, 2.6vw, 42px); position: absolute; left: 4%; top: 6%; opacity: 0"
+        >
+          Charge
+        </strong>
+      </div>
+      <div
+        data-k="cbar"
+        style="position: absolute; z-index: 2; height: 5px; display: flex; gap: 4px; opacity: 0"
+      >
+        <i style="flex: 25; background: rgba(243,237,228,.5)"></i>
+        <i style="flex: 25; background: rgba(243,237,228,.5)"></i>
+        <i style="flex: 25; background: rgba(243,237,228,.5)"></i>
+        <i style="flex: 25; background: rgba(243,237,228,.5)"></i>
+      </div>
+      <svg
+        aria-hidden="true"
+        data-k="cables"
+        style="position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible"
+      >
+        <g data-cable="0">
+          <line y1="0" y2="0" stroke="#5a5a63" stroke-dasharray="4 8"></line>
+          <line x1="0" y1="0" y2="0" style="stroke: var(--color-vermilion)"></line>
+        </g>
+        <g data-cable="1">
+          <line y1="0" y2="0" stroke="#5a5a63" stroke-dasharray="4 8"></line>
+          <line x1="0" y1="0" y2="0" style="stroke: var(--color-vermilion)"></line>
+        </g>
+        <g data-cable="2">
+          <line y1="0" y2="0" stroke="#5a5a63" stroke-dasharray="4 8"></line>
+          <line x1="0" y1="0" y2="0" style="stroke: var(--color-vermilion)"></line>
+        </g>
+      </svg>
+      <div data-src="0" class="src">
+        <div class="rack">
+          <b>CMS</b>
+          <div>
+            <i></i>
+            <i></i>
+            <span>Charge</span>
+            <em></em>
+          </div>
+          <div>
+            <i></i>
+            <i></i>
+            <span>3 chapters</span>
+            <em></em>
+          </div>
+          <div>
+            <i></i>
+            <i></i>
+            <span>2 languages</span>
+            <em></em>
+          </div>
+        </div>
+      </div>
+      <div data-src="1" class="src">
+        <div class="reelstrip">
+          <div class="perf"></div>
+          <div class="shots">
+            <div class="s4"></div>
+            <div class="s3 wide"></div>
+            <div class="s1 wide"></div>
+          </div>
+          <div class="perf"></div>
+          <b class="tag">DAM</b>
+        </div>
+      </div>
+      <div data-src="2" class="src">
+        <div class="pass">
+          <b class="tag">Licences</b>
+          <svg aria-hidden="true" viewBox="0 0 64 32" style="fill: var(--color-on-vermilion)">
+            <path
+              fill-rule="evenodd"
+              d="M15 3a13 13 0 0 1 12.5 9.500H61V20h-5v7h-7v-7H27.500A13 13 0 1 1 15 3zM15 10.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11z"
+            ></path>
+          </svg>
+          <span class="wide">
+            Widevine
+            <br />
+            PlayReady
+            <br />
+            FairPlay
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div
+  class="still"
+  style="background: var(--color-night); color: var(--color-paper); padding-top: 40px"
+>
+  <div>
+    <h3 class="d">Bring in your content</h3>
+    <p>
+      A connector asks your CMS, your DAM and your licence server. The player builds itself from the
+      answers.
+    </p>
+  </div>
+</div>

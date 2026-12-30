@@ -1,0 +1,71 @@
+---
+/**
+ * The size of the engine with every feature, against the other engines.
+ */
+import type { SizeChart } from "../../lib/size-chart.ts";
+import { link } from "../../lib/url.ts";
+
+interface Props {
+  /** The engines' sizes, Mattebox first. */
+  chart: SizeChart;
+}
+
+const { chart } = Astro.props;
+const most = Math.max(...chart.rows.map((row) => row.kilobytes));
+/** How the page writes a name the chart holds in lower case. */
+const names: Readonly<Record<string, string>> = {
+  mattebox: "Mattebox",
+  "shaka player": "Shaka Player",
+};
+/**
+ * An engine's name and the version the chart measured.
+ *
+ * @param label - The engine's label in the chart.
+ * @returns The name and the version.
+ */
+const versionOf = (label: string) => {
+  const row = chart.rows.find((each) => each.label === label);
+  if (row === undefined) throw new Error(`The chart has no ${label}.`);
+  return `${names[label] ?? label} ${row.detail.replace(/^v/, "")}`;
+};
+---
+
+<section
+  data-pass
+  data-point
+  data-scene="chart"
+  style="position: relative; color: var(--color-night); padding: clamp(64px, 12vh, 140px) clamp(20px, 6vw, 96px)"
+>
+  <div class="ground" style="background: var(--color-paper)" aria-hidden="true"></div>
+  <div style="max-width: 1240px; margin: 0 auto">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px 40px">
+      <h2 class="d" style="--s: clamp(36px, 5vw, 76px); letter-spacing: -.01em">
+        The engine, with every feature
+      </h2>
+      <div
+        data-slot="chart"
+        class="hold"
+        aria-hidden="true"
+        style="flex: none; width: clamp(130px, 27vw, 380px); aspect-ratio: 1.95"
+      ></div>
+    </div>
+    <ul style="margin-top: clamp(28px, 5vh, 52px); display: flex; flex-direction: column; gap: 10px">
+      {chart.rows.map((row, index) => (
+        <li class:list={{ ours: index === 0 }}>
+          <div
+            class="d bar"
+            data-bar={row.kilobytes / most}
+            style={`width: ${(row.kilobytes / most) * 78}%`}
+          >
+            {names[row.label] ?? row.label}
+          </div>
+          <span class="d">{Math.round(row.kilobytes * 10) / 10} KB</span>
+        </li>
+      ))}
+    </ul>
+    <p style="margin-top: 24px; font-size: 16px; max-width: 70ch">
+      Minified and gzipped. {versionOf("hls.js")} plays HLS only, {versionOf("dash.js")} plays DASH
+      only, {versionOf("shaka player")} plays both. <a href={link("size/")} style="color: inherit">How we measure</a>
+    </p>
+  </div>
+</section>

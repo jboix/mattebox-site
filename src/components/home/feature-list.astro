@@ -1,0 +1,403 @@
+---
+/**
+ * More features, each with its docs.
+ */
+import { link } from "../../lib/url.ts";
+---
+
+<section
+  data-point
+  aria-label="More features"
+  style="background: var(--color-night); padding: clamp(56px, 10vh, 120px) clamp(20px, 6vw, 96px)"
+>
+  <div style="max-width: 1300px; margin: 0 auto">
+    <h2 class="d" style="--s: clamp(40px, 6vw, 92px); --lh: .95">
+      More features
+    </h2>
+    <ul style="margin-top: clamp(28px, 5vh, 56px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px 36px">
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M7 14h18v13H7zM14.75 18.5v4.5h2.5v-4.5zM9.75 14V11A6.25 6.25 0 0 1 22.25 11V14H19.75V11A3.75 3.75 0 0 0 12.25 11V14z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/engine/drm/")}>
+              DRM
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            Widevine, PlayReady, FairPlay and WisePlay
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M4.75 13h2.5v6h-2.5zM9.75 9h2.5v14h-2.5zM14.75 5h2.5v22h-2.5zM19.75 10.5h2.5v11h-2.5zM24.75 13.5h2.5v5h-2.5z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/engine/audio-and-text/")}>
+              Audio tracks
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            Languages, channels and audio description
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M5 22L10 18.1L10 27L5 27zM13.5 15.4L18.5 11.6L18.5 27L13.5 27zM22 8.9L27 5L27 27L22 27z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/engine/quality-and-abr/")}>
+              Adaptive quality
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            From the network and the buffer
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M5 22L10 18.1V27H5zM13.5 15.4L18.5 11.6V27H13.5zM22 8.9L27 5V27H22zM23.5 9.63V25.5H25.5V8.07z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/player/the-element/#data-saver-the-saver-attribute")}>
+              Data saver
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            Three levels, with the data an hour takes
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path fill-rule="evenodd" d="M4 7L15 16L4 25zM16 7L27 16L16 25z"></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/engine/trick-play/")}>
+              Trick play
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            Fast forward and rewind with pictures
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M16 3a13 13 0 1 1 0 26a13 13 0 1 1 0-26zM16 5.5a10.5 10.5 0 1 0 0 21a10.5 10.5 0 1 0 0-21zM14.7 9h2.6v6.5l4.7 2.8l-1.3 2.2l-6-3.5z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/engine/live-streaming/#low-latency-hls")}>
+              Low latency
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            LL-HLS and LL-DASH, for live
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M2.5 23L5.9 13L8.1 13L11.5 23zM7 16.53L7.64 18.4L6.36 18.4zM5.65 20.5L8.35 20.5L9.2 23L4.8 23zM12.5 23L19.5 6L22.5 6L29.5 23zM21 9.64L23.45 15.6L18.55 15.6zM17.48 18.2L24.52 18.2L26.5 23L15.5 23z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/subtitle-translation/subtitle-translation/")}>
+              Translated subtitles
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            On the device, where the browser can do it
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M14.24 20.24A6 6 0 1 1 14.24 11.76L12.47 13.53A3.5 3.5 0 1 0 12.47 18.47zM26.24 20.24A6 6 0 1 1 26.24 11.76L24.47 13.53A3.5 3.5 0 1 0 24.47 18.47z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/live-captions/live-captions/")}>
+              Live captions
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            From the speech, where the browser has it
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M1.2 9h2.2v5.9h4V9h2.2v14h-2.2v-5.9h-4V23h-2.2zM11.8 9h4.2a4.2 4.2 0 0 1 4.2 4.2v5.6a4.2 4.2 0 0 1-4.2 4.2h-4.2zM14 11.2v9.6h2a2 2 0 0 0 2-2v-5.6a2 2 0 0 0-2-2zM22.4 9H26.7a4.1 4.1 0 0 1 1.7 7.83L31 23h-2.5L26.1 17.2H24.6V23h-2.2zM24.6 11.2v3.8H26.7a1.9 1.9 0 0 0 0-3.8z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/engine/quality-and-abr/#the-hdr-stage")}>
+              HDR
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            Only where the screen can show it
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path fill-rule="evenodd" d="M4 6h24v20H4zM6.5 8.5v15h19v-15zM15 15h8v6h-8z"></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/player/the-element/#control-elements")}>
+              Picture in picture
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            And fullscreen
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M4 6H28V23.25H23V20.75H25.5V8.5H6.5V20.75H9V23.25H4zM16 17.5L23.5 27L8.5 27z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/engine/hls-and-dash/#airplay")}>
+              AirPlay
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            From Safari
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M7.69 26.31A11.75 11.75 0 1 1 24.31 26.31L22.54 24.54A9.25 9.25 0 1 0 9.46 24.54zM16.41 20.31L21.14 11.87L13.66 17.99z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/player/the-element/#control-elements")}>
+              Speed
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            The rates you choose
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M13.92 6.99L14.15 3.64L17.85 3.64L18.08 6.99L20.9 8.16L23.44 5.95L26.05 8.56L23.84 11.1L25.01 13.92L28.36 14.15L28.36 17.85L25.01 18.08L23.84 20.9L26.05 23.44L23.44 26.05L20.9 23.84L18.08 25.01L17.85 28.36L14.15 28.36L13.92 25.01L11.1 23.84L8.56 26.05L5.95 23.44L8.16 20.9L6.99 18.08L3.64 17.85L3.64 14.15L6.99 13.92L8.16 11.1L5.95 8.56L8.56 5.95L11.1 8.16zM16 11.75A4.25 4.25 0 1 1 16 20.25A4.25 4.25 0 1 1 16 11.75z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/player/languages/")}>
+              12 languages
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            For every control
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M3 8h26v16H3zM5.5 10.5v11h21v-11zM8 12.5h3v3H8zM13 12.5h3v3h-3zM18 12.5h3v3h-3zM9 17.5h14v2.500H9z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/tv/tv/")}>
+              Keyboard and remote
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            Keys on a computer, arrows on a TV
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M16 27L5 16a6.5 6.5 0 0 1 0-9a6.5 6.5 0 0 1 9 0l2 2l2-2a6.5 6.5 0 0 1 9 0a6.5 6.5 0 0 1 0 9z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/preferences/preferences/")}>
+              Preferences
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            The choices stay for the next visit
+          </p>
+        </div>
+      </li>
+      <li style="position: relative; display: flex; gap: 16px; align-items: flex-start">
+        <svg
+          viewBox="0 0 32 32"
+          width="40"
+          height="40"
+          aria-hidden="true"
+          style="fill: var(--color-vermilion); flex: none"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M3 15h6l3-9l6 20l4-11h7v2.5h-5.200L18 30L12 12.500L10.8 17.500H3z"
+          ></path>
+        </svg>
+        <div>
+          <h3 class="d" style="--s: 24px; --lh: 1.1">
+            <a class="lk" href={link("docs/diagnostics/diagnostics/")}>
+              Diagnostics
+            </a>
+          </h3>
+          <p style="margin-top: 4px; font-size: 16px; line-height: 1.4; color: var(--color-paper-dim)">
+            What the session does, and a report to send
+          </p>
+        </div>
+      </li>
+    </ul>
+    <p style="margin-top: 48px">
+      <a href={link("features/")} style="color: var(--color-paper)">
+        All features, each with its documentation
+      </a>
+    </p>
+  </div>
+</section>
