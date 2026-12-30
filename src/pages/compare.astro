@@ -3,11 +3,16 @@
  * The comparison: what each player states it supports, beside the bytes it costs, then the
  * smaller comparisons the home page does not show, and the licence and price of each player.
  */
+
+import Band from '../components/band.astro';
+import Icon from '../components/icon.astro';
+import PageHead from '../components/page-head.astro';
 import SizeBars from '../components/size-bars.astro';
 import SupportMark from '../components/support-mark.astro';
 import { compared, comparedOn } from '../data/compare.ts';
 import { featureGroups } from '../data/features.ts';
 import { guides } from '../data/guides.ts';
+import type { IconName } from '../data/icons.ts';
 import {
   type Cell,
   matrix,
@@ -24,7 +29,6 @@ import { link } from '../lib/url.ts';
 
 const sizes = readSizes();
 const books = collectedBooks();
-const yes = (value: boolean) => (value ? 'Yes' : 'No');
 
 const features = featureGroups.flatMap((group) => group.features);
 const rows = matrix.flatMap((group) => group.rows);
@@ -98,6 +102,17 @@ const legend: readonly [Support, string][] = [
   ['no', 'Stated as missing'],
   ['unstated', 'Not stated either way'],
 ];
+/** The icon of each group of the matrix, by its title. */
+const groupIcons: Readonly<Record<string, IconName>> = {
+  Protocols: 'protocols',
+  'DRM and quality': 'drm',
+  'Subtitles, captions and audio': 'text',
+  Navigation: 'navigation',
+  Network: 'network',
+  Ads: 'ads',
+  'Playlist, TV and casting': 'tv',
+  'The player': 'controls',
+};
 const hlsRival = sizes.hls.rows[1];
 ---
 
@@ -106,15 +121,13 @@ const hlsRival = sizes.hls.rows[1];
   description="Mattebox against Shaka Player, video.js 10, Bitmovin and THEOplayer: what each states it supports, the measured bundle sizes, licence and price."
   current="compare"
 >
-  <div class="container section">
-    <p class="eyebrow">Compare</p>
-    <h1 class="section-title">Mattebox and other players</h1>
-    <p class="lede">
+  <PageHead title="Mattebox and other players">
+    <p>
       What each player states it supports, beside what it costs your viewers in bytes. Every cell
       links to its source.
     </p>
-
-    <section class="block">
+  </PageHead>
+  <Band tone="page">
       <h2>Player size</h2>
       <p>
         Each row is a whole player: its interface, its styles, HLS, DASH, MPEG-TS and DRM. Mattebox
@@ -124,9 +137,9 @@ const hlsRival = sizes.hls.rows[1];
       <p class="note">
         <a href="#what-the-sizes-count">What the sizes count</a> explains each row.
       </p>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="night">
       <h2>Features</h2>
       <p>
         {rows.length} features, and what each player states about them. @mattebox/player has{' '}
@@ -143,6 +156,36 @@ const hlsRival = sizes.hls.rows[1];
           ))
         }
       </ul>
+      <ul class="strips">
+        {
+          columns.map((column) => (
+            <li class:list={{ ours: column.id === 'mattebox' }}>
+              <h3>
+                {column.name}
+                <span>
+                  {count(column.id, 'yes')} of {rows.length}
+                </span>
+              </h3>
+              <div
+                class="strip"
+                role="img"
+                aria-label={legend
+                  .map(([support, meaning]) => `${meaning}: ${count(column.id, support)}`)
+                  .join(', ')}
+              >
+                {rows.map((row) => (
+                  <i class={cellOf(row, column.id).support} title={row.label} />
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+  </Band>
+
+  <Band>
+      <h2>Each feature, with its source</h2>
+      <p>Choose a mark to read where the project states it.</p>
       <div class="scroll">
         <table class="matrix">
           <thead>
@@ -163,7 +206,10 @@ const hlsRival = sizes.hls.rows[1];
               <tbody>
                 <tr class="group">
                   <th scope="colgroup" colspan={columns.length + 1}>
-                    {group.title}
+                    <span class="group-name">
+                      <Icon name={groupIcons[group.title] ?? 'controls'} size={34} />
+                      {group.title}
+                    </span>
                   </th>
                 </tr>
                 {group.rows.map((row) => (
@@ -289,9 +335,9 @@ const hlsRival = sizes.hls.rows[1];
           </li>
         </ul>
       </div>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="night">
       <h2>Against video.js 10's own engine</h2>
       <p>
         Video.js 10 has its own HLS engine, SPF. It plays HLS with fMP4 segments and{' '}
@@ -317,22 +363,22 @@ const hlsRival = sizes.hls.rows[1];
         leaves out React and compresses with brotli at quality 11. The charts here use gzip at level
         9.
       </p>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="page">
       <h2>Engine presets</h2>
       <p>
         The engine is a kernel and the stages you add. A preset is a ready-made list. An HLS-only
         page downloads the first rows, and nothing of DASH or DRM.
       </p>
-      <SizeBars chart={sizes.presets} />
+      <SizeBars chart={sizes.presets} plain />
       <p class="note">
         See <a href={link('docs/engine/presets-and-stages/')}>presets and stages</a> for what each
         preset holds.
       </p>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="night">
       <h2>The engine alone</h2>
       <p>
         The part that reads the stream, against the engines other players are built on. Mattebox
@@ -346,9 +392,9 @@ const hlsRival = sizes.hls.rows[1];
         repositories. Each one installs the other players from npm at the version shown and bundles
         them the same way, so you can run it and get the same numbers.
       </p>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="page">
       <h2>HLS alone</h2>
       <p>
         An engine that plays HLS with fMP4 and MPEG-TS segments and DRM, without a player
@@ -369,9 +415,9 @@ const hlsRival = sizes.hls.rows[1];
           that HLS, MPEG-TS and DRM need, without its interface.
         </li>
       </ul>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="night">
       <h2>Licence and price</h2>
       <div class="scroll">
         <table class="licences">
@@ -394,8 +440,8 @@ const hlsRival = sizes.hls.rows[1];
                     <a href={each.source}>{each.licence}</a>
                   </td>
                   <td>{each.price}</td>
-                  <td>{yes(each.hls)}</td>
-                  <td>{yes(each.dash)}</td>
+                  <td><SupportMark support={each.hls ? 'yes' : 'no'} /></td>
+                  <td><SupportMark support={each.dash ? 'yes' : 'no'} /></td>
                   <td>{each.interface}</td>
                 </tr>
               ))
@@ -407,21 +453,25 @@ const hlsRival = sizes.hls.rows[1];
         Checked on {comparedOn}. Each licence links to where its project states it. Bitmovin and
         Dolby publish their own prices, so this table does not repeat them.
       </p>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="vermilion">
       <h2>Migrate from another player</h2>
-      <ul>
+      <ul class="migrate">
         {
           guides.slice(0, 4).map((guide) => (
             <li>
-              <a href={link(guidePath(guide.slug))}>{guide.name}</a>
+              <a href={link(guidePath(guide.slug))}>
+                {guide.name}
+                <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+                  <path d="M5 16h21M17 7l9 9-9 9" />
+                </svg>
+              </a>
             </li>
           ))
         }
       </ul>
-    </section>
-  </div>
+  </Band>
 </Base>
 
 <script>
@@ -478,17 +528,9 @@ const hlsRival = sizes.hls.rows[1];
 </script>
 
 <style>
-  .block {
-    margin-top: 64px;
-  }
-
-  .block h2 {
-    font-size: 2rem;
-    padding-bottom: 8px;
-    border-bottom: 3px solid var(--color-ink);
-  }
-
   .scroll {
+    /* A frame for the hidden words of the marks, which would widen the page. */
+    position: relative;
     overflow-x: auto;
   }
 
@@ -525,8 +567,7 @@ const hlsRival = sizes.hls.rows[1];
     margin: 24px 0 32px;
     padding: 0;
     list-style: none;
-    font-size: 0.875rem;
-    color: var(--color-ink-secondary);
+    font-size: 1rem;
   }
 
   .legend li {
@@ -550,9 +591,7 @@ const hlsRival = sizes.hls.rows[1];
   }
 
   thead th {
-    font: 500 0.6875rem / 1.2 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 0.9375rem / 1.2 var(--font-sans);
     color: var(--color-ink-secondary);
     vertical-align: bottom;
   }
@@ -589,9 +628,120 @@ const hlsRival = sizes.hls.rows[1];
     border-bottom: 0;
   }
 
-  /* The highlight is a quiet tint; vermilion only marks the top of Mattebox's column. */
-  .ours {
-    background: var(--color-surface-muted);
+  /* Mattebox's column has the brand's ground, so its marks and words take the ink for it. */
+  .matrix .ours,
+  .licences .ours {
+    --color-ground: var(--color-vermilion);
+    --color-ink: var(--color-on-vermilion);
+    --color-ink-secondary: var(--color-on-vermilion);
+    --color-ok-ink: var(--color-on-vermilion);
+    --color-accent: var(--color-on-vermilion);
+    background: var(--color-vermilion);
+    color: var(--color-on-vermilion);
+  }
+
+  .matrix td.ours {
+    border-bottom-color: rgba(23, 23, 26, 0.25);
+  }
+
+  /* One square for each feature of the table, in its order. */
+  .strips {
+    display: grid;
+    gap: clamp(20px, 3.4vh, 32px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .strips h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 8px;
+    font-size: clamp(1.5rem, 2.1vw, 2.125rem);
+  }
+
+  .strip {
+    display: flex;
+    gap: 4px;
+  }
+
+  .strip i {
+    flex: 1;
+    height: clamp(30px, 5.4vh, 46px);
+    box-sizing: border-box;
+    border: 2px solid transparent;
+    background: var(--color-paper);
+  }
+
+  .strip .partial {
+    background: linear-gradient(to top, var(--color-paper) 50%, #4c4c55 50%);
+  }
+
+  .strip .no {
+    border-color: #77777f;
+    background: none;
+  }
+
+  .strip .unstated {
+    background: #3a3a42;
+  }
+
+  .strips .ours i {
+    background: var(--color-vermilion);
+  }
+
+  @media (max-width: 900px) {
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(17, 1fr);
+      gap: 3px;
+    }
+
+    .strip i {
+      height: 20px;
+    }
+  }
+
+  .group-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .group-name :global(svg) {
+    color: var(--color-vermilion);
+  }
+
+  .migrate {
+    margin: clamp(20px, 4vh, 40px) 0 0;
+    padding: 0;
+    border-top: 3px solid var(--color-ink);
+    list-style: none;
+  }
+
+  .migrate a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-border);
+    color: inherit;
+    font: 600 clamp(1.75rem, 3vw, 2.75rem) / 1 var(--font-display);
+    text-decoration: none;
+  }
+
+  .migrate svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.5;
+    transition: transform 0.25s;
+  }
+
+  .migrate a:hover svg {
+    transform: translateX(8px);
   }
 
   .matrix .feature {
@@ -613,29 +763,18 @@ const hlsRival = sizes.hls.rows[1];
   .matrix .name {
     display: block;
     font: 600 0.9375rem / 1.25 var(--font-sans);
-    letter-spacing: 0;
-    text-transform: none;
     color: var(--color-ink);
   }
 
   .matrix .version {
     display: block;
     margin-top: 4px;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .matrix .player.ours {
-    box-shadow: inset 0 3px 0 var(--color-vermilion);
   }
 
   .matrix .group th {
-    padding: 28px 0 8px;
-    border-bottom: 1px solid var(--color-border);
-    font: 500 0.6875rem / 1.2 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-ink-secondary);
+    padding: 40px 0 10px;
+    border-bottom: 3px solid var(--color-ink);
+    font: 600 1.625rem / 1 var(--font-display);
     background: var(--color-ground);
   }
 
@@ -728,15 +867,31 @@ const hlsRival = sizes.hls.rows[1];
 
   .matrix .total {
     display: block;
-    font: 600 1.75rem / 1 var(--font-display);
+    font: 600 2.5rem / 1 var(--font-display);
   }
 
   .matrix .size {
-    font: 600 1rem / 1.2 var(--font-mono);
+    font: 600 1.375rem / 1.2 var(--font-display);
     white-space: nowrap;
   }
 
   .matrix tfoot .feature {
     font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .matrix {
+      min-width: 560px;
+    }
+
+    .matrix .name,
+    .matrix .version {
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
+    }
+
+    .matrix .size {
+      font-size: 1rem;
+    }
   }
 </style>

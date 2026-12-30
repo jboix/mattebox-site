@@ -3,6 +3,9 @@
  * Everything a reader can open and use in a browser: the demos, the playground, the editor, the
  * cast receiver and the Video.js adapter.
  */
+
+import FeatureDemo from '../components/feature-demo.astro';
+import PageHead from '../components/page-head.astro';
 import { tryables } from '../data/try.ts';
 import Base from '../layouts/base.astro';
 import { collectedBooks, latestOf } from '../lib/docs.ts';
@@ -21,73 +24,107 @@ const docsOf = (id: string) => {
   description="Open Mattebox in your browser: the player demo, the engine playground, the player editor, the playlist, reels, ads, 360° and TV demos, the cast receiver, and the Video.js adapter."
   current="try"
 >
-  <div class="container section">
-    <p class="eyebrow">Try it</p>
-    <h1 class="section-title">Open it in your browser</h1>
-    <p class="lede">
+  <PageHead title="Open it in your browser" tone="vermilion">
+    <p>
       Nothing to install. Each page runs the current main branch of its repository, and takes your
       own stream URL.
     </p>
-
-    <div class="grid">
+  </PageHead>
+  <div class="container section">
+    <ul class="demos">
       {
         tryables.map((each) => {
           const docs = each.book === undefined ? undefined : docsOf(each.book);
           return (
-            <article class="card item">
+            <li>
+              <div class="picture">
+                <FeatureDemo name={each.picture} />
+              </div>
               <h2>
                 <a href={each.href}>{each.name}</a>
               </h2>
               <p>{each.what}</p>
               <p class="links">
-                <a class="button button-secondary" href={each.href}>
-                  Open
-                </a>
                 {docs !== undefined && <a href={docs.href}>{docs.name} docs</a>}
                 <a href={each.source}>Source</a>
               </p>
-            </article>
+            </li>
           );
         })
       }
-    </div>
+    </ul>
+    <button type="button" class="button button-secondary" data-pause hidden>
+      Pause the examples
+    </button>
   </div>
 </Base>
 
+<script>
+  import { startDemos } from '../scripts/demos.ts';
+
+  startDemos(document);
+</script>
+
 <style>
-  .grid {
+  .demos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 18px;
-    margin-top: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr));
+    gap: clamp(44px, 8vh, 88px) clamp(24px, 4vw, 64px);
+    margin: 0 0 56px;
+    padding: 0;
+    list-style: none;
   }
 
-  .item {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    border-top: 3px solid var(--color-vermilion);
+  li {
+    position: relative;
   }
 
-  .item h2 {
-    font-size: 1.75rem;
+  .picture {
+    outline: 0 solid var(--color-vermilion);
+    transition: outline-width 0.15s;
   }
 
-  .item h2 a {
-    color: var(--color-ink);
-    text-decoration: none;
+  li:has(h2 a:hover) .picture {
+    outline-width: 6px;
   }
 
-  .item > p:first-of-type {
-    flex: 1;
-    color: var(--color-ink-secondary);
+  h2 {
+    margin: 20px 0 6px;
+    font-size: clamp(2rem, 3vw, 2.75rem);
   }
 
-  .links {
+  h2 a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-border-control);
+    text-underline-offset: 0.16em;
+  }
+
+  /* The picture is a part of the link. */
+  h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  h2 a:hover {
+    text-decoration-color: var(--color-vermilion);
+  }
+
+  .demos p {
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .demos .links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    margin: 12px 0 0;
+    gap: 4px 20px;
+    margin-top: 10px;
+  }
+
+  .button[hidden] {
+    display: none;
   }
 </style>

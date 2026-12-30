@@ -1,0 +1,1114 @@
+/* The examples of the features page. Their sizes follow the width of the example (cqw). */
+.demo {
+  --turn: 8s;
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-device);
+  color: var(--color-paper);
+}
+
+/* The size is on the children: the example itself would measure its own parent. */
+.demo > * {
+  position: absolute;
+  font: 600 3.4cqw / 1.2 var(--font-sans);
+}
+
+/* They move only on the screen, and not when the reader paused them or asked for less motion. */
+.demo * {
+  animation-play-state: paused;
+}
+
+.demo.play * {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo.play * {
+    animation-play-state: paused;
+  }
+}
+
+.demo b {
+  font-weight: 600;
+}
+
+.demo svg {
+  fill: currentColor;
+}
+
+.demo .shot {
+  background: #000 center / cover;
+}
+
+.demo .s1 {
+  background-image: url("/home/still-02.jpg");
+}
+
+.demo .s2 {
+  background-image: url("/home/still-08.jpg");
+}
+
+.demo .s3 {
+  background-image: url("/home/still-07.jpg");
+}
+
+.demo .s4 {
+  background-image: url("/home/still-09.jpg");
+}
+
+.demo .fill,
+.demo .shade,
+.demo .cover {
+  position: absolute;
+  inset: 0;
+}
+
+.demo .shade {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 60%);
+}
+
+.demo .shade.side {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.75), transparent 75%);
+}
+
+/* Two texts at one place. The second takes the place of the first without a fade. */
+.demo .swap {
+  display: grid;
+}
+
+.demo .swap > * {
+  grid-area: 1 / 1;
+  animation: first var(--turn) step-end infinite;
+}
+
+.demo .swap > :last-child {
+  opacity: 0;
+  animation-name: second;
+}
+
+@keyframes first {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes second {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* A seek bar: the played part and the knob. */
+.demo .bar {
+  left: 6%;
+  right: 6%;
+  bottom: 22%;
+  height: 0.9cqw;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.demo .bar > i {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  background: var(--color-vermilion);
+}
+
+.demo .bar > u {
+  position: absolute;
+  top: 50%;
+  width: 3cqw;
+  height: 3cqw;
+  margin: -1.5cqw 0 0 -1.5cqw;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.demo .bar.live > i {
+  animation: live-bar var(--turn) ease-in-out infinite;
+}
+
+.demo .bar.live > u {
+  left: 100%;
+  animation: live-knob var(--turn) ease-in-out infinite;
+}
+
+@keyframes live-bar {
+  0%,
+  44%,
+  100% {
+    transform: none;
+  }
+
+  52%,
+  92% {
+    transform: scaleX(0.5);
+  }
+}
+
+@keyframes live-knob {
+  0%,
+  44%,
+  100% {
+    left: 100%;
+  }
+
+  52%,
+  92% {
+    left: 50%;
+  }
+}
+
+.demo .line {
+  left: 6%;
+  right: 6%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo .line > svg {
+  width: 6cqw;
+}
+
+.demo .onair::before {
+  content: "";
+  display: inline-block;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  margin-right: 1.4cqw;
+  border-radius: 50%;
+  background: var(--color-vermilion);
+}
+
+/* Protocols */
+.demo .wires {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 4;
+}
+
+.demo .wires path {
+  vector-effect: non-scaling-stroke;
+}
+
+.demo .wires .dim {
+  stroke: #5a5a63;
+}
+
+.demo .wires .flow {
+  stroke: var(--color-vermilion);
+  stroke-dasharray: 10 8;
+  animation:
+    flow 0.8s linear infinite,
+    first var(--turn) step-end infinite;
+}
+
+.demo .wires .flow.b {
+  opacity: 0;
+  animation-name: flow, second;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.demo .box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3a3a42;
+  font: 600 5.4cqw / 1 var(--font-display);
+}
+
+.demo .box.one,
+.demo .box.two {
+  left: 6%;
+  width: 23%;
+  height: 26%;
+}
+
+.demo .box.one {
+  top: 15%;
+}
+
+.demo .box.two {
+  bottom: 15%;
+}
+
+.demo .box.engine {
+  left: 43.5%;
+  top: 27%;
+  width: 18%;
+  height: 46%;
+  background: var(--color-vermilion);
+  color: var(--color-on-vermilion);
+}
+
+.demo .film {
+  left: 67.5%;
+  top: 27%;
+  width: 27%;
+  height: 46%;
+}
+
+/* Quality */
+.demo .plot {
+  inset: 26% 6% 9%;
+  display: flex;
+  align-items: flex-end;
+  gap: 1cqw;
+  border-bottom: 0.5cqw solid var(--color-paper);
+}
+
+.demo .plot i {
+  flex: 1;
+  height: var(--h);
+  transform-origin: 0 100%;
+  background: url("/home/frames.jpg") var(--x) 30% / 1900% auto;
+  background-size: auto 100%;
+  animation: grow var(--turn) calc(var(--i) * 0.45s) both infinite;
+}
+
+@keyframes grow {
+  0% {
+    transform: scaleY(0);
+  }
+
+  6%,
+  100% {
+    transform: none;
+  }
+}
+
+.demo .speed {
+  left: 6%;
+  top: 10%;
+  width: 88%;
+  height: 60%;
+  overflow: visible;
+}
+
+.demo .speed path,
+.demo .pulse path {
+  fill: none;
+  stroke: var(--color-vermilion);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+/* DRM: the licence comes, and the picture opens. */
+.demo .cover {
+  background: rgba(8, 8, 10, 0.94);
+  animation: open var(--turn) ease-in-out infinite;
+}
+
+@keyframes open {
+  0%,
+  30%,
+  100% {
+    opacity: 1;
+  }
+
+  40%,
+  90% {
+    opacity: 0;
+  }
+}
+
+.demo .ticket {
+  left: 50%;
+  top: 40%;
+  display: grid;
+  place-items: center;
+  width: 20cqw;
+  height: 20cqw;
+  margin: -10cqw 0 0 -10cqw;
+  background: var(--color-vermilion);
+  color: var(--color-on-vermilion);
+  animation: ticket var(--turn) ease-in-out infinite;
+}
+
+.demo .ticket svg {
+  width: 60%;
+  height: 60%;
+}
+
+@keyframes ticket {
+  0%,
+  28%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+
+  40%,
+  90% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.demo .systems {
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  display: flex;
+  justify-content: space-between;
+  font: 600 5cqw / 1 var(--font-display);
+}
+
+.demo .systems b {
+  padding: 1.6cqw 2.4cqw;
+  background: var(--color-device);
+}
+
+/* Subtitles */
+.demo .chips {
+  right: 5%;
+  top: 8%;
+  display: flex;
+  gap: 1.6cqw;
+}
+
+.demo .chips b {
+  padding: 1.6cqw 2.6cqw;
+  background: var(--color-device);
+  animation: chip-off var(--turn) step-end infinite;
+}
+
+.demo .chips b:first-child {
+  background: var(--color-paper);
+  color: var(--color-on-vermilion);
+  animation-name: chip-on;
+}
+
+@keyframes chip-on {
+  50% {
+    background: var(--color-device);
+    color: var(--color-paper);
+  }
+}
+
+@keyframes chip-off {
+  50% {
+    background: var(--color-paper);
+    color: var(--color-on-vermilion);
+  }
+}
+
+.demo .cue {
+  left: 0;
+  right: 0;
+  bottom: 11%;
+  justify-items: center;
+  font-size: 5cqw;
+}
+
+.demo .cue b {
+  padding: 1cqw 3cqw;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Audio */
+.demo .wave {
+  inset: 14% 44% 14% 6%;
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+}
+
+.demo .wave i {
+  flex: 1;
+  height: var(--h);
+  background: var(--color-vermilion);
+  animation: sound 0.9s calc(var(--i) * -0.13s) ease-in-out infinite alternate;
+}
+
+@keyframes sound {
+  to {
+    transform: scaleY(0.3);
+  }
+}
+
+.demo .menu {
+  display: grid;
+  background: var(--color-charcoal);
+}
+
+.demo .menu b {
+  padding: 2.4cqw 3cqw;
+}
+
+.demo .menu.three {
+  right: 6%;
+  top: 50%;
+  width: 34%;
+  transform: translateY(-50%);
+}
+
+.demo .menu.three b {
+  animation: pick var(--turn) step-end infinite;
+}
+
+.demo .menu.three b:nth-child(2) {
+  animation-delay: calc(var(--turn) / -1.5);
+}
+
+.demo .menu.three b:nth-child(3) {
+  animation-delay: calc(var(--turn) / -3);
+}
+
+@keyframes pick {
+  0% {
+    background: var(--color-paper);
+    color: var(--color-on-vermilion);
+  }
+
+  33.3%,
+  100% {
+    background: transparent;
+    color: var(--color-paper);
+  }
+}
+
+/* Navigation */
+.demo .bar.parts {
+  display: flex;
+  gap: 1cqw;
+  background: none;
+}
+
+.demo .bar.parts > i {
+  position: static;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.demo .bar.parts > i:nth-child(1) {
+  background: var(--color-vermilion);
+}
+
+.demo .bar.parts > i:nth-child(2) {
+  flex: 1.7;
+}
+
+.demo .bar.parts > u,
+.demo .thumb {
+  animation: seek var(--turn) ease-in-out infinite;
+}
+
+.demo .bar.parts > u {
+  left: 20%;
+}
+
+.demo .thumb {
+  left: 20%;
+  bottom: 29%;
+  width: 26%;
+  aspect-ratio: 16 / 9;
+  margin-left: -10%;
+  border: 0.5cqw solid var(--color-paper);
+  background: url("/home/frames.jpg") 21% 35% / 2000% auto;
+}
+
+.demo .thumb {
+  animation-name: seek, scenes;
+  animation-timing-function: ease-in-out, step-end;
+}
+
+@keyframes seek {
+  0%,
+  20%,
+  100% {
+    left: 20%;
+  }
+
+  35%,
+  55% {
+    left: 50%;
+  }
+
+  70%,
+  88% {
+    left: 78%;
+  }
+}
+
+@keyframes scenes {
+  28% {
+    background-position: 52.6% 35%;
+  }
+
+  62% {
+    background-position: 73.7% 35%;
+  }
+
+  94% {
+    background-position: 21% 35%;
+  }
+}
+
+/* Network */
+.demo .requests {
+  inset: 9% 6%;
+  display: grid;
+  align-content: space-between;
+  font: 500 3.2cqw / 1 var(--font-mono);
+}
+
+.demo .request {
+  display: grid;
+  grid-template-columns: 34cqw 1fr 7cqw;
+  gap: 2cqw;
+  align-items: center;
+}
+
+.demo .request b {
+  font-weight: 500;
+}
+
+.demo .request > span {
+  position: relative;
+  height: 6cqw;
+  background: #202024;
+}
+
+.demo .request i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-origin: 0 0;
+  background: var(--color-paper);
+  animation: ask var(--turn) calc(var(--i) * 0.6s) linear both infinite;
+}
+
+@keyframes ask {
+  0% {
+    transform: scaleX(0);
+  }
+
+  7%,
+  100% {
+    transform: none;
+  }
+}
+
+.demo .request em {
+  font-style: normal;
+  text-align: right;
+}
+
+.demo .request.failed i {
+  background: repeating-linear-gradient(135deg, var(--color-vermilion) 0 4px, transparent 4px 9px);
+}
+
+.demo .request.failed em {
+  color: #ff9d88;
+}
+
+/* The player */
+.demo .bar.plain > i {
+  transform: scaleX(0.34);
+}
+
+.demo .bar.plain > u {
+  left: 34%;
+}
+
+.demo .menu.settings {
+  right: 6%;
+  bottom: 30%;
+  width: 46%;
+  transform-origin: 100% 100%;
+  animation: menu var(--turn) cubic-bezier(0.3, 0.9, 0.25, 1) infinite;
+}
+
+@keyframes menu {
+  0%,
+  8%,
+  88%,
+  100% {
+    transform: scale(0);
+  }
+
+  16%,
+  80% {
+    transform: none;
+  }
+}
+
+.demo .gear {
+  animation: gear var(--turn) ease-in-out infinite;
+}
+
+@keyframes gear {
+  0%,
+  6%,
+  90%,
+  100% {
+    transform: none;
+  }
+
+  16%,
+  80% {
+    transform: rotate(45deg);
+  }
+}
+
+/* Content and analytics */
+.demo .cover.low {
+  background: linear-gradient(to top, #0b0b0d 45%, rgba(11, 11, 13, 0.2));
+  animation: none;
+}
+
+.demo .curve {
+  left: 6%;
+  bottom: 8%;
+  width: 88%;
+  height: 46%;
+  animation: draw var(--turn) linear infinite;
+}
+
+@keyframes draw {
+  0% {
+    clip-path: inset(-20% 100% 0 0);
+  }
+
+  60%,
+  100% {
+    clip-path: inset(-20% 0 0 0);
+  }
+}
+
+.demo .curve .area {
+  fill: rgba(224, 84, 60, 0.55);
+}
+
+.demo .curve .edge {
+  fill: none;
+  stroke: var(--color-vermilion);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.demo .flags {
+  left: 6%;
+  right: 6%;
+  top: 34%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.demo .flags b {
+  padding: 1.4cqw 2.2cqw;
+  background: var(--color-paper);
+  color: var(--color-on-vermilion);
+}
+
+/* Ads */
+.demo .info {
+  left: 6%;
+  top: 9%;
+}
+
+.demo .head {
+  left: 6%;
+  top: 34%;
+  font: 600 13cqw / 1 var(--font-display);
+}
+
+.demo .skip {
+  right: 0;
+  bottom: 14%;
+}
+
+.demo .skip b {
+  padding: 2.6cqw 3.6cqw;
+  background: var(--color-device);
+  text-align: center;
+}
+
+.demo .skip b:last-child {
+  background: var(--color-paper);
+  color: var(--color-on-vermilion);
+}
+
+.demo .bar.bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.demo .bar.bottom > i {
+  animation: ad var(--turn) linear infinite;
+}
+
+@keyframes ad {
+  0% {
+    transform: scaleX(0);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* Playlist */
+.demo .stack {
+  inset: 0 40% 0 0;
+}
+
+.demo .stack .shot {
+  position: absolute;
+  inset: 0;
+  animation: item var(--turn) step-end infinite;
+}
+
+.demo .stack .shot:nth-child(n + 2) {
+  opacity: 0;
+}
+
+.demo .stack .shot:nth-child(2) {
+  animation-delay: calc(var(--turn) * -0.75);
+}
+
+.demo .stack .shot:nth-child(3) {
+  animation-delay: calc(var(--turn) * -0.5);
+}
+
+.demo .stack .shot:nth-child(4) {
+  animation-delay: calc(var(--turn) * -0.25);
+}
+
+@keyframes item {
+  0% {
+    opacity: 1;
+  }
+
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.demo .episodes {
+  inset: 0 0 0 60%;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  background: var(--color-charcoal);
+}
+
+.demo .episodes > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1cqw;
+  height: 25%;
+  background: var(--color-vermilion);
+  animation: next-item var(--turn) step-end infinite;
+}
+
+@keyframes next-item {
+  25% {
+    top: 25%;
+  }
+
+  50% {
+    top: 50%;
+  }
+
+  75% {
+    top: 75%;
+  }
+}
+
+.demo .episodes b {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 0 3cqw;
+}
+
+.demo .episodes .shot {
+  flex: none;
+  width: 11cqw;
+  aspect-ratio: 16 / 9;
+}
+
+/* TV */
+.demo-tv {
+  background: #26262a;
+}
+
+.demo .set {
+  left: 9%;
+  top: 9%;
+  width: 82%;
+  height: 72%;
+  border: 1.2cqw solid var(--color-device);
+  overflow: hidden;
+}
+
+.demo .set .shot {
+  animation: pan 14s ease-in-out infinite alternate;
+}
+
+@keyframes pan {
+  to {
+    transform: scale(1.14);
+  }
+}
+
+.demo .feet {
+  left: 22%;
+  top: 81%;
+  width: 56%;
+  height: 9%;
+  background: #6d6d77;
+  clip-path: polygon(8% 0, 14% 0, 6% 100%, 0 100%, 8% 0, 86% 0, 92% 0, 100% 100%, 94% 100%, 86% 0);
+}
+
+.demo .phone {
+  right: 14%;
+  top: 46%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4cqw;
+  width: 20cqw;
+  height: 40cqw;
+  border: 1cqw solid var(--color-device);
+  border-radius: 3cqw;
+  background: var(--color-night);
+  box-shadow: 0 0 0 0.4cqw #6d6d77;
+}
+
+.demo .phone > svg {
+  width: 7cqw;
+  height: 7cqw;
+}
+
+.demo .phone b {
+  display: grid;
+  place-items: center;
+  width: 11cqw;
+  height: 11cqw;
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-on-vermilion);
+  animation: press var(--turn) ease-in-out infinite;
+}
+
+.demo .phone b svg {
+  width: 6cqw;
+}
+
+@keyframes press {
+  0%,
+  46%,
+  56%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: scale(0.82);
+  }
+}
+
+/* Video.js */
+.demo code {
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 2cqw;
+  padding: 0 7%;
+  background: var(--color-night);
+  color: var(--color-code-tag);
+  font: 500 4.6cqw / 1.3 var(--font-mono);
+  white-space: pre;
+}
+
+.demo code b {
+  font-weight: 500;
+}
+
+.demo code .tag b:last-child {
+  background: var(--color-vermilion);
+  color: var(--color-on-vermilion);
+}
+
+/* Diagnostics */
+.demo .pulse {
+  left: 6%;
+  top: 8%;
+  width: 88%;
+  height: 40%;
+  animation: draw var(--turn) linear infinite;
+}
+
+.demo .log {
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  display: grid;
+  gap: 1.8cqw;
+  font: 500 3.4cqw / 1.2 var(--font-mono);
+}
+
+.demo .log b {
+  font-weight: 500;
+}
+
+.demo .log em {
+  margin-right: 2cqw;
+  font-style: normal;
+  color: #ff9d88;
+}
+
+/* The editor: the colour in the code is the colour of the bar. */
+.demo code.half {
+  inset: 0 50% 0 0;
+  padding: 0 4%;
+  font-size: 3cqw;
+}
+
+.demo code.half .tag b:last-child {
+  background: #9fd3ad;
+}
+
+.demo code.half .tag b:first-child {
+  background: var(--color-vermilion);
+  color: var(--color-on-vermilion);
+}
+
+.demo .preview {
+  inset: 0 0 0 50%;
+}
+
+.demo .bar.tint {
+  left: 54%;
+  right: 4%;
+  bottom: 14%;
+}
+
+.demo .bar.tint > i {
+  animation: tint var(--turn) step-end infinite;
+}
+
+@keyframes tint {
+  50% {
+    background: #9fd3ad;
+  }
+}
+
+/* The reels */
+.demo .handset {
+  left: 50%;
+  top: 6%;
+  width: 27cqw;
+  height: 54cqw;
+  margin-left: -13.5cqw;
+  border: 1cqw solid #000;
+  border-radius: 4cqw;
+  box-shadow: 0 0 0 0.4cqw #6d6d77;
+  overflow: hidden;
+}
+
+.demo-reels {
+  background: #26262a;
+}
+
+.demo .feed {
+  position: absolute;
+  inset: 0;
+  animation: swipe var(--turn) cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+
+.demo .feed .shot {
+  display: block;
+  height: 100%;
+}
+
+@keyframes swipe {
+  0%,
+  22% {
+    transform: none;
+  }
+
+  30%,
+  55% {
+    transform: translateY(-100%);
+  }
+
+  63%,
+  88% {
+    transform: translateY(-200%);
+  }
+
+  96%,
+  100% {
+    transform: translateY(-300%);
+  }
+}
+
+/* The 360 degree video */
+.demo .ball {
+  left: 50%;
+  top: 50%;
+  width: 50cqw;
+  height: 50cqw;
+  margin: -25cqw 0 0 -25cqw;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 35%, transparent 40%, rgba(0, 0, 0, 0.75) 72%),
+    url("/home/still-02.jpg") 0 50% / auto 130%;
+  animation: turn 16s linear infinite alternate;
+}
+
+@keyframes turn {
+  to {
+    background-position:
+      0 0,
+      100% 50%;
+  }
+}
+
+/* The receiver in a browser window */
+.demo .window {
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  height: 7cqw;
+  padding: 0 3cqw;
+  background: var(--color-steel);
+}
+
+.demo .window i {
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+  background: #9a9aa2;
+}
+
+.demo .window b {
+  margin-left: 2cqw;
+  font: 400 2.8cqw / 1 var(--font-mono);
+}
+
+.demo .page {
+  inset: 7cqw 0 0;
+}
+
+.demo .head.low {
+  top: 50%;
+}

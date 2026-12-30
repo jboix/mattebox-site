@@ -1,0 +1,270 @@
+---
+/**
+ * A small example of an area at work, drawn over scenes of the film. It is a picture of the
+ * feature: the list beside it says the same in words, so screen readers skip it.
+ */
+import type { DemoName } from '../data/icons.ts';
+import '../styles/demos.css';
+import Icon from './icon.astro';
+
+interface Props {
+  name: DemoName;
+}
+
+const { name } = Astro.props;
+/** The quality of each segment of the plot, as a height in percent. */
+const plot = [74, 100, 100, 100, 74, 50, 50, 74, 100, 100];
+/** The height of each line of the sound, in percent. */
+const sound = Array.from({ length: 34 }, (_, index) =>
+  Math.round(26 + 70 * Math.abs(Math.sin(index * 1.7) * Math.cos(index * 0.45))),
+);
+/** The requests: what each asks for, its answer, its start and its length in percent. */
+const requests = [
+  ['master.m3u8', '200', 0, 12],
+  ['video.m3u8', '200', 12, 10],
+  ['segment 1', '200', 22, 24],
+  ['segment 2', '503', 46, 12],
+  ['segment 2, again', '200', 58, 22],
+  ['segment 3', '200', 80, 20],
+] as const;
+const episodes = ['Candlelight', 'The storm', 'The hills', 'The charger'];
+---
+
+<div class:list={['demo', `demo-${name}`]} data-demo aria-hidden="true">
+  {
+    name === 'protocols' && (
+      <>
+        <svg aria-hidden="true" class="wires" viewBox="0 0 160 100" preserveAspectRatio="none">
+          <path class="dim" d="M46 28H60V50H70M46 72H60V50H70M98 50H108" />
+          <path class="flow a" d="M46 28H60V50H70M98 50H108" />
+          <path class="flow b" d="M46 72H60V50H70M98 50H108" />
+        </svg>
+        <b class="box one">HLS</b>
+        <b class="box two">DASH</b>
+        <b class="box engine">Engine</b>
+        <span class="shot s2 film" />
+      </>
+    )
+  }
+  {
+    name === 'live' && (
+      <>
+        <span class="shot s3 fill" />
+        <span class="shade" />
+        <span class="bar live"><i /><u /></span>
+        <span class="line">
+          <span class="swap"><b>At the live edge</b><b>1:20 behind</b></span>
+          <b class="onair">Live</b>
+        </span>
+      </>
+    )
+  }
+  {
+    name === 'quality' && (
+      <>
+        <span class="plot">
+          {plot.map((height, index) => (
+            <i style={`--h: ${height}%; --i: ${index}; --x: ${((index + 3) * 100) / 19}%`} />
+          ))}
+        </span>
+        <svg aria-hidden="true" class="speed" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path pathLength="1" d="M0 40L10 12L25 6L38 14L47 48L58 56L68 34L78 12L100 4" />
+        </svg>
+      </>
+    )
+  }
+  {
+    name === 'drm' && (
+      <>
+        <span class="shot s2 fill" />
+        <span class="cover" />
+        <span class="ticket"><Icon name="drm" size={44} /></span>
+        <span class="systems"><b>Widevine</b><b>PlayReady</b><b>FairPlay</b></span>
+      </>
+    )
+  }
+  {
+    name === 'text' && (
+      <>
+        <span class="shot s4 fill" />
+        <span class="chips"><b>English</b><b>Français</b></span>
+        <span class="cue swap"><b>[a fire crackles]</b><b>[un feu crépite]</b></span>
+      </>
+    )
+  }
+  {
+    name === 'audio' && (
+      <>
+        <span class="wave">
+          {sound.map((height, index) => (
+            <i style={`--h: ${height}%; --i: ${index}`} />
+          ))}
+        </span>
+        <span class="menu three">
+          <b>English, 5.1</b>
+          <b>Français</b>
+          <b>Audio description</b>
+        </span>
+      </>
+    )
+  }
+  {
+    name === 'navigation' && (
+      <>
+        <span class="shot s1 fill" />
+        <span class="shade" />
+        <span class="thumb" />
+        <span class="bar parts"><i /><i /><i /><i /><u /></span>
+      </>
+    )
+  }
+  {
+    name === 'network' && (
+      <span class="requests">
+        {requests.map(([what, answer, from, length], index) => (
+          <span class:list={['request', { failed: answer === '503' }]} style={`--i: ${index}`}>
+            <b>{what}</b>
+            <span>
+              <i style={`left: ${from}%; width: ${length}%`} />
+            </span>
+            <em>{answer}</em>
+          </span>
+        ))}
+      </span>
+    )
+  }
+  {
+    name === 'controls' && (
+      <>
+        <span class="shot s2 fill" />
+        <span class="shade" />
+        <span class="menu settings">
+          <b>Subtitles</b>
+          <b>Playback speed</b>
+          <b>Quality</b>
+        </span>
+        <span class="bar plain"><i /><u /></span>
+        <span class="line">
+          <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M8 6h5.5v20H8zM18.5 6H24v20h-5.5z" /></svg>
+          <svg aria-hidden="true" class="gear" viewBox="0 0 32 32">
+            <path
+              fill-rule="evenodd"
+              d="M13.92 6.99L14.15 3.64L17.85 3.64L18.08 6.99L20.9 8.16L23.44 5.95L26.05 8.56L23.84 11.1L25.01 13.92L28.36 14.15L28.36 17.85L25.01 18.08L23.84 20.9L26.05 23.44L23.44 26.05L20.9 23.84L18.08 25.01L17.85 28.36L14.15 28.36L13.92 25.01L11.1 23.84L8.56 26.05L5.95 23.44L8.16 20.9L6.99 18.08L3.64 17.85L3.64 14.15L6.99 13.92L8.16 11.1L5.95 8.56L8.56 5.95L11.1 8.16zM16 11.75A4.25 4.25 0 1 1 16 20.25A4.25 4.25 0 1 1 16 11.75z"
+            />
+          </svg>
+        </span>
+      </>
+    )
+  }
+  {
+    name === 'connectors' && (
+      <>
+        <span class="shot s1 fill" />
+        <span class="cover low" />
+        <svg aria-hidden="true" class="curve" viewBox="0 0 100 40" preserveAspectRatio="none">
+          <path class="area" d="M0 40V16C12 8 24 8 34 18S52 26 60 12S84 10 100 22V40z" />
+          <path class="edge" d="M0 16C12 8 24 8 34 18S52 26 60 12S84 10 100 22" />
+        </svg>
+        <span class="flags"><b>Play</b><b>Pause</b><b>Seek</b><b>End</b></span>
+      </>
+    )
+  }
+  {
+    name === 'ads' && (
+      <>
+        <span class="shot s2 fill" />
+        <span class="shade side" />
+        <span class="info">Ad 1 of 2</span>
+        <span class="head">Charge</span>
+        <span class="skip swap"><b>Skip in 5</b><b>Skip ad</b></span>
+        <span class="bar plain bottom"><i /></span>
+      </>
+    )
+  }
+  {
+    name === 'playlist' && (
+      <>
+        <span class="stack">
+          <span class="shot s4" /><span class="shot s1" /><span class="shot s3" /><span class="shot s2" />
+        </span>
+        <span class="episodes">
+          <i />
+          {episodes.map((episode, index) => (
+            <b>
+              <span class:list={['shot', ['s4', 's1', 's3', 's2'][index]]} />
+              {episode}
+            </b>
+          ))}
+        </span>
+      </>
+    )
+  }
+  {
+    name === 'tv' && (
+      <>
+        <span class="set"><span class="shot s1 fill" /></span>
+        <span class="feet" />
+        <span class="phone"><Icon name="tv" size={26} /><b><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M8 6h5.5v20H8zM18.5 6H24v20h-5.5z" /></svg></b></span>
+      </>
+    )
+  }
+  {
+    name === 'videojs' && (
+      <code>
+        <span>&lt;video-player&gt;</span>
+        <span>  &lt;video-skin&gt;</span>
+        <span class="swap tag"><b>    &lt;hls-video&gt;</b><b>    &lt;mattebox-video&gt;</b></span>
+        <span>  &lt;/video-skin&gt;</span>
+        <span>&lt;/video-player&gt;</span>
+      </code>
+    )
+  }
+  {
+    name === 'diagnostics' && (
+      <>
+        <svg aria-hidden="true" class="pulse" viewBox="0 0 100 40" preserveAspectRatio="none">
+          <path pathLength="1" d="M0 24H18L23 10L30 36L36 18L40 24H58L62 14L67 30L70 24H100" />
+        </svg>
+        <span class="log">
+          <b><em>0:00</em> Manifest loaded</b>
+          <b><em>0:01</em> First frame</b>
+          <b><em>0:14</em> Quality 1080p</b>
+          <b><em>0:32</em> Seek to 1:20</b>
+        </span>
+      </>
+    )
+  }
+  {
+    name === 'editor' && (
+      <>
+        <code class="half">
+          <span>mattebox-player {'{'}</span>
+          <span class="swap tag"><b>  --accent: #e0543c;</b><b>  --accent: #9fd3ad;</b></span>
+          <span>{'}'}</span>
+        </code>
+        <span class="shot s2 preview" />
+        <span class="bar plain tint"><i /><u /></span>
+      </>
+    )
+  }
+  {
+    name === 'reels' && (
+      <span class="handset">
+        <span class="feed">
+          <span class="shot s2" /><span class="shot s1" /><span class="shot s4" /><span class="shot s2" />
+        </span>
+      </span>
+    )
+  }
+  {name === 'sphere' && <span class="ball" />}
+  {
+    name === 'receiver' && (
+      <>
+        <span class="window"><i /><i /><i /><b>localhost:5173</b></span>
+        <span class="shot s4 page" />
+        <span class="head low">Charge</span>
+        <span class="bar plain"><i /></span>
+      </>
+    )
+  }
+</div>

@@ -3,6 +3,7 @@
  * provides the feature and the chapter that documents it, so a claim on the page is one click
  * from its proof.
  */
+import type { IconName } from './icons.ts';
 
 /** One supported feature. */
 interface Feature {
@@ -20,7 +21,8 @@ interface Feature {
 
 /** A group of features. */
 export interface FeatureGroup {
-  readonly id: string;
+  /** The group's address on the page, which is also the name of its icon and its example. */
+  readonly id: IconName;
   readonly title: string;
   readonly summary: string;
   readonly features: readonly Feature[];

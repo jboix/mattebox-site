@@ -3,7 +3,9 @@
  * The size article: the player's size by preset and by package. Every figure comes from the
  * charts of the product repositories.
  */
+import Band from '../components/band.astro';
 import CodeBlock from '../components/code-block.astro';
+import PageHead from '../components/page-head.astro';
 import SizeBars from '../components/size-bars.astro';
 import Base from '../layouts/base.astro';
 import { playerSizes, presetChart } from '../lib/configurations.ts';
@@ -51,16 +53,14 @@ const withPackage = `<mattebox-player
   description="The Mattebox player's size by preset, from HLS alone to HLS, DASH and DRM, and what each package adds, measured from the built packages."
   current="size"
 >
-  <div class="container section">
-    <p class="eyebrow">Size</p>
-    <h1 class="section-title">Import only what you need</h1>
-    <p class="lede">
+  <PageHead title="Import only what you need" picture={link('home/still-07.jpg')}>
+    <p>
       You choose a preset for the streams you play, and you import the packages your viewers need.
       The player with the <code>hls</code> preset is {kb(player.hls)}. With the{' '}
       <code>full</code> preset it is {kb(player.full)}.
     </p>
-
-    <section class="block">
+  </PageHead>
+  <Band tone="page">
       <h2>The player by preset</h2>
       <p>
         Each row is the whole player: the element, its controls, its styles and the engine. The
@@ -72,9 +72,9 @@ const withPackage = `<mattebox-player
         Without the attribute, it is <code>full</code>.
       </p>
       <div class="example-of"><CodeBlock code={withPreset} lang="html" /></div>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="night">
       <h2>What each package adds</h2>
       <p>
         A package is one import, and it adds its controls to the ones you can place. The Chromecast
@@ -84,9 +84,9 @@ const withPackage = `<mattebox-player
       <SizeBars chart={sizes.packages} plain />
       <p>The player with HLS and a Chromecast button:</p>
       <div class="example-of"><CodeBlock code={withPackage} lang="html" /></div>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="page">
       <h2>The engine by preset</h2>
       <p>
         The engine without the player, for a page with its own interface. The first row is the
@@ -95,17 +95,17 @@ const withPackage = `<mattebox-player
         > lists what each one holds.
       </p>
       <SizeBars chart={sizes.presets} plain />
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="night">
       <h2>Smaller than a preset</h2>
       <p>
         A preset is a list of engine stages. You can give the player your own list instead, with
         only the stages your streams use. <a href={stagesHref}>The player's docs</a> show how.
       </p>
-    </section>
+  </Band>
 
-    <section class="block">
+  <Band tone="page">
       <h2>Method</h2>
       <p>
         A script in the <a href={`${repositories.player}#readme`}>player's repository</a> bundles
@@ -113,26 +113,11 @@ const withPackage = `<mattebox-player
         gzip at level 9. A preset's code counts only when the configuration loads that preset. The
         engine's repository measures the engine the same way.
       </p>
-    </section>
-  </div>
+  </Band>
 </Base>
 
 <style>
-  .block {
-    margin-top: 64px;
-  }
-
-  .block h2 {
-    font-size: 2rem;
-    padding-bottom: 8px;
-    border-bottom: 3px solid var(--color-ink);
-  }
-
-  .block > p {
-    max-width: 68ch;
-  }
-
-  .block > :global(.size-bars + p) {
+  :global(.size-bars + p) {
     margin-top: 28px;
   }
 
