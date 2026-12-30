@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" mediaPresentationDuration="PT40S" minBufferTime="PT4S" profiles="urn:mpeg:dash:profile:isoff-live:2011">
+<Period>
+<AdaptationSet id="0" contentType="video" mimeType="video/mp4" frameRate="24" segmentAlignment="true" startWithSAP="1">
+<SegmentTemplate timescale="1" duration="4" startNumber="0" initialization="init-$RepresentationID$.mp4" media="s-$RepresentationID$-$Number%02d$.m4s"/>
+<Representation id="0" codecs="avc1.640028" bandwidth="4682922" width="1920" height="804"/>
+<Representation id="1" codecs="avc1.64001f" bandwidth="2183414" width="1280" height="536"/>
+<Representation id="2" codecs="avc1.4d401e" bandwidth="914780" width="854" height="358"/>
+<Representation id="3" codecs="avc1.4d400d" bandwidth="311476" width="426" height="178"/>
+</AdaptationSet>
+<AdaptationSet id="1" contentType="text" mimeType="text/vtt" lang="en"><Representation id="en" bandwidth="100"><BaseURL>en.vtt</BaseURL></Representation></AdaptationSet>
+<AdaptationSet id="2" contentType="text" mimeType="text/vtt" lang="fr"><Representation id="fr" bandwidth="100"><BaseURL>fr.vtt</BaseURL></Representation></AdaptationSet>
+</Period>
+</MPD>
