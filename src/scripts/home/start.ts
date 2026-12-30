@@ -157,7 +157,10 @@ export function startHome(root: HTMLElement): void {
   const guide = createGuide(
     page,
     paces,
-    (ask) => (resting !== undefined && paces.get(resting)?.rush(ask)) || false,
+    () => (resting !== undefined && paces.get(resting)?.rush()) || false,
+    () => {
+      if (window.innerHeight !== page.height) refit();
+    },
   );
   let asked = 0;
   let drawn = 0;
@@ -223,6 +226,7 @@ export function startHome(root: HTMLElement): void {
   };
   const refit = () => {
     measure(page);
+    guide.hold();
     page.tick();
   };
   window.addEventListener('scroll', page.tick, { passive: true });

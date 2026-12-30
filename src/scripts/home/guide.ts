@@ -14,6 +14,8 @@ export interface Guide {
    * @param rests - The step on the screen is in its place.
    */
   show: (rests: boolean) => void;
+  /** Puts the step on the screen back in its place, after the slides got another height. */
+  hold: () => void;
 }
 
 /**
@@ -21,13 +23,15 @@ export interface Guide {
  *
  * @param page - The page.
  * @param paces - The pace of each slide.
- * @param rush - Makes the step on the screen go faster, or only asks if it can. Tells if it did.
+ * @param rush - Makes the step on the screen go faster. Tells if it did.
+ * @param fit - Measures the window again, when the page rests.
  * @returns The guide.
  */
 export function createGuide(
   page: Page,
   paces: ReadonlyMap<string, Pace>,
-  rush: (ask?: boolean) => boolean,
+  rush: () => boolean,
+  fit: () => void,
 ): Guide {
   const { root } = page;
   const guide = page.part('guide');
@@ -41,11 +45,6 @@ export function createGuide(
     section.append(stop);
     return { mark, scene: scene as SceneName, stop, fill: child(mark, 0) };
   });
-  // The last stop is where the slides end.
-  const last = document.createElement('i');
-  last.className = 'stop';
-  chart.append(last);
-  let free = false;
 
   const topOf = (element: HTMLElement) =>
     Math.round(element.getBoundingClientRect().top + window.scrollY - headerHeight);
@@ -53,6 +52,7 @@ export function createGuide(
     page,
     () => [...marks.map(({ stop }) => topOf(stop)), topOf(chart)],
     rush,
+    fit,
   );
 
   let current = -1;
@@ -65,34 +65,31 @@ export function createGuide(
       }
       const far = Math.abs(place - current) > 1;
       const top = topOf(stop);
-      if (!far && !page.hand) {
+      if (!far) {
         travel(top);
         return;
       }
-      window.scrollTo({ top, behavior: far ? 'instant' : 'smooth' });
-      if (!far) return;
+      window.scrollTo({ top, behavior: 'instant' });
       page.jump = true;
       root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
       page.tick();
     });
   }
 
-  const hint = startHint(page, () => {
-    const top = topOf(marks[current + 1]?.stop ?? chart);
-    if (page.hand) window.scrollTo({ top, behavior: 'smooth' });
-    else travel(top);
-  });
+  const hint = startHint(page, () => travel(topOf(marks[current + 1]?.stop ?? chart)));
 
   return {
+    hold() {
+      const stop = marks[current]?.stop;
+      if (stop === undefined || page.flat || page.free) return;
+      window.scrollTo({ top: topOf(stop), behavior: 'instant' });
+    },
     show(rests) {
       if (page.flat) return;
       const line = headerHeight + page.stage / 2;
       const under = chart.getBoundingClientRect().top;
       guide.classList.toggle('gone', under < line);
-      // Under the slides the page scrolls freely. The browsers do not agree on a stop that is
-      // taller than the window, so the page has no stops there.
-      free = under < headerHeight + (free ? 16 : 2);
-      document.documentElement.classList.toggle('free', free);
+      page.free = under < headerHeight + 2;
       let now = 0;
       for (const [place, { stop }] of marks.entries()) {
         if (stop.getBoundingClientRect().top <= line) now = place;
@@ -101,7 +98,7 @@ export function createGuide(
       if (here === undefined) return;
       const done = paces.get(here.scene)?.played ?? 1;
       here.fill.style.setProperty('--p', done.toFixed(3));
-      hint.show(rests && !free && (paces.get(here.scene)?.over() ?? true), here.scene);
+      hint.show(rests && !page.free && (paces.get(here.scene)?.over() ?? true), here.scene);
       if (now === current) return;
       current = now;
       guide.dataset.on = here.scene;

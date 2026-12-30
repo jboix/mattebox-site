@@ -29,10 +29,10 @@ export interface Pace {
     seconds: number,
   ) => { u: number; playing: boolean; there: boolean };
   /**
-   * Plays fast to the end of the next move, then to the end of the step, or only asks if it can.
-   * Tells if there was something left to play.
+   * Plays fast to the end of the next move, then to the end of the step. Tells if there was
+   * something left to play.
    */
-  readonly rush: (ask?: boolean) => boolean;
+  readonly rush: () => boolean;
   /** Tells if the step on the screen has nothing left to play. */
   readonly over: () => boolean;
   /** The step on the screen stays as it is, until the reader goes to another one. */
@@ -95,12 +95,11 @@ export function createPace(steps: readonly Step[]): Pace {
         there: near && here,
       };
     },
-    rush(ask = false) {
+    rush() {
       const step = steps[index];
       if (held || step === undefined) return false;
       const next = nextMove(step, Math.max(time, fast));
       if (next === undefined) return false;
-      if (ask) return true;
       // The first scroll goes to the next move, and the second one through all that is left.
       fast = rushes > 0 ? (lengths[index] ?? next) : next;
       rushes += 1;

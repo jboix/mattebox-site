@@ -1,6 +1,7 @@
 /**
- * How the page goes from one step to the next with a mouse, a trackpad or the keys. One turn of
- * the wheel is one step. A phone has this in its browser, with the stops of the style sheet.
+ * How the page goes from one step to the next. One swipe, one turn of the wheel or one key is one
+ * step. The page moves itself: a phone's browser hides its bar when it scrolls, and the slides
+ * would have another height in the middle of a swipe.
  */
 import { clamp, ease, mix } from './math.ts';
 import type { Page } from './page.ts';
@@ -18,7 +19,7 @@ const settleTime = 220;
 const hurry = 550;
 
 /** How far a finger goes before it counts as a swipe, in pixels. */
-const swipeSize = 12;
+const swipeSize = 14;
 
 /** The keys that go one step. */
 const keys: Readonly<Record<string, number>> = {
@@ -31,17 +32,18 @@ const keys: Readonly<Record<string, number>> = {
 /**
  * Tells if a part of the page under the pointer scrolls by itself, as a menu or the playlist does.
  *
- * @param event - The wheel's event.
- * @returns If the wheel moves that part.
+ * @param event - The event of the wheel or the finger.
+ * @param way - Where it goes: down the page is more than zero.
+ * @returns If it moves that part.
  */
-function scrollsInside(event: WheelEvent): boolean {
+function scrollsInside(event: Event, way: number): boolean {
   for (const target of event.composedPath()) {
     if (target === document.body) return false;
     if (!(target instanceof HTMLElement)) continue;
     const { scrollTop, scrollHeight, clientHeight } = target;
     if (scrollHeight <= clientHeight + 1) continue;
     if (!/auto|scroll/.test(getComputedStyle(target).overflowY)) continue;
-    if (event.deltaY > 0 ? scrollTop + clientHeight < scrollHeight - 1 : scrollTop > 0) return true;
+    if (way > 0 ? scrollTop + clientHeight < scrollHeight - 1 : scrollTop > 0) return true;
   }
   return false;
 }
@@ -51,13 +53,15 @@ function scrollsInside(event: WheelEvent): boolean {
  *
  * @param page - The page.
  * @param places - The scroll position of each step, then the one where the page scrolls freely.
- * @param rush - Makes the step on the screen go faster, or only asks if it can. Tells if it did.
+ * @param rush - Makes the step on the screen go faster. Tells if it did.
+ * @param fit - Measures the window again, when the page rests.
  * @returns The function that goes to a scroll position.
  */
 export function startTravel(
   page: Page,
   places: () => readonly number[],
-  rush: (ask?: boolean) => boolean,
+  rush: () => boolean,
+  fit: () => void,
 ): (top: number) => void {
   let goal: number | undefined;
   let running = 0;
@@ -77,7 +81,10 @@ export function startTravel(
       const t = clamp((performance.now() - start) / travelTime, 0, 1);
       window.scrollTo({ top: mix(from, top, ease(t)), behavior: 'instant' });
       if (t < 1) running = requestAnimationFrame(frame);
-      else goal = undefined;
+      else {
+        goal = undefined;
+        fit();
+      }
     };
     running = requestAnimationFrame(frame);
   };
@@ -107,14 +114,12 @@ export function startTravel(
       goal === undefined && (window.scrollY > end + 2 || (way > 0 && window.scrollY > end - 2))
     );
   };
-  const off = () => page.flat || page.hand;
-
   window.addEventListener(
     'wheel',
     (event) => {
-      if (off() || event.ctrlKey || event.deltaY === 0) return;
+      if (page.flat || event.ctrlKey || event.deltaY === 0) return;
       const stops = places();
-      if (free(stops, event.deltaY) || scrollsInside(event)) return;
+      if (free(stops, event.deltaY) || scrollsInside(event, event.deltaY)) return;
       event.preventDefault();
       const now = performance.now();
       const delta = event.deltaMode === 0 ? event.deltaY : event.deltaY * 40;
@@ -138,7 +143,8 @@ export function startTravel(
     { passive: false },
   );
   window.addEventListener('keydown', (event) => {
-    if (off() || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (page.flat || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey)
+      return;
     // A key belongs to the control that has the focus.
     if (document.activeElement !== document.body) return;
     const way = event.key === ' ' ? (event.shiftKey ? -1 : 1) : keys[event.key];
@@ -147,8 +153,41 @@ export function startTravel(
     event.preventDefault();
     if (goal === undefined) step(stops, way);
   });
-  // A swipe on a phone belongs to the browser, except when the step on the screen still plays.
+  /** The finger on the screen: where it started, if the page takes its swipe, and if it did. */
   let finger: { x: number; y: number; takes?: boolean; done?: boolean } | undefined;
+  /** The page was under the slides at the last scroll. */
+  let below = false;
+
+  /**
+   * Tells if a swipe is for the page: not over a control that a finger drags or a part that
+   * scrolls, and not where the browser scrolls, under the slides or over the first one.
+   *
+   * @param event - The move of the finger.
+   * @param up - How far the finger went up.
+   * @returns If the page takes it.
+   */
+  const takes = (event: TouchEvent, up: number): boolean => {
+    if (!event.cancelable || scrollsInside(event, up)) return false;
+    if (event.composedPath().some((at) => at instanceof Element && at.matches('mbx-seek-bar'))) {
+      return false;
+    }
+    const end = places().at(-1) ?? 0;
+    const at = window.scrollY;
+    if (goal !== undefined) return true;
+    if (up > 0) return at < end - 2;
+    return at <= end + 2 && (up === 0 || at > 2);
+  };
+  /** The scroll bar, the Tab key and a scroll from under the slides can stop between two steps. */
+  const settle = () => {
+    clearTimeout(settling);
+    settling = setTimeout(() => {
+      const stops = places();
+      if (page.flat || finger !== undefined || goal !== undefined || free(stops, 1)) return;
+      const top = stops[nearest(stops, window.scrollY)] ?? 0;
+      if (Math.abs(top - window.scrollY) > 2) travel(top);
+      else fit();
+    }, settleTime);
+  };
   window.addEventListener(
     'touchstart',
     ({ touches }) => {
@@ -166,34 +205,38 @@ export function startTravel(
       const [touch] = event.touches;
       if (finger === undefined || touch === undefined || page.flat) return;
       const up = finger.y - touch.clientY;
-      if (finger.takes === undefined) {
-        // The browser starts its own scroll after the first move, so the answer is due now.
-        finger.takes =
-          event.cancelable &&
-          up > 0 &&
-          up >= Math.abs(finger.x - touch.clientX) &&
-          performance.now() - rushed >= hurry &&
-          rush(true);
-      }
+      // The browser starts its own scroll after the first move, so the answer is due now.
+      finger.takes ??= takes(event, up);
       if (!finger.takes) return;
       event.preventDefault();
-      if (finger.done || up < swipeSize) return;
+      const across = Math.abs(finger.x - touch.clientX);
+      if (finger.done || Math.abs(up) < swipeSize || Math.abs(up) < across) return;
       finger.done = true;
-      faster();
+      step(places(), Math.sign(up));
     },
     { passive: false },
   );
-  // The scroll bar and the Tab key can leave the page between two steps.
+  for (const type of ['touchend', 'touchcancel']) {
+    window.addEventListener(
+      type,
+      () => {
+        finger = undefined;
+        settle();
+      },
+      { passive: true },
+    );
+  }
   window.addEventListener(
     'scroll',
     () => {
-      clearTimeout(settling);
-      settling = setTimeout(() => {
-        const stops = places();
-        if (off() || goal !== undefined || free(stops, 1)) return;
-        const top = stops[nearest(stops, window.scrollY)] ?? 0;
-        if (Math.abs(top - window.scrollY) > 2) travel(top);
-      }, settleTime);
+      settle();
+      const stops = places();
+      const was = below;
+      below = window.scrollY > (stops.at(-1) ?? 0) + 2;
+      const last = stops.at(-2);
+      // A fast swipe from under the slides stops at the last one instead of going through them.
+      if (!was || below || page.flat || finger !== undefined || goal !== undefined) return;
+      if (last !== undefined && free(stops, -1) === false && window.scrollY > last) travel(last);
     },
     { passive: true },
   );

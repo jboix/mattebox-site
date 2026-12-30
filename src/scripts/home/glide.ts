@@ -124,12 +124,9 @@ export function createWay(page: Page, film: Film): Way {
       if (section === undefined || inPage.includes(stop.name)) continue;
       const out = index < current ? 1 : index === current ? progress(gone, 0.02, 0.34) : 0;
       const wait = index === current + 1 && gone > 0 ? 1 - progress(gone, 0.84, 0.99) : 0;
-      const near =
-        page.hand && index > 0 ? progress(stop.from, page.stage * 0.01, page.stage * 0.2) : 0;
-      const hidden = page.flat ? 0 : Math.max(out, page.hand ? near : wait);
-      // The next slide appears where it is going to stop, so its words never cross the film. On
-      // a phone nothing moves against the finger: the browser scrolls before the page can answer.
-      const shift = page.hand ? 0 : out > 0 ? -out * 70 : -Math.max(0, stop.from);
+      const hidden = page.flat ? 0 : Math.max(out, wait);
+      // The next slide appears where it is going to stop, so its words never cross the film.
+      const shift = out > 0 ? -out * 70 : -Math.max(0, stop.from);
       const opacity = hidden > 0.001 ? (1 - hidden).toFixed(3) : '';
       for (const each of section.children) {
         // The ground and the places where a scroll stops do not move.

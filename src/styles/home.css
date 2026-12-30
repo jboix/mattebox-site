@@ -53,15 +53,7 @@ body:has(.home) .container {
   height: calc(var(--len) * var(--stage));
 }
 
-/* Where a swipe stops on a phone. It goes to the next step, however fast it is. The script does
-   the same for a wheel, which the browsers snap back to where it was. */
-@media (pointer: coarse) {
-  html:not(.free):has(.home:not(.flat) .stop) {
-    scroll-padding-top: 64px;
-    scroll-snap-type: y mandatory;
-  }
-}
-
+/* Where each step starts. The script goes from one to the next. */
 .home .stop {
   position: absolute;
   top: calc(var(--at, 0) * var(--stage));
@@ -70,8 +62,6 @@ body:has(.home) .container {
   height: var(--stage);
   visibility: hidden;
   pointer-events: none;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .home.flat .stop {

@@ -46,16 +46,18 @@ export type Protocol = 'hls' | 'dash';
 /** The page and its state. */
 export interface Page {
   readonly root: HTMLElement;
-  /** The screen's height. On a phone it ignores the browser's bar, which comes and goes. */
+  /** The window's height. Under the slides it ignores the bar of a phone's browser. */
   height: number;
   /** The screen's width at the last measure. */
   width: number;
-  /** The height of a slide with the browser's bar. The scroll counts in it, so it does not change. */
+  /** The height of a slide. The scroll counts in it. */
   stage: number;
-  /** The height a slide has now. It grows into the strip that the browser's bar leaves. */
+  /** The height the film's lane has now. It grows into the strip that the browser's bar leaves. */
   tall: number;
   /** What the browser's bar gives back when it hides. */
   more: number;
+  /** The page is under the slides, where it scrolls as every page does. */
+  free: boolean;
   /** The slides do not move: the reader asked for less motion, or the window is very tall. */
   flat: boolean;
   /** The reader asked for less motion. */
@@ -141,6 +143,7 @@ export function createPage(root: HTMLElement): Page {
     stage: 800,
     tall: 800,
     more: 0,
+    free: false,
     flat: false,
     still: matchMedia('(prefers-reduced-motion: reduce)'),
     hand: matchMedia('(pointer: coarse)').matches,
@@ -163,15 +166,16 @@ export function createPage(root: HTMLElement): Page {
 }
 
 /**
- * Measures the window. On a phone the browser's bar hides while the page scrolls. The scroll
- * positions stay the same then, and {@link grow} gives the slides the freed strip.
+ * Measures the window. A phone's browser hides its bar while a finger scrolls the page under the
+ * slides. The slides over it keep their height then, because the page would jump, and
+ * {@link grow} gives the film the freed strip.
  *
  * @param page - The page.
  */
 export function measure(page: Page): void {
   const { innerHeight: height, innerWidth: width } = window;
   const barMoved =
-    page.hand && page.width === width && height >= page.height && height - page.height <= 160;
+    page.hand && page.free && page.width === width && Math.abs(height - page.height) <= 160;
   if (!barMoved) page.height = height;
   page.width = width;
   page.flat = page.height > 1800 || page.still.matches;
