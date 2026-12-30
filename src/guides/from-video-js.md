@@ -89,7 +89,7 @@ const player = document.querySelector('mattebox-player');
 | `player.on('ended', fn)`              | `player.media.addEventListener('ended', fn)` |
 | `player.error()`                      | `player.error`                               |
 | `player.qualityLevels()`              | `player.engine.quality.selectable`           |
-| `player.audioTracks()`                | `player.engine.tracks.available`             |
+| `player.audioTracks()`                | `player.engine.tracks.audio.available`       |
 | `player.liveTracker.seekToLiveEdge()` | `player.engine.live.seekToEdge()`            |
 | `player.dispose()`                    | `player.remove()`                            |
 
