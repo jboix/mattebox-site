@@ -332,9 +332,8 @@ body:has(.home) .container {
 
 .home .copy {
   flex: none;
-  min-width: 110px;
-  min-height: 60px;
-  border-radius: 0;
+  min-width: 96px;
+  min-height: 48px;
 }
 
 .home .more {
@@ -978,7 +977,8 @@ body:has(.home) .container {
   display: flex;
   align-items: center;
   min-width: 0;
-  padding: 10px clamp(12px, 1.6vw, 24px);
+  padding: 6px clamp(12px, 1.6vw, 22px);
+  border-radius: var(--radius-control);
   background: var(--color-night);
   color: var(--color-paper);
   font: 500 clamp(11.5px, 1.5vw, 21px) / 1.4 var(--font-mono);
