@@ -1,6 +1,6 @@
 # Migrate from Shaka Player to Mattebox
 
-This guide replaces Shaka Player with the `mattebox` engine. If your page uses the interface of Shaka Player, the last part replaces it with `@mattebox/player`. The examples use Shaka Player 5.4, mattebox 0.22 and @mattebox/player 0.23.
+This guide replaces Shaka Player with the `mattebox` engine. If your page uses the interface of Shaka Player, the last part replaces it with `@mattebox/player`. The examples use Shaka Player 5.4, mattebox 0.23 and @mattebox/player 0.23.
 
 ## 1. Check what you use
 
@@ -105,16 +105,16 @@ A hook sees every request, the license requests too. To change the license reque
 | List the qualities      | `player.getVideoTracks()`               | `engine.quality.selectable`        |
 | Choose a quality        | `player.selectVideoTrack(track)`        | `engine.quality.pin(id)`           |
 | Go back to automatic    | `player.configure('abr.enabled', true)` | `engine.quality.auto()`            |
-| List the audio tracks   | `player.getAudioTracks()`               | `engine.tracks.available`          |
-| Choose an audio track   | `player.selectAudioTrack(track)`        | `engine.tracks.select(id)`         |
-| Choose subtitles        | `player.selectTextTrack(track)`         | `engine.tracks.select(id)`         |
-| Turn the subtitles off  | `player.selectTextTrack(null)`          | `engine.tracks.deselect('text')`   |
+| List the audio tracks   | `player.getAudioTracks()`               | `engine.tracks.audio.available`    |
+| Choose an audio track   | `player.selectAudioTrack(track)`        | `engine.tracks.audio.select(id)`   |
+| Choose subtitles        | `player.selectTextTrack(track)`         | `engine.tracks.text.select(id)`    |
+| Turn the subtitles off  | `player.selectTextTrack(null)`          | `engine.tracks.text.off()`         |
 | Go to the live edge     | `player.goToLive()`                     | `engine.live.seekToEdge()`         |
 | Stop the stream         | `await player.unload()`                 | `engine.unload()`                  |
 | Free the video          | `await player.destroy()`                | `await engine.detach()`            |
 
 - `engine.quality.pin()` turns automatic quality off by itself. You do not configure it first.
-- `engine.tracks.available` holds the video, audio and text tracks. Filter on `contentType`.
+- `engine.tracks` has a group for `video`, `audio` and `text`. Each has `available`, `active` and `select(id)`.
 - After `await engine.preload(url)`, call `engine.load(url)` with the same URL.
 
 ## 7. Replace the events

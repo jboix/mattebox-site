@@ -82,9 +82,11 @@ engine.quality.constrain('app', { maxHeight: 720 });
 engine.quality.auto();
 
 // Audio and text tracks.
-engine.tracks.available.filter((track) => track.contentType === 'audio');
-engine.tracks.select(trackId);
-engine.tracks.deselect('text');
+engine.tracks.audio.available;
+engine.tracks.audio.select(trackId);
+engine.tracks.text.available;
+engine.tracks.text.select(trackId);
+engine.tracks.text.off();
 
 // When the video leaves the page.
 await engine.detach();

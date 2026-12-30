@@ -1,6 +1,6 @@
 # Migrate from dash.js to Mattebox
 
-This guide replaces dash.js with the `mattebox` engine on a page that has its own video element and its own controls. The examples use dash.js 5.3 and mattebox 0.22.
+This guide replaces dash.js with the `mattebox` engine on a page that has its own video element and its own controls. The examples use dash.js 5.3 and mattebox 0.23.
 
 ## 1. Check your streams
 
@@ -107,16 +107,16 @@ const engine = dash({
 | Read the current quality | `player.getCurrentRepresentationForType('video')`  | `engine.quality.playing`           |
 | Choose a quality         | `player.setRepresentationForTypeById('video', id)` | `engine.quality.pin(id)`           |
 | Go back to automatic     | `autoSwitchBitrate.video: true`                    | `engine.quality.auto()`            |
-| List the audio tracks    | `player.getTracksFor('audio')`                     | `engine.tracks.available`          |
-| Choose an audio track    | `player.setCurrentTrack(track)`                    | `engine.tracks.select(id)`         |
-| Choose subtitles         | `player.setTextTrack(index)`                       | `engine.tracks.select(id)`         |
-| Turn the subtitles off   | `player.setTextTrack(-1)`                          | `engine.tracks.deselect('text')`   |
+| List the audio tracks    | `player.getTracksFor('audio')`                     | `engine.tracks.audio.available`    |
+| Choose an audio track    | `player.setCurrentTrack(track)`                    | `engine.tracks.audio.select(id)`   |
+| Choose subtitles         | `player.setTextTrack(index)`                       | `engine.tracks.text.select(id)`    |
+| Turn the subtitles off   | `player.setTextTrack(-1)`                          | `engine.tracks.text.off()`         |
 | Go to the live edge      | `player.seekToOriginalLive()`                      | `engine.live.seekToEdge()`         |
 | Read the live latency    | `player.getCurrentLiveLatency()`                   | `engine.live.latency`              |
 | Free the video           | `player.destroy()`                                 | `await engine.detach()`            |
 
 - `engine.quality.pin()` turns automatic quality off by itself.
-- `engine.tracks.available` holds the video, audio and text tracks. Filter on `contentType`.
+- `engine.tracks` has a group for `video`, `audio` and `text`. Each has `available`, `active` and `select(id)`.
 - Play, pause, seek and volume are calls on the video element. `player.seek(60)` becomes `video.currentTime = 60`.
 
 ## 7. Replace the events

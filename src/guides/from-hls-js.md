@@ -1,6 +1,6 @@
 # Migrate from hls.js to Mattebox
 
-This guide replaces hls.js with the `mattebox` engine on a page that has its own video element and its own controls. The examples use hls.js 1.7 and mattebox 0.22.
+This guide replaces hls.js with the `mattebox` engine on a page that has its own video element and its own controls. The examples use hls.js 1.7 and mattebox 0.23.
 
 ## 1. Choose a preset
 
@@ -104,15 +104,15 @@ const engine = hls({
 | Go back to automatic     | `hls.nextLevel = -1`                       | `engine.quality.auto()`                               |
 | Cap the quality          | `hls.autoLevelCapping = index`             | `engine.quality.constrain('app', { maxHeight: 720 })` |
 | Remove the cap           | `hls.autoLevelCapping = -1`                | `engine.quality.release('app')`                       |
-| List the tracks          | `hls.audioTracks`                          | `engine.tracks.available`                             |
-| Choose an audio track    | `hls.audioTrack = index`                   | `engine.tracks.select(id)`                            |
-| Choose subtitles         | `hls.subtitleTrack = index`                | `engine.tracks.select(id)`                            |
-| Turn the subtitles off   | `hls.subtitleTrack = -1`                   | `engine.tracks.deselect('text')`                      |
+| List the audio tracks    | `hls.audioTracks`                          | `engine.tracks.audio.available`                       |
+| Choose an audio track    | `hls.audioTrack = index`                   | `engine.tracks.audio.select(id)`                      |
+| Choose subtitles         | `hls.subtitleTrack = index`                | `engine.tracks.text.select(id)`                       |
+| Turn the subtitles off   | `hls.subtitleTrack = -1`                   | `engine.tracks.text.off()`                            |
 | Go to the live edge      | `video.currentTime = hls.liveSyncPosition` | `engine.live.seekToEdge()`                            |
 | Free the video           | `hls.destroy()`                            | `await engine.detach()`                               |
 
 - A quality and a track have an `id`. hls.js uses their index in the list.
-- `engine.tracks.available` holds the video, audio and text tracks. Filter on `contentType`.
+- `engine.tracks` has a group for `video`, `audio` and `text`. Each has `available`, `active` and `select(id)`.
 - Play, pause, seek and volume stay calls on the video element.
 
 ## 7. Replace the events
