@@ -1,0 +1,60 @@
+/* A page to read: one index on the left, and the text on all the rest of a page that is wider
+   than the others. The header and the footer take the same width, so their edges line up. */
+body:has(.reading) .container {
+  max-width: 1400px;
+}
+
+.reading {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+/* The rail does not scroll as a whole: its list does, so the open list of a menu above it
+   overflows the rail instead of being cut at its edge. */
+.reading .rail {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 104px);
+}
+
+.reading .prose {
+  max-width: none;
+  font-size: 17px;
+}
+
+/* A table takes the width of the text, and still scrolls in its own box when it needs more. */
+.reading .prose table {
+  font-size: 15px;
+}
+
+.reading .prose pre {
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .reading {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .reading .rail {
+    display: none;
+  }
+
+  .reading .prose {
+    font-size: 16px;
+  }
+}

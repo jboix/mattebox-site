@@ -8,17 +8,28 @@
 import type { CollectedBook, CollectedVersion } from '../lib/docs.ts';
 import { collectedBooks, latestOf, menuOrder } from '../lib/docs.ts';
 import { link } from '../lib/url.ts';
+import ChapterList from './chapter-list.astro';
 
 interface Props {
   book: CollectedBook;
   version: CollectedVersion;
   /** The chapter shown, or nothing on the version's home. */
   slug?: string;
+  /** The headings of the page shown. The narrow screen's menu leaves them out. */
+  headings?: readonly { depth: number; slug: string; text: string }[];
 }
 
-const { book, version, slug } = Astro.props;
+const { book, version, slug, headings = [] } = Astro.props;
 const books = collectedBooks();
 const groups = [...new Set(books.map((each) => each.group))];
+const items = [
+  { href: link(version.path), title: 'Overview', current: slug === undefined },
+  ...version.chapters.map((chapter) => ({
+    href: link(`${version.path}${chapter.slug}/`),
+    title: chapter.title,
+    current: chapter.slug === slug,
+  })),
+];
 /** Where a version leads from this page: the same chapter, or its home when it lacks it. */
 const hrefIn = (each: CollectedVersion) =>
   link(
@@ -73,25 +84,7 @@ const hrefIn = (each: CollectedVersion) =>
     </div>
   </details>
 
-  <ul class="chapters">
-    <li>
-      <a href={link(version.path)} aria-current={slug === undefined ? 'page' : undefined}>
-        Overview
-      </a>
-    </li>
-    {
-      version.chapters.map((chapter) => (
-        <li>
-          <a
-            href={link(`${version.path}${chapter.slug}/`)}
-            aria-current={chapter.slug === slug ? 'page' : undefined}
-          >
-            {chapter.title}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <ChapterList items={items} headings={headings} />
 </nav>
 
 <style>
@@ -191,32 +184,6 @@ const hrefIn = (each: CollectedVersion) =>
   .note {
     font-size: 0.8125rem;
     color: var(--color-ink-secondary);
-  }
-
-  .chapters {
-    min-height: 0;
-    margin: 8px 0 0;
-    padding: 0;
-    overflow-y: auto;
-    list-style: none;
-  }
-
-  .chapters a {
-    display: block;
-    padding: 5px 12px;
-    border-left: 2px solid var(--color-border);
-    color: var(--color-ink-secondary);
-    text-decoration: none;
-  }
-
-  .chapters a:hover {
-    color: var(--color-ink);
-  }
-
-  .chapters a[aria-current="page"] {
-    color: var(--color-ink);
-    font-weight: 600;
-    border-left-color: var(--color-vermilion);
   }
 </style>
 

@@ -1,0 +1,10 @@
+/* Highlighted code takes Shiki's light or dark colours by data-theme. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark);
+}

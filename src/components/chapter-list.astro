@@ -1,0 +1,99 @@
+---
+/**
+ * The pages of a book or of the guides, one under the other. The page shown opens under its own
+ * link and lists its sections, so one column holds both and the text keeps the rest of the
+ * screen. The list scrolls to the page shown.
+ */
+interface Item {
+  readonly href: string;
+  readonly title: string;
+  readonly current: boolean;
+}
+
+interface Heading {
+  readonly depth: number;
+  readonly slug: string;
+  readonly text: string;
+}
+
+interface Props {
+  items: readonly Item[];
+  /** The headings of the page shown. */
+  headings?: readonly Heading[];
+}
+
+const { items, headings = [] } = Astro.props;
+const sections = headings.filter((heading) => heading.depth === 2);
+---
+
+<ul class="chapters">
+  {
+    items.map((item) => (
+      <li>
+        <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+          {item.title}
+        </a>
+        {item.current && sections.length > 0 && (
+          <ul class="sections" aria-label="On this page">
+            {sections.map((section) => (
+              <li>
+                <a href={`#${section.slug}`}>{section.text}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .chapters {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .chapters a {
+    display: block;
+    padding: 5px 12px;
+    border-left: 2px solid var(--color-border);
+    color: var(--color-ink-secondary);
+    text-decoration: none;
+  }
+
+  .chapters a:hover {
+    color: var(--color-ink);
+  }
+
+  .chapters a[aria-current="page"] {
+    color: var(--color-ink);
+    font-weight: 600;
+    border-left-color: var(--color-vermilion);
+  }
+
+  .sections {
+    margin: 0;
+    padding: 0 0 8px;
+    list-style: none;
+  }
+
+  .chapters .sections a {
+    padding: 3px 8px 3px 24px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    border-left-color: var(--color-vermilion);
+  }
+</style>
+
+<script>
+  // Only the list moves: `scrollIntoView` would move the page too.
+  for (const list of document.querySelectorAll<HTMLElement>('.chapters')) {
+    const current = list.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current === null) continue;
+    const below = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (below > list.clientHeight / 2) list.scrollTop = below - 40;
+  }
+</script>

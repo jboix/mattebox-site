@@ -24,4 +24,6 @@ export const collections = {
       source: z.string(),
     }),
   }),
+  /** The guides the site writes itself: plain Markdown, with their titles in `src/data/guides.ts`. */
+  guides: defineCollection({ loader: glob({ pattern: '*.md', base: './src/guides' }) }),
 };

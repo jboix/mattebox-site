@@ -940,6 +940,3 @@ export const featureGroups: readonly FeatureGroup[] = [
     ],
   },
 ];
-
-/** How many features the table lists. */
-export const featureCount = featureGroups.reduce((sum, group) => sum + group.features.length, 0);

@@ -1,3 +1,5 @@
+@import "./code.css";
+
 /* The docs' rendered Markdown. Code takes Shiki's light or dark colours by data-theme. */
 .prose {
   max-width: 760px;
@@ -109,16 +111,6 @@
   background: none;
   border: 0;
   padding: 0;
-}
-
-.astro-code,
-.astro-code span {
-  color: var(--shiki-light);
-}
-
-:root[data-theme="dark"] .astro-code,
-:root[data-theme="dark"] .astro-code span {
-  color: var(--shiki-dark);
 }
 
 .prose pre.astro-code {

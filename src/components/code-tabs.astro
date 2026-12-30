@@ -3,6 +3,8 @@
  * Code in tabs: one tab for each way to do the same thing, the first one selected. A tab can hold
  * several blocks.
  */
+import CodeBlock from './code-block.astro';
+
 interface Props {
   /** Starts the ids of the tabs and of their panels, so it is unique on the page. */
   id: string;
@@ -12,7 +14,7 @@ interface Props {
   tabs: readonly {
     readonly id: string;
     readonly label: string;
-    readonly blocks: readonly string[];
+    readonly blocks: readonly { readonly lang: 'html' | 'tsx' | 'sh'; readonly code: string }[];
   }[];
 }
 
@@ -45,7 +47,7 @@ const { id, label, tabs } = Astro.props;
         hidden={index !== 0}
       >
         {each.blocks.map((block) => (
-          <pre class="code"><code>{block}</code></pre>
+          <CodeBlock code={block.code} lang={block.lang} />
         ))}
       </div>
     ))
@@ -62,11 +64,10 @@ const { id, label, tabs } = Astro.props;
     gap: 4px;
   }
 
-  /* A tab joins the code under it: the selected one takes the code block's ground. */
   .tabs button {
     padding: 8px 16px;
     border: 0;
-    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--color-ink-secondary);
     font: 500 0.875rem / 1.2 var(--font-mono);
@@ -78,36 +79,29 @@ const { id, label, tabs } = Astro.props;
   }
 
   .tabs button[aria-selected="true"] {
-    background: var(--color-code-ground);
-    color: #e9e3d9;
+    border-bottom-color: var(--color-vermilion);
+    color: var(--color-ink);
   }
 
-  .code {
-    margin: 0;
-    padding: 18px 20px;
-    overflow-x: auto;
-    background: var(--color-code-ground);
-    color: #e9e3d9;
-    border-radius: var(--radius-card);
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-
-  /* The first block sits under the tabs, and a second one is a step after it. */
-  .code:first-child {
-    border-top-left-radius: 0;
-  }
-
-  .code + .code {
+  [role="tabpanel"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
     margin-top: 8px;
+  }
+
+  /* The tabs sit in half a page, so the code is a size smaller there. */
+  .code-tabs :global(pre) {
+    padding: 16px 20px;
+    font-size: 0.8125rem;
+  }
+
+  [role="tabpanel"][hidden] {
+    display: none;
   }
 </style>
 
 <script>
-  import { focusWideBoxes } from '../scripts/wide-boxes.ts';
-
-  focusWideBoxes(document.querySelectorAll<HTMLElement>('.code-tabs pre'));
-
   // A press or an arrow key selects a tab and shows its panel.
   for (const group of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
     const tabs = [...group.querySelectorAll<HTMLButtonElement>('[role="tab"]')];

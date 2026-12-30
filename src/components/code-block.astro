@@ -1,14 +1,48 @@
 ---
-/** A block of code in the colours of the docs, for a page that is not Markdown. */
+/**
+ * A block of code outside the docs, highlighted with the colours the docs use. Every example a
+ * page of the site writes goes through this component.
+ */
 import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
 import { codeThemes } from '../lib/code-themes.ts';
+import '../styles/code.css';
 
 interface Props {
   code: string;
-  lang: 'html' | 'js' | 'sh' | 'tsx';
+  /** The language, by Shiki's name, such as `html`, `ts` or `sh`. */
+  lang: NonNullable<ComponentProps<typeof Code>['lang']>;
 }
 
 const { code, lang } = Astro.props;
 ---
 
-<Code code={code} lang={lang} themes={codeThemes} defaultColor={false} />
+<div class="example">
+  <Code code={code} lang={lang} themes={codeThemes} defaultColor={false} />
+</div>
+
+<style>
+  .example :global(pre) {
+    margin: 0;
+    padding: 20px 24px;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 560px) {
+    .example :global(pre) {
+      padding: 14px 16px;
+      font-size: 0.8125rem;
+    }
+  }
+</style>
+
+<script>
+  import { focusWideBoxes } from '../scripts/wide-boxes.ts';
+
+  focusWideBoxes(document.querySelectorAll<HTMLElement>('.example pre'));
+</script>

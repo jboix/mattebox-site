@@ -1,0 +1,52 @@
+---
+/** Every guide by group, with the sections of the one shown. */
+import { guideGroups } from '../data/guides.ts';
+import { guidePath } from '../lib/guides.ts';
+import { link } from '../lib/url.ts';
+import ChapterList from './chapter-list.astro';
+
+interface Props {
+  /** The guide shown. */
+  slug: string;
+  /** Its headings. The narrow screen's menu leaves them out. */
+  headings?: readonly { depth: number; slug: string; text: string }[];
+}
+
+const { slug, headings = [] } = Astro.props;
+---
+
+<nav class="guide-nav" aria-label="Guides">
+  {
+    guideGroups.map((group) => (
+      <div>
+        <p class="group mono">{group.name}</p>
+        <ChapterList
+          items={group.guides.map((each) => ({
+            href: link(guidePath(each.slug)),
+            title: each.name,
+            current: each.slug === slug,
+          }))}
+          headings={headings}
+        />
+      </div>
+    ))
+  }
+</nav>
+
+<style>
+  .guide-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .group {
+    margin: 0 0 8px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-secondary);
+  }
+</style>

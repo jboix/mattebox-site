@@ -11,5 +11,18 @@ export default {
     rule: '-',
     listItemIndent: 'one',
   },
-  plugins: [remarkGfm, [remarkValidateLinks, { repository: 'jboix/mattebox-site' }]],
+  plugins: [
+    remarkGfm,
+    [
+      remarkValidateLinks,
+      {
+        repository: 'jboix/mattebox-site',
+        // A guide links to pages of the built site, which the build's own link check reads.
+        skipPathPatterns: [
+          /\/docs\/[a-z0-9-]+(\/[a-z0-9-]+)?\/?(#[a-z0-9-]+)?$/,
+          /\/src\/(from|chromecast|video-js)-[a-z0-9-]+$/,
+        ],
+      },
+    ],
+  ],
 };

@@ -1,5 +1,5 @@
 ---
-import { featureCount, featureGroups } from '../data/features.ts';
+import { featureGroups } from '../data/features.ts';
 /**
  * The support table: every feature, the deliverable that provides it, and the chapter that
  * documents it.
@@ -15,14 +15,14 @@ const nameOf = (bookId: string) => books.find((each) => each.id === bookId)?.nam
 
 <Base
   title="Features: HLS, DASH, DRM, live, ads and casting"
-  description={`The ${featureCount} features Mattebox supports, each with the package that provides it and the docs that explain it.`}
+  description="The features Mattebox supports, from HLS, DASH and DRM to ads, casting and TV, each with the package that provides it and its docs."
   current="features"
 >
   <div class="container section">
     <p class="eyebrow">Features</p>
-    <h1 class="section-title">Everything in the box</h1>
+    <h1 class="section-title">What Mattebox supports</h1>
     <p class="lede">
-      {featureCount} features across {featureGroups.length} areas. Each one shows the package that
+      Each feature shows the package that
       provides it and links to its docs. You install the packages you need, and the rest stays out
       of your bundle.
     </p>

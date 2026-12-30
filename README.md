@@ -84,17 +84,24 @@ The addresses say where a page is:
 To add a chapter or a book, edit `src/lib/books.ts`, and give the page a title
 and a description for search results in `src/data/search.ts`.
 
+## The guides
+
+A guide is one task, such as a migration, over more than one package. Its text
+is `src/guides/<slug>.md`, and `src/data/guides.ts` holds its title and its
+description. It links to a page of the site with a relative address, such as
+`../../docs/engine/drm/`, which the build's link check reads.
+
 ## Text for coding assistants
 
 - `/llms.txt` says which package to install, with code, and lists the chapters.
-- `/llms-full.txt` holds every chapter of the latest releases.
-- A chapter's address with `.md` in place of the last slash is its Markdown.
+- `/llms-full.txt` holds every guide, and every chapter of the latest releases.
+- The address of a chapter or a guide with `.md` in place of the last slash is its Markdown.
 
-The build writes all three from the same docs as the pages.
+The build writes all three from the same text as the pages.
 
 ## The screenshots
 
-The guides show screenshots the site adds, listed in `src/data/figures.ts`.
+The docs show screenshots the site adds, listed in `src/data/figures.ts`.
 `bun run screenshots` takes them from the hosted demos into `public/guide/`.
 The files are committed, so a build needs no browser.
 

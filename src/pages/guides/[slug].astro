@@ -1,0 +1,72 @@
+---
+/** A guide: its Markdown over the whole width, beside the list of guides and its own steps. */
+import { getEntry, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import GuideNav from '../../components/guide-nav.astro';
+import { type GuideEntry, guides } from '../../data/guides.ts';
+import Base from '../../layouts/base.astro';
+import { guideMarkdownPath } from '../../lib/guides.ts';
+import { link } from '../../lib/url.ts';
+import '../../styles/prose.css';
+import '../../styles/reading.css';
+
+interface Props {
+  guide: GuideEntry;
+}
+
+export const getStaticPaths = (() =>
+  guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }))) satisfies GetStaticPaths;
+
+const { guide } = Astro.props as Props;
+const entry = await getEntry('guides', guide.slug);
+if (entry === undefined) throw new Error(`No text for the guide ${guide.slug}.`);
+const { Content, headings } = await render(entry);
+const markdown = guideMarkdownPath(guide.slug);
+---
+
+<Base
+  title={guide.title}
+  description={guide.description}
+  type="article"
+  current="guides"
+  markdownPath={markdown}
+>
+  <GuideNav slot="menu" slug={guide.slug} />
+  <div class="container reading">
+    <aside class="rail"><GuideNav slug={guide.slug} headings={headings} /></aside>
+    <article>
+      <div class="prose guide"><Content /></div>
+      <p class="as-text"><a href={link(markdown)}>This guide as Markdown</a></p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .guide :global(h1) {
+    margin-bottom: 0.4em;
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+  }
+
+  .guide :global(h1 + p) {
+    font-size: 1.1875rem;
+    color: var(--color-ink-secondary);
+  }
+
+  .as-text {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+  }
+</style>
+
+<script>
+  import { addCopyButtons } from '../../scripts/copy-code.ts';
+  import { focusWideBoxes } from '../../scripts/wide-boxes.ts';
+
+  addCopyButtons(document.querySelectorAll<HTMLPreElement>('.guide pre'));
+  focusWideBoxes(document.querySelectorAll<HTMLTableElement>('.guide table'));
+</script>

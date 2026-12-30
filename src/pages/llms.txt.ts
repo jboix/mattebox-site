@@ -4,6 +4,7 @@
  */
 import type { APIRoute } from 'astro';
 import { guides } from '../data/guides.ts';
+import { guideMarkdownPath } from '../lib/guides.ts';
 import { latestBooks, textResponse } from '../lib/latest-chapters.ts';
 import { hosted, repositories, siteDescription } from '../lib/site.ts';
 import { readSizes } from '../lib/sizes.ts';
@@ -183,7 +184,7 @@ export const GET: APIRoute = async ({ site }) => {
   const text = [
     '# Mattebox',
     `> ${siteDescription}`,
-    `Every chapter below is Markdown. [All of them in one file](${absoluteLink('llms-full.txt', site)}).`,
+    `Every guide and chapter below is Markdown. [All of them in one file](${absoluteLink('llms-full.txt', site)}).`,
     start.trim(),
     [
       '## Engine presets',
@@ -196,13 +197,16 @@ export const GET: APIRoute = async ({ site }) => {
     ].join('\n'),
     typescript.trim(),
     mistakes.trim(),
-    '## Docs',
-    ...books,
     [
       '## Guides',
       '',
-      ...guides.map((each) => `- [${each.name}](${absoluteLink(each.path, site)}): ${each.what}`),
+      ...guides.map(
+        (each) =>
+          `- [${each.name}](${absoluteLink(guideMarkdownPath(each.slug), site)}): ${each.description}`,
+      ),
     ].join('\n'),
+    '## Docs',
+    ...books,
     [
       '## Optional',
       '',

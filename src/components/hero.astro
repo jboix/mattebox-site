@@ -7,13 +7,13 @@ import { hosted } from '../lib/site.ts';
 import { link } from '../lib/url.ts';
 
 interface Props {
-  /** The whole player's size in kilobytes. */
-  playerSize: number;
-  /** The next smallest player's size in kilobytes. */
-  nextSize: number;
+  /** The player with HLS on demand, in kilobytes. */
+  smallest: number;
+  /** The player with every engine stage and every package, in kilobytes. */
+  everything: number;
 }
 
-const { playerSize, nextSize } = Astro.props;
+const { smallest, everything } = Astro.props;
 /**
  * The Mattebox film, which the site serves itself: one set of segments behind a DASH manifest
  * and an HLS playlist, with five renditions, subtitles, chapters and thumbnails. It has no
@@ -26,18 +26,16 @@ const protocols = [
   { id: 'hls', label: 'HLS', src: `${film}master.m3u8`, type: 'application/vnd.apple.mpegurl' },
 ] as const;
 const first = protocols[0];
-const share = Math.round((playerSize / nextSize) * 100);
 ---
 
 <section class="hero">
   <div class="container layout">
     <div class="copy">
       <p class="eyebrow">Open source · MIT</p>
-      <h1>HLS and DASH.<br />Everything in the box.<br /><em>Half the weight.</em></h1>
+      <h1>The modular player for <em>HLS and DASH</em></h1>
       <p class="lede">
-        Mattebox is a player for the web: an engine, a player element, and the accessories around
-        them. It plays what the paid players play, in {playerSize.toFixed(0)} KB. That is {share}% of
-        the next smallest player.
+        Mattebox plays adaptive streams on its own engine, in browsers, on TVs and on Chromecast.
+        The player with HLS is {smallest.toFixed(0)} KB, with live streams and subtitles. With the full preset and every package, it is {everything.toFixed(0)} KB.
       </p>
       <p class="actions">
         <a class="button button-primary" href={link('docs/player/getting-started/')}>Get started</a>

@@ -1,0 +1,79 @@
+---
+/** The list of guides. */
+import { guideGroups } from '../../data/guides.ts';
+import Base from '../../layouts/base.astro';
+import { guidePath } from '../../lib/guides.ts';
+import { link } from '../../lib/url.ts';
+---
+
+<Base
+  title="Guides: migrate a player, build a Chromecast receiver"
+  description="Step-by-step guides: migrate from hls.js, dash.js, Shaka Player or Video.js 8, play DASH in Video.js 10, and build and test a Chromecast receiver."
+  current="guides"
+>
+  <div class="container section">
+    <p class="eyebrow">Guides</p>
+    <h1 class="section-title">Step-by-step guides</h1>
+    <p class="lede">
+      Each guide is also a Markdown file, for a coding assistant: replace the last slash of its
+      address with <code>.md</code>.
+    </p>
+    {
+      guideGroups.map((group) => (
+        <section>
+          <h2>{group.name}</h2>
+          <div class="cards">
+            {group.guides.map((guide) => (
+              <a class="card" href={link(guidePath(guide.slug))}>
+                <h3>{guide.name}</h3>
+                <p>{guide.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  section {
+    margin-top: 48px;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    padding: 24px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .card:hover {
+    border-color: var(--color-ink);
+  }
+
+  .card h3 {
+    margin-bottom: 6px;
+    font-size: 1.5rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--color-ink-secondary);
+  }
+
+  @media (max-width: 400px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

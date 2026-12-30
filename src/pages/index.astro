@@ -1,31 +1,91 @@
 ---
 /**
- * The home page: the pitch with the running player, the size, what is in the box, the
- * deliverables, where it runs, what to try, Video.js, and the price.
+ * The home page: the running player, how to install it, how its layers fit together, the engine,
+ * the sizes, the features, the packages, how it is tested, and the licence.
  */
+import CodeBlock from '../components/code-block.astro';
 import CodeTabs from '../components/code-tabs.astro';
 import Hero from '../components/hero.astro';
-import Invoice from '../components/invoice.astro';
 import SizeBars from '../components/size-bars.astro';
-import { featureCount, featureGroups } from '../data/features.ts';
+import { browserFeatures } from '../data/browser-features.ts';
+import { featureGroups } from '../data/features.ts';
 import { tryables } from '../data/try.ts';
 import Base from '../layouts/base.astro';
-import { collectedBooks, latestOf } from '../lib/docs.ts';
-import { hosted, siteDescription } from '../lib/site.ts';
-import { ours, readSizes } from '../lib/sizes.ts';
+import { playerSizes, presetChart } from '../lib/configurations.ts';
+import { chapterHref, collectedBooks, latestOf } from '../lib/docs.ts';
+import { hosted, repositories, siteDescription } from '../lib/site.ts';
+import { readSizes } from '../lib/sizes.ts';
 import { link } from '../lib/url.ts';
 
 const sizes = readSizes();
 const books = collectedBooks();
-const nextSmallest = sizes.player.rows[1]?.kilobytes ?? ours(sizes.player);
-const kernel = ours(sizes.presets);
+const player = playerSizes(sizes);
 const stats = [
-  { value: `${ours(sizes.player).toFixed(0)} KB`, label: 'The whole player, engine inside' },
-  { value: `${ours(sizes.engine).toFixed(0)} KB`, label: 'The engine with every stage' },
-  { value: `${kernel.toFixed(0)} KB`, label: 'The kernel alone' },
-  { value: '0', label: 'Runtime dependencies' },
+  { value: `${player.hls.toFixed(0)} KB`, label: 'The player with HLS' },
+  { value: `${player.everything.toFixed(0)} KB`, label: 'The player with every package' },
+  { value: '0', label: 'Third-party dependencies' },
   { value: 'MIT', label: 'Licence' },
 ];
+/** What the engine does by itself. */
+const engineFacts = [
+  ['One implementation', 'HLS and DASH share the buffer, the quality selection, the tracks, the DRM and the errors. Your code is the same for both.'],
+  ['Low latency', 'LL-HLS with parts and blocking reload, and LL-DASH with chunked segments.'],
+  ['DRM', 'Widevine, PlayReady, FairPlay and WisePlay, with license renewal and token refresh.'],
+  ['Recovery', 'It retries requests, jumps gaps, leaves out a rendition that fails, and reports each action as an event.'],
+] as const;
+/** The three layers, each with the code that uses it. */
+const layers = [
+  {
+    name: 'Engine',
+    what: 'It plays a stream in a video element. It has a kernel, and a stage for each capability. A preset is a ready list of stages.',
+    lang: 'ts',
+    code: `import hls from 'mattebox/presets/hls';
+
+const engine = hls();
+
+engine.on('error', (error) => console.error(error));
+
+await engine.attach(document.querySelector('video'));
+engine.load('https://example.com/vod/master.m3u8');`,
+    href: 'docs/engine/presets-and-stages/',
+    link: 'Presets and stages',
+  },
+  {
+    name: 'Player',
+    what: "A custom element around the engine. It creates the video, with the browser's controls. It works in plain HTML and in any framework.",
+    lang: 'html',
+    code: `<mattebox-player src="https://example.com/vod/master.m3u8"></mattebox-player>
+
+<script type="module">
+  import '@mattebox/player';
+</script>`,
+    href: 'docs/player/getting-started/',
+    link: 'Getting started',
+  },
+  {
+    name: 'Controls',
+    what: 'One element per control. You place the ones you want, in the order you want, and style them with CSS.',
+    lang: 'html',
+    code: `<mattebox-player
+  src="https://example.com/vod/master.m3u8"
+  controls="custom">
+  <mbx-control-bar>
+    <mbx-seek-bar></mbx-seek-bar>
+    <mbx-play-button></mbx-play-button>
+    <mbx-subtitles-menu></mbx-subtitles-menu>
+    <mbx-quality-menu></mbx-quality-menu>
+  </mbx-control-bar>
+</mattebox-player>
+
+<style>
+  mattebox-player {
+    --mbx-accent: teal;
+  }
+</style>`,
+    href: 'docs/player/the-element/',
+    link: 'Every control',
+  },
+] as const;
 const targets = [
   ['Browsers', 'Chrome, Edge, Firefox and Safari, desktop and mobile.'],
   ['Safari', 'HLS goes to the browser where that is better, with FairPlay and AirPlay.'],
@@ -39,29 +99,30 @@ const released = (id: string) => {
   return latestOf(book).version;
 };
 const cdn = 'https://cdn.jsdelivr.net/npm';
-const element = '<mattebox-player src="https://example.com/master.m3u8"></mattebox-player>';
+const element = `<mattebox-player
+  src="https://example.com/master.m3u8"></mattebox-player>`;
 /** The ways to install the player, the default first. Each is a tab with its code blocks. */
 const installs = [
   {
     id: 'npm',
     label: 'npm',
     blocks: [
-      'npm install @mattebox/player mattebox',
-      `${element}
+      { lang: 'sh', code: 'npm install @mattebox/player mattebox' },
+      { lang: 'html', code: `${element}
 
 <script type="module">
   import '@mattebox/player';
-</script>`,
+</script>` },
     ],
   },
   {
     id: 'cdn',
     label: 'CDN',
     blocks: [
-      `<script src="${cdn}/mattebox@${released('engine')}/dist/cdn/mattebox.min.js" defer></script>
+      { lang: 'html', code: `<script src="${cdn}/mattebox@${released('engine')}/dist/cdn/mattebox.min.js" defer></script>
 <script src="${cdn}/@mattebox/player@${released('player')}/dist/cdn/mattebox-player.min.js" defer></script>
 
-${element}`,
+${element}` },
     ],
   },
 ] as const;
@@ -71,8 +132,8 @@ const videojs = [
     id: 'html',
     label: 'HTML',
     blocks: [
-      'npm install @mattebox/videojs mattebox @videojs/html@~10.9.0',
-      `<script type="module">
+      { lang: 'sh', code: 'npm install @mattebox/videojs mattebox @videojs/html@~10.9.0' },
+      { lang: 'html', code: `<script type="module">
   import '@videojs/html/video/player';
   import '@videojs/html/video/skin';
   import '@mattebox/videojs/html/hls';
@@ -82,18 +143,17 @@ const videojs = [
   <video-skin>
     <mattebox-video
       src="https://example.com/master.m3u8"
-      playsinline
-    ></mattebox-video>
+      playsinline></mattebox-video>
   </video-skin>
-</video-player>`,
+</video-player>` },
     ],
   },
   {
     id: 'react',
     label: 'React',
     blocks: [
-      'npm install @mattebox/videojs mattebox @videojs/react@~10.9.0',
-      `import '@videojs/react/video/skin.css';
+      { lang: 'sh', code: 'npm install @mattebox/videojs mattebox @videojs/react@~10.9.0' },
+      { lang: 'tsx', code: `import '@videojs/react/video/skin.css';
 import { MatteboxVideo } from '@mattebox/videojs/react/hls';
 import { VideoPlayer, VideoSkin } from '@videojs/react/video';
 
@@ -103,14 +163,14 @@ export const Player = () => (
       <MatteboxVideo src="https://example.com/master.m3u8" playsInline />
     </VideoSkin>
   </VideoPlayer>
-);`,
+);` },
     ],
   },
 ] as const;
 ---
 
-<Base tagline="An open source player for HLS and DASH" description={siteDescription}>
-  <Hero playerSize={ours(sizes.player)} nextSize={nextSmallest} />
+<Base tagline="The modular HLS and DASH player" description={siteDescription}>
+  <Hero smallest={player.hls} everything={player.everything} />
 
   <section class="stats">
     <div class="container strip">
@@ -126,36 +186,114 @@ export const Player = () => (
   </section>
 
   <section class="section">
-    <div class="container">
-      <p class="eyebrow">Size</p>
-      <h2 class="section-title">Your viewers download less</h2>
-      <p class="lede">
-        A player with its interface, HLS and DASH, bundled from npm the same way for each. The
-        repository measures this on every release, and you can run the script yourself.
-      </p>
-      <div class="chart">
-        <SizeBars chart={sizes.player} first="Mattebox player" />
+    <div class="container two">
+      <div>
+        <p class="eyebrow">Quick start</p>
+        <h2 class="section-title">Install it and write one tag</h2>
+        <CodeTabs id="install" label="Install from" tabs={installs} />
+        <p>
+          <a href={link('docs/player/getting-started/')}>Getting started</a> · <a
+            href={link('guides/')}>Migrate from hls.js, dash.js, Shaka Player or Video.js</a
+          >
+        </p>
       </div>
-      <p class="counted">
-        The Mattebox bar is the default ES2015 build, and the Shaka Player bar its smaller ES2021
-        build. The THEOplayer bar leaves out the transmuxer it loads at run time for MPEG-TS.{' '}
-        <a href={link('compare/#what-the-sizes-count')}>What each bar counts</a>.
-      </p>
-      <p><a href={link('compare/')}>See the engines and the presets compared</a></p>
+      <div>
+        <p class="eyebrow">Runs on</p>
+        <dl class="targets">
+          {
+            targets.map(([name, what]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{what}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </section>
 
-  <section class="section tinted" id="features">
+  <section class="section tinted" id="architecture">
+    <div class="container">
+      <p class="eyebrow">Architecture</p>
+      <h2 class="section-title">Three layers</h2>
+      <p class="lede">
+        Each layer works without the one above it. You use the engine alone, the player with the
+        browser's controls, or the player with controls you arrange.
+      </p>
+      <div class="layers">
+        {
+          layers.map((layer) => (
+            <article class="layer">
+              <div>
+                <h3>{layer.name}</h3>
+                <p>{layer.what}</p>
+                <p>
+                  <a href={link(layer.href)}>{layer.link}</a>
+                </p>
+              </div>
+              <CodeBlock code={layer.code} lang={layer.lang} />
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="engine">
+    <div class="container">
+      <p class="eyebrow">Engine</p>
+      <h2 class="section-title">Its own streaming engine</h2>
+      <p class="lede">
+        Mattebox does not use hls.js or dash.js. One engine, written for this project, reads both
+        protocols. You can also use it alone, with your own video element and interface.
+      </p>
+      <dl class="facts">
+        {
+          engineFacts.map(([name, what]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{what}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <h3>Size of the engine with every feature</h3>
+      <div class="chart">
+        <SizeBars chart={sizes.engine} first="Mattebox" />
+      </div>
+      <p>
+        <a href={link('docs/engine/')}>Engine docs</a> · <a href={link('compare/')}
+          >Features and players compared</a
+        >
+      </p>
+    </div>
+  </section>
+
+  <section class="section tinted" id="size">
+    <div class="container">
+      <p class="eyebrow">Modularity</p>
+      <h2 class="section-title">Your bundle holds what you import</h2>
+      <p class="lede">
+        A preset is one name that chooses what the engine plays. Ads, casting, playlists and the
+        other packages are separate imports. You download what you choose.
+      </p>
+      <div class="chart">
+        <SizeBars chart={presetChart(player, sizes.stacks.method)} plain />
+      </div>
+      <p><a href={link('size/')}>Sizes in detail</a> · <a href={link('compare/')}>Features and players compared</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="features">
     <div class="container">
       <p class="eyebrow">Features</p>
       <h2 class="section-title">Small does not mean less</h2>
       <p class="lede">
-        {featureCount} features, each with its docs. Low-latency HLS and DASH. Widevine, PlayReady
-        and FairPlay. Subtitles and captions in six formats, IMSC1 images included. Live captions
-        from speech, and subtitles translated on the device, in Chrome. Thumbnails, chapters and
-        trick play. Chromecast with DRM, and TV remotes. Controls in 12 languages. Your content API
-        through connectors, and the trackers your page adds. HLS interstitials, SCTE-35, VAST and
-        VMAP ads.
+        Low-latency HLS and DASH. Widevine, PlayReady, FairPlay and WisePlay. Subtitles and captions
+        in six formats, IMSC1 images included. Thumbnails, chapters and trick play. Chromecast with
+        DRM, and TV remotes. Controls in 12 languages. HLS interstitials, SCTE-35, VAST and VMAP
+        ads. Your content API through connectors, and your analytics through trackers.
       </p>
       <div class="areas">
         {
@@ -172,18 +310,37 @@ export const Player = () => (
           ))
         }
       </div>
-      <p class="more"><a class="button button-secondary" href={link('features/')}>The full table</a></p>
+      <p class="more"><a class="button button-secondary" href={link('features/')}>All features</a></p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section tinted" id="browser-features">
     <div class="container">
-      <p class="eyebrow">The kit</p>
-      <h2 class="section-title">Take the parts you need</h2>
+      <p class="eyebrow">Advanced</p>
+      <h2 class="section-title">Captions, transcripts, VR and TV</h2>
       <p class="lede">
-        Each part is a package with its own versions and its own docs. An engine alone, a player
-        with no interface, or all of it.
+        These parts use recent browser APIs, or data that streams carry beside the audio, the video
+        and the subtitles. The docs of each one say where it runs.
       </p>
+      <div class="kit three">
+        {
+          browserFeatures.map((each) => (
+            <a class="card part" href={chapterHref(books, each.doc)}>
+              <h3>{each.name}</h3>
+              <p>{each.what}</p>
+              <code>{each.needs}</code>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packages">
+    <div class="container">
+      <p class="eyebrow">Packages</p>
+      <h2 class="section-title">One package per capability</h2>
+      <p class="lede">Each package has its own versions and its own docs.</p>
       <div class="kit">
         {
           books.map((book) => {
@@ -202,39 +359,68 @@ export const Player = () => (
     </div>
   </section>
 
-  <section class="section tinted">
-    <div class="container two">
-      <div>
-        <p class="eyebrow">Start</p>
-        <h2 class="section-title">Install it and write one tag</h2>
-        <p class="lede">
-          The player is a custom element. It works in plain HTML and in any framework, from npm or
-          from a CDN.
-        </p>
-        <CodeTabs id="install" label="Install from" tabs={installs} />
-        <p><a href={link('docs/player/getting-started/')}>Read the getting started chapter</a></p>
-      </div>
-      <div>
-        <p class="eyebrow">Runs on</p>
-        <dl class="targets">
-          {
-            targets.map(([name, what]) => (
-              <div>
-                <dt>{name}</dt>
-                <dd>{what}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
+  <section class="section tinted" id="quality">
+    <div class="container">
+      <p class="eyebrow">Quality</p>
+      <h2 class="section-title">Tested in the open</h2>
+      <dl class="facts">
+        <div>
+          <dt>Three browser engines</dt>
+          <dd>The automated tests of the engine and the player run in Chromium, Firefox and WebKit.</dd>
+        </div>
+        <div>
+          <dt>Public test streams</dt>
+          <dd>
+            The engine plays the streams of Apple and the DASH Industry Forum in a nightly job. <a
+              href={`${repositories.engine}/blob/main/docs/guide/18-conformance.md`}
+              >Results per browser</a
+            >.
+          </dd>
+        </div>
+        <div>
+          <dt>Measured sizes</dt>
+          <dd>
+            A script in each repository bundles and measures every size on this site. <a
+              href={link('size/')}>Method</a
+            >.
+          </dd>
+        </div>
+        <div>
+          <dt>Stated guarantees</dt>
+          <dd>
+            A document says what a release can change, and what is public API. <a
+              href={`${repositories.engine}/blob/main/docs/stability.md`}>Stability and versions</a
+            >.
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="videojs">
+    <div class="container two code-wide">
+      <div>
+        <p class="eyebrow">Video.js</p>
+        <h2 class="section-title">Use it with Video.js 10</h2>
+        <p class="lede">
+          The adapter plays HLS and DASH in Video.js 10 through the Mattebox engine. It is a media
+          element for HTML and a media component for React.
+        </p>
+        <p class="actions">
+          <a class="button button-secondary" href={hosted.videojs}>Open the demo</a>
+        </p>
+        <p><a href={link('guides/video-js-10/')}>Use Mattebox in Video.js 10, step by step</a></p>
+        <p><a href={link('docs/videojs/html/')}>Docs of the adapter</a></p>
+      </div>
+      <CodeTabs id="videojs" label="Use it in" tabs={videojs} />
+    </div>
+  </section>
+
+  <section class="section tinted">
     <div class="container">
       <p class="eyebrow">Try it</p>
-      <h2 class="section-title">Do not take our word for it</h2>
-      <p class="lede">Every one of these opens in your browser and takes your own stream.</p>
+      <h2 class="section-title">Test it with your streams</h2>
+      <p class="lede">These pages open in your browser and take the address of your stream.</p>
       <div class="tries">
         {
           tryables.slice(0, 3).map((each) => (
@@ -245,30 +431,24 @@ export const Player = () => (
           ))
         }
       </div>
-      <p class="more"><a href={link('try/')}>All the demos and tools</a></p>
+      <p class="more"><a href={link('try/')}>All demos and tools</a></p>
     </div>
   </section>
 
-  <section class="section tinted" id="videojs">
-    <div class="container two">
-      <div>
-        <p class="eyebrow">Video.js</p>
-        <h2 class="section-title">Use it with Video.js 10</h2>
-        <p class="lede">
-          The adapter plays HLS and DASH in Video.js 10 through the Mattebox engine. It is a media
-          element for HTML and a media component for React.
-        </p>
-        <p class="actions">
-          <a class="button button-secondary" href={hosted.videojs}>Open the demo</a>
-          <a href={link('docs/videojs/html/')}>Read the Video.js guide</a>
-          <a href={link('guides/video-js-dash/')}>DASH in Video.js 10</a>
-        </p>
-      </div>
-      <CodeTabs id="videojs" label="Use it in" tabs={videojs} />
+  <section class="section" id="licence">
+    <div class="container">
+      <p class="eyebrow">Licence</p>
+      <h2 class="section-title">MIT, for every package</h2>
+      <p class="lede">
+        You can use Mattebox in commercial products. There is no licence key, no fee per view or
+        domain, and no feature behind a payment.
+      </p>
+      <p class="actions">
+        <a class="button button-primary" href={link('docs/player/getting-started/')}>Get started</a>
+        <a class="button button-secondary" href={repositories.player}>Source on GitHub</a>
+      </p>
     </div>
   </section>
-
-  <Invoice />
 </Base>
 
 <style>
@@ -279,7 +459,7 @@ export const Player = () => (
 
   .strip {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 24px;
     padding-block: 28px;
   }
@@ -307,10 +487,51 @@ export const Player = () => (
     margin: 36px 0 20px;
   }
 
-  .counted {
-    max-width: 72ch;
-    font-size: 0.9375rem;
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    margin: 36px 0 48px;
+  }
+
+  .facts dt {
+    padding-top: 12px;
+    border-top: 3px solid var(--color-ink);
+    font-weight: 600;
+  }
+
+  .facts dd {
+    margin: 6px 0 0;
     color: var(--color-ink-secondary);
+  }
+
+  .kit.three {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+
+  .layers {
+    display: grid;
+    gap: 48px;
+    margin-top: 48px;
+  }
+
+  .layer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
+  }
+
+  .layer h3 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+  }
+
+  @media (max-width: 860px) {
+    .layer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
   }
 
   .kit,
@@ -427,6 +648,10 @@ export const Player = () => (
     gap: 56px;
   }
 
+  .two.code-wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
   .targets {
     margin: 0;
   }
@@ -450,7 +675,8 @@ export const Player = () => (
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .two {
+    .two,
+    .two.code-wide {
       grid-template-columns: minmax(0, 1fr);
       gap: 32px;
     }

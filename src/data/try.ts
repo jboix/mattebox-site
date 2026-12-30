@@ -22,7 +22,7 @@ export const tryables: readonly Tryable[] = [
   },
   {
     name: 'Engine playground',
-    what: 'The engine with nothing hidden: the event log, the buffer timeline, the manifest, network faults you can inject, and a stage list you can edit.',
+    what: 'The engine with its internals on the page: the event log, the buffer timeline, the manifest, network faults you can inject, and a stage list you can edit.',
     href: hosted.playground,
     source: repositories.engine,
     book: 'engine',

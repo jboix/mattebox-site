@@ -27,7 +27,7 @@ const page = `<!doctype html><html><head><style>
 body { margin: 0; width: 1200px; height: 630px; display: flex; align-items: center; gap: 64px;
   padding: 0 80px; box-sizing: border-box; background: #f3ede4; color: #2b2b30; }
 svg { flex: none; width: 300px; }
-h1 { margin: 0; font: 600 92px/0.95 Display; text-transform: uppercase; }
+h1 { margin: 0; font: 600 86px/0.98 Display; text-transform: uppercase; }
 em { font-style: normal; color: #e0543c; }
 p { margin: 28px 0 0; font: 500 26px/1.3 Mono; color: #5f5c5a; }
 </style></head><body>
@@ -37,8 +37,8 @@ p { margin: 28px 0 0; font: 500 26px/1.3 Mono; color: #5f5c5a; }
   <polygon points="60,328 340,328 254,256 146,256" fill="#e0543c"/>
   <polygon points="352,84 266,156 266,244 352,316" fill="#e0543c"/>
 </svg>
-<div><h1>Mattebox<br>HLS and DASH.<br><em>Half the weight.</em></h1>
-<p>Open source player for the web · MIT</p></div>
+<div><h1>Mattebox<br>The modular player<br><em>for HLS and DASH</em></h1>
+<p>Open source · MIT</p></div>
 </body></html>`;
 
 const browser = await chromium.launch();

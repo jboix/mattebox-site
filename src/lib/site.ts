@@ -5,7 +5,7 @@ export const siteName = 'Mattebox';
 
 /** One sentence on what Mattebox is. */
 export const siteDescription =
-  'Mattebox is an open source HLS and DASH player for the web: an engine, a player element and its accessories. MIT licensed, and a fraction of the size of the others.';
+  'Mattebox is an open source HLS and DASH player for the web: an engine, a player element and packages for the rest. You import only the parts you need. MIT licensed.';
 
 /** The owner's GitHub account, where every repository lives. */
 const github = 'https://github.com/jboix';

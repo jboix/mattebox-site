@@ -5,6 +5,7 @@
 
 import { guides } from '../data/guides.ts';
 import { collectedBooks, latestOf } from '../lib/docs.ts';
+import { guidePath } from '../lib/guides.ts';
 import { hosted, repositories } from '../lib/site.ts';
 import { link } from '../lib/url.ts';
 import Mark from './mark.astro';
@@ -38,7 +39,7 @@ const books = collectedBooks();
     <nav aria-label="Guides">
       <h2>Guides</h2>
       <ul>
-        {guides.map((guide) => <li><a href={link(guide.path)}>{guide.name}</a></li>)}
+        {guides.map((guide) => <li><a href={link(guidePath(guide.slug))}>{guide.name}</a></li>)}
       </ul>
     </nav>
     <nav aria-label="Source">

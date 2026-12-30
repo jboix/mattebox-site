@@ -7,6 +7,7 @@ import SizeBars from '../components/size-bars.astro';
 import SupportMark from '../components/support-mark.astro';
 import { compared, comparedOn } from '../data/compare.ts';
 import { featureGroups } from '../data/features.ts';
+import { guides } from '../data/guides.ts';
 import {
   type Cell,
   matrix,
@@ -17,6 +18,7 @@ import {
 } from '../data/matrix.ts';
 import Base from '../layouts/base.astro';
 import { chapterHref, collectedBooks, latestOf } from '../lib/docs.ts';
+import { guidePath } from '../lib/guides.ts';
 import { ours, readSizes } from '../lib/sizes.ts';
 import { link } from '../lib/url.ts';
 
@@ -97,12 +99,6 @@ const legend: readonly [Support, string][] = [
   ['unstated', 'Not stated either way'],
 ];
 const hlsRival = sizes.hls.rows[1];
-const engineHlsRival = sizes.engineHls.rows[1];
-/** Mattebox's share of the next smallest row of the HLS engine chart, in percent. */
-const engineHlsShare =
-  engineHlsRival === undefined
-    ? undefined
-    : Math.round((ours(sizes.engineHls) / engineHlsRival.kilobytes) * 100);
 ---
 
 <Base
@@ -112,14 +108,26 @@ const engineHlsShare =
 >
   <div class="container section">
     <p class="eyebrow">Compare</p>
-    <h1 class="section-title">More per kilobyte</h1>
+    <h1 class="section-title">Mattebox and other players</h1>
     <p class="lede">
       What each player states it supports, beside what it costs your viewers in bytes. Every cell
       links to its source.
     </p>
 
     <section class="block">
-      <h2>Features and size</h2>
+      <h2>Player size</h2>
+      <p>
+        Each row is a whole player: its interface, its styles, HLS, DASH, MPEG-TS and DRM. Mattebox
+        with the <code>full</code> preset is {ours(sizes.player).toFixed(1)} KB.
+      </p>
+      <SizeBars chart={sizes.player} first="Mattebox player" />
+      <p class="note">
+        <a href="#what-the-sizes-count">What the sizes count</a> explains each row.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Features</h2>
       <p>
         {rows.length} features, and what each player states about them. @mattebox/player has{' '}
         {count('mattebox', 'yes')} of them in {withEveryPackage.kilobytes.toFixed(1)} KB, with every
@@ -240,7 +248,7 @@ const engineHlsShare =
         dash.js, the build the size measures. The other players' sizes are the{' '}
         <a href="https://github.com/jboix/mattebox-player/blob/main/scripts/size-chart.mjs"
           >player chart</a
-        >, the one on the <a href={link('')}>home page</a>. The Mattebox size is the last row of
+        >. The Mattebox size is the last row of
         the chart on the <a href={link('size/')}>size page</a>.
       </p>
       <div class="counted" id="what-the-sizes-count">
@@ -251,8 +259,7 @@ const engineHlsShare =
             ES2015 build, because the table counts the features of every package.
           </li>
           <li>
-            The player and the engine without a package are {ours(sizes.player).toFixed(1)} KB, the
-            bar on the home page.
+            The player and the engine without a package are {ours(sizes.player).toFixed(1)} KB.
           </li>
           <li>
             The Mattebox size leaves out @mattebox/cast-receiver, which runs on the Chromecast and
@@ -313,7 +320,7 @@ const engineHlsShare =
     </section>
 
     <section class="block">
-      <h2>Or less, if you need less</h2>
+      <h2>Engine presets</h2>
       <p>
         The engine is a kernel and the stages you add. A preset is a ready-made list. An HLS-only
         page downloads the first rows, and nothing of DASH or DRM.
@@ -346,9 +353,7 @@ const engineHlsShare =
       <p>
         An engine that plays HLS with fMP4 and MPEG-TS segments and DRM, without a player
         interface. Each row is the smallest build its project publishes with that reach. Mattebox
-        is {ours(sizes.engineHls).toFixed(1)} KB{
-          engineHlsShare !== undefined && `, ${engineHlsShare}% of the next smallest`
-        }.
+        is {ours(sizes.engineHls).toFixed(1)} KB.
       </p>
       <SizeBars chart={sizes.engineHls} first="Mattebox" />
       <ul class="counted">
@@ -405,10 +410,15 @@ const engineHlsShare =
     </section>
 
     <section class="block">
-      <h2>Moving from another engine</h2>
+      <h2>Migrate from another player</h2>
       <ul>
-        <li><a href={link('guides/hls-js-alternative/')}>From hls.js to Mattebox</a></li>
-        <li><a href={link('guides/shaka-player-alternative/')}>From Shaka Player to Mattebox</a></li>
+        {
+          guides.slice(0, 4).map((guide) => (
+            <li>
+              <a href={link(guidePath(guide.slug))}>{guide.name}</a>
+            </li>
+          ))
+        }
       </ul>
     </section>
   </div>

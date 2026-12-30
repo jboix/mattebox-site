@@ -3,9 +3,11 @@
  * Every page of every book: a version's home, which lists its chapters, and each chapter. The
  * latest release of a book lives at the book's own address, and the other versions under theirs.
  */
+import { Code } from 'astro:components';
 import { getEntry, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Docs from '../../layouts/docs.astro';
+import { codeThemes } from '../../lib/code-themes.ts';
 import type { CollectedBook, CollectedVersion } from '../../lib/docs.ts';
 import { collectedBooks, entryId } from '../../lib/docs.ts';
 import { link } from '../../lib/url.ts';
@@ -63,7 +65,7 @@ const chapters = await Promise.all(
       title={`${book.name} docs`}
     >
       <p>{book.summary}</p>
-      <pre><code>npm install {book.packageName}</code></pre>
+      <Code code={`npm install ${book.packageName}`} lang="sh" themes={codeThemes} defaultColor={false} />
       <h2 id="chapters">Chapters</h2>
       <ul class="chapter-list">
         {chapters.map((chapter) => (
