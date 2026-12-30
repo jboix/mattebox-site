@@ -1062,6 +1062,10 @@ body:has(.home) .container {
 
 @media (max-width: 1000px) {
   .home .wide,
+  .home span.narrow {
+    display: inline;
+  }
+
   .home .pass > span {
     display: none;
   }

@@ -10,6 +10,29 @@ const partStep = 0.46;
 /** Where the first part of the stack comes. */
 const stackStart = 3.55;
 
+/** On a phone the two formats, the engine and the film stand under the words, one after the other. */
+const phoneFormat = 48;
+const phoneEngine = 70;
+/** The line under the film, with the space around it. */
+const phoneCaption = 52;
+
+/**
+ * The places of the formats, the engine and the film on a phone, from where the words end. The
+ * film takes the height that is left.
+ *
+ * @param under - The bottom of the words.
+ * @param H - The height of the slide.
+ * @param room - The width between the margins.
+ * @returns The top of the formats, the space between two parts, and the height of the film.
+ */
+function phoneColumn(under: number, H: number, room: number) {
+  const free = H - under - 20 - phoneFormat - phoneEngine - phoneCaption;
+  const filmH = clamp(free - 36, 70, room / 1.95);
+  const between = clamp((free - filmH) / 2, 18, 36);
+  const over = Math.max(0, free - filmH - between * 2);
+  return { top: under + 20 + over * 0.4, between, filmH };
+}
+
 /**
  * Makes the first slide.
  *
@@ -39,15 +62,22 @@ export function boxScene(page: Page, choose: (protocol: Protocol) => void) {
     if (side !== undefined && late !== side) choose(late ? 'dash' : 'hls');
     side = late;
 
-    const top = small ? Math.max(214, H * 0.32) : H * 0.45;
-    const tall = small ? 56 : H * 0.44;
-    const joinW = small
-      ? Math.min(room, (H - top - 56 - 70 - 54 - 34 - 34) * 1.95)
-      : Math.min(room * 0.4, H * 0.86);
+    const head = part('joinhead');
+    head.style.top = small ? '20px' : 'clamp(20px, 7vh, 72px)';
+    const column = phoneColumn(head.offsetTop + head.offsetHeight, H, room);
+    const top = small ? column.top : H * 0.45;
+    const tall = small ? phoneFormat : H * 0.44;
+    const engineTop = small ? top + tall + column.between : top;
+    const joinW = small ? column.filmH * 1.95 : Math.min(room * 0.4, H * 0.86);
     const joinH = joinW / 1.95;
     const joinX = small ? W / 2 : W - pad - joinW / 2;
-    const joinY = small ? H - 70 - joinH / 2 : top + tall / 2;
-    const stackW = small ? Math.min(W * 0.57, H * 0.36) : Math.min(W * 0.35, H * 0.7);
+    const joinY = small ? engineTop + phoneEngine + column.between + joinH / 2 : top + tall / 2;
+    // On a phone the stack has the height over its words.
+    const build = part('build');
+    const overWords = H - 14 - build.offsetHeight - 12;
+    const stackW = small
+      ? Math.min(W * 0.57, H * 0.36, overWords / 1.42)
+      : Math.min(W * 0.35, H * 0.7);
     // At the end the player leaves the stack, turns to the reader and comes to the front.
     const wholeW = small ? room : Math.min(W * 0.66, (H - 230) * 1.95);
     const wholeH = wholeW / 1.95;
@@ -64,7 +94,7 @@ export function boxScene(page: Page, choose: (protocol: Protocol) => void) {
     const up = stackW * (1.09 - 0.175 * deep);
     const stackX = mix(small ? W / 2 - ((reach - 0.47) * stackW) / 2 : W * 0.64, W * 0.5, whole);
     const stackY = mix(
-      small ? up + Math.max(44, (H - 230 - up - 0.31 * stackW) / 2) : H * 0.71,
+      small ? up + Math.max(4, (overWords - up - 0.31 * stackW) / 2) : H * 0.71,
       small ? H * 0.4 : 36 + wholeH / 2,
       whole,
     );
@@ -117,17 +147,20 @@ export function boxScene(page: Page, choose: (protocol: Protocol) => void) {
       const docH = small ? tall : (tall - 18) / 2;
       const engineW = small ? room : room * 0.17;
       const engineX = small ? pad : pad + docW + (room - docW - joinW - engineW) / 2;
-      const engineY = small
-        ? top + tall + clamp((H - top - 56 - 70 - joinH - 74) / 2, 18, 44)
-        : top;
-      const engineH = small ? 70 : tall;
+      const engineY = engineTop;
+      const engineH = small ? phoneEngine : tall;
       place(part('dh'), pad, top, docW, docH);
       place(part('dd'), small ? pad + docW + 10 : pad, small ? top : top + docH + 18, docW, docH);
       place(part('eng'), engineX, engineY, engineW, engineH);
       const list = part('engl').style;
       list.flexDirection = small ? 'row' : 'column';
       list.gap = small ? '14px' : '';
-      place(part('cap'), joinX - joinW / 2, joinY + joinH / 2 + 8, joinW);
+      place(
+        part('cap'),
+        small ? pad : joinX - joinW / 2,
+        joinY + joinH / 2 + 8,
+        small ? room : joinW,
+      );
       const lines = small
         ? [
             `M${pad + docW / 2} ${top + docH}V${engineY}`,
@@ -147,7 +180,6 @@ export function boxScene(page: Page, choose: (protocol: Protocol) => void) {
       }
     }
 
-    const build = part('build');
     fade(build, progress(u, 3.3, 3.6) * (1 - progress(u, stackEnd + 0.13, stackEnd + 0.33)));
     build.style.top = small ? 'auto' : '50%';
     build.style.bottom = small ? '14px' : 'auto';
