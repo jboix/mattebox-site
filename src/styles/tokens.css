@@ -1,61 +1,67 @@
-/* The site's colours, fonts and radii. They come from the Mattebox mark: warm paper, charcoal
-   panels, vermilion panels. Vermilion is the brand's and the one call to action's. */
+/* The site's colours, fonts and radii. They come from the Mattebox mark and its landing page:
+   warm paper, near-black grounds, charcoal panels and vermilion. */
 :root {
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
+  /* The brand's colours, the same in both themes. */
   --color-paper: #f3ede4;
+  --color-paper-dim: #d8d1c6;
+  --color-night: #1c1d1e;
   --color-charcoal: #2b2b30;
+  --color-steel: #43434b;
+  --color-device: #0b0b0d;
   --color-vermilion: #e0543c;
+  /* Paper is 3.2:1 on vermilion. This one is 5:1, over the 4.5:1 of WCAG AA. */
+  --color-on-vermilion: #17171a;
 
+  /* Code, on a dark ground in both themes. */
+  --color-code-ground: #1c1d1e;
+  --color-code-tag: #ff9d88;
+  --color-code-string: #cfe3b4;
+  --color-code-name: #f0cf9b;
+
+  /* What changes with the theme. */
   --color-ground: #f3ede4;
   --color-surface: #fbf8f3;
-  --color-surface-muted: #ebe4d8;
-  --color-border: #dcd3c4;
-  --color-border-control: #c9bfae;
-  --color-divider: #e6dfd2;
-  --color-ink: #2b2b30;
-  --color-ink-secondary: #5f5c5a;
+  --color-surface-muted: #e8e0d3;
+  --color-border: #d3c9b9;
+  --color-border-control: #b9ae9c;
+  --color-ink: #1c1d1e;
+  --color-ink-secondary: #57534e;
   --color-ink-inverse: #f3ede4;
   /* Vermilion as text needs more contrast on paper than the mark's own. */
-  --color-accent: #b23a23;
-  --color-accent-hover: #8f2c19;
-  --color-accent-soft: #f7e3dc;
-  --color-accent-border: #ecc3b8;
-  --color-on-accent: #ffffff;
+  --color-accent: #a83a26;
+  --color-accent-hover: #852915;
+  --color-accent-soft: #f7ddd5;
+  --color-accent-border: #e7b3a6;
   --color-ok-ink: #1f5e38;
-  --color-ok-soft: #e3efe1;
-  --color-ok-border: #c4dcc3;
-  /* The ground of a code block that is dark in both themes. */
-  --color-code-ground: #2b2b30;
 
-  --radius-panel: 4px;
-  --radius-card: 4px;
+  --radius-card: 3px;
   --radius-control: 3px;
-  --radius-pill: 999px;
+
+  /* The space between the text and the edge of the window. */
+  --margin: clamp(20px, 6vw, 96px);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --color-ground: #1c1c20;
-  --color-surface: #24242a;
-  --color-surface-muted: #2b2b30;
-  --color-border: #3a3a41;
-  --color-border-control: #4a4a52;
-  --color-divider: #303036;
+  /* A block of code is a panel on this theme's ground. */
+  --color-code-ground: #2b2b30;
+
+  --color-ground: #1c1d1e;
+  --color-surface: #2b2b30;
+  --color-surface-muted: #35353b;
+  --color-border: #43434b;
+  --color-border-control: #5a5a63;
   --color-ink: #f3ede4;
-  --color-ink-secondary: #aaa49a;
-  --color-ink-inverse: #1c1c20;
-  --color-accent: #f08068;
-  --color-accent-hover: #f7a290;
+  --color-ink-secondary: #c2bbaf;
+  --color-ink-inverse: #1c1d1e;
+  --color-accent: #ff9d88;
+  --color-accent-hover: #ffb9a9;
   --color-accent-soft: #3a2420;
-  --color-accent-border: #5c342b;
-  --color-on-accent: #1c1c20;
+  --color-accent-border: #6e3a2e;
   --color-ok-ink: #9fd3ad;
-  --color-ok-soft: #1f2e24;
-  --color-ok-border: #2f4a38;
-  /* A tinted section is charcoal in this theme, so the code takes the page's ground. */
-  --color-code-ground: #1c1c20;
   color-scheme: dark;
 }

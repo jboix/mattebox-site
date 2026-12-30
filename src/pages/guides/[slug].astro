@@ -47,12 +47,13 @@ const markdown = guideMarkdownPath(guide.slug);
 <style>
   .guide :global(h1) {
     margin-bottom: 0.4em;
-    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+    line-height: 0.95;
   }
 
   .guide :global(h1 + p) {
-    font-size: 1.1875rem;
-    color: var(--color-ink-secondary);
+    max-width: 62ch;
+    font-size: 1.375rem;
   }
 
   .as-text {

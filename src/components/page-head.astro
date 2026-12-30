@@ -1,0 +1,77 @@
+---
+/**
+ * The top of a page: its title in large type on a band as wide as the window, and one paragraph
+ * from the slot on what the page holds.
+ */
+interface Props {
+  /** The page's title. */
+  title: string;
+  /** The band's ground. */
+  tone?: 'night' | 'vermilion';
+  /** The address of a scene of the film behind the title. */
+  picture?: string;
+}
+
+const { title, tone = 'night', picture } = Astro.props;
+---
+
+<header
+  class:list={['page-head', tone, { scene: picture !== undefined }]}
+  style={picture === undefined ? undefined : `--picture: url(${picture})`}
+>
+  <div class="container">
+    <h1>{title}</h1>
+    <div class="say"><slot /></div>
+  </div>
+</header>
+
+<style>
+  .page-head {
+    padding-block: clamp(56px, 11vh, 128px) clamp(40px, 7vh, 80px);
+    background: var(--color-night);
+    color: var(--color-paper);
+    /* On the dark theme the band and the page have one ground, so a rule ends it. */
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .vermilion {
+    background: var(--color-vermilion);
+    color: var(--color-on-vermilion);
+    border-bottom-color: transparent;
+  }
+
+  /* The words are on the dark side of the picture. */
+  .scene {
+    padding-block: clamp(96px, 24vh, 260px) clamp(40px, 7vh, 80px);
+    background:
+      linear-gradient(to right, rgba(12, 12, 13, 0.9), rgba(12, 12, 13, 0.25) 75%),
+      linear-gradient(to top, rgba(12, 12, 13, 0.75), transparent 60%),
+      var(--picture) 50% 30% / cover,
+      var(--color-night);
+  }
+
+  h1 {
+    max-width: 16ch;
+    margin-bottom: 0.25em;
+    font-size: clamp(3.25rem, 9vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+  }
+
+  .say {
+    max-width: 58ch;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  }
+
+  .say :global(p) {
+    margin: 0;
+  }
+
+  .say :global(a) {
+    color: inherit;
+  }
+
+  .page-head :global(:focus-visible) {
+    outline-color: currentColor;
+  }
+</style>

@@ -1,23 +1,54 @@
-/** The colours of the site's code blocks, light and dark, in the docs and on the other pages. */
-import { bundledThemes } from 'shiki/themes';
+/**
+ * The colours of the site's code blocks. A block is dark in both colour schemes, as on the home
+ * page, so both take the same theme.
+ */
+import type { ThemeRegistration } from 'shiki/types';
 
-// GitHub's code colours sit on white. On the site's code background some fall under the 4.5:1
-// of WCAG AA, so each of those is the nearest shade of its hue that reaches 4.6:1.
-const githubLight = {
-  ...(await bundledThemes['github-light']()).default,
-  name: 'github-light',
-  colorReplacements: {
-    '#d73a49': '#b9323f',
-    '#22863a': '#1d7432',
-    '#e36209': '#a74807',
-    '#6a737d': '#5e666f',
-  },
-};
-const githubDark = {
-  ...(await bundledThemes['github-dark']()).default,
-  name: 'github-dark',
-  colorReplacements: { '#6a737d': '#8e959c' },
+const paper = '#f3ede4';
+const tag = '#ff9d88';
+const text = '#cfe3b4';
+const name = '#f0cf9b';
+/** 6.6:1 on the ground of the light theme's blocks, 5.6:1 on the dark theme's. */
+const quiet = '#aaa396';
+
+/** One theme from the page's own palette. */
+const theme: ThemeRegistration = {
+  name: 'mattebox',
+  type: 'dark',
+  fg: paper,
+  bg: '#1c1d1e',
+  settings: [
+    { settings: { foreground: paper, background: '#1c1d1e' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: quiet } },
+    {
+      scope: [
+        'keyword',
+        'storage',
+        'entity.name.tag',
+        'support.class.component',
+        'constant.language',
+      ],
+      settings: { foreground: tag },
+    },
+    {
+      scope: ['string', 'constant.numeric', 'punctuation.definition.string', 'markup.inserted'],
+      settings: { foreground: text },
+    },
+    {
+      scope: [
+        'entity.other.attribute-name',
+        'entity.name.function',
+        'entity.name.type',
+        'support.function',
+        'support.type.property-name',
+        'variable.other.constant',
+      ],
+      settings: { foreground: name },
+    },
+    { scope: ['keyword.operator', 'punctuation'], settings: { foreground: paper } },
+    { scope: ['markup.deleted'], settings: { foreground: tag } },
+  ],
 };
 
-/** The themes Shiki draws a block with. The page's colour scheme picks one. */
-export const codeThemes = { light: githubLight, dark: githubDark };
+/** The themes Shiki draws a block with, one for each colour scheme of the page. */
+export const codeThemes = { light: theme, dark: theme };

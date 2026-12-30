@@ -20,25 +20,22 @@ function font(path: string): string {
 }
 
 const display = font('barlow-condensed/files/barlow-condensed-latin-600-normal.woff2');
-const mono = font('jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2');
 const page = `<!doctype html><html><head><style>
 @font-face { font-family: Display; src: url(${display}); }
-@font-face { font-family: Mono; src: url(${mono}); }
-body { margin: 0; width: 1200px; height: 630px; display: flex; align-items: center; gap: 64px;
-  padding: 0 80px; box-sizing: border-box; background: #f3ede4; color: #2b2b30; }
-svg { flex: none; width: 300px; }
-h1 { margin: 0; font: 600 86px/0.98 Display; text-transform: uppercase; }
-em { font-style: normal; color: #e0543c; }
-p { margin: 28px 0 0; font: 500 26px/1.3 Mono; color: #5f5c5a; }
+body { margin: 0; width: 1200px; height: 630px; display: flex; align-items: center; gap: 56px;
+  padding: 0 80px; box-sizing: border-box; background: #1c1d1e; color: #f3ede4; }
+svg { flex: none; width: 260px; }
+h1 { margin: 0; font: 600 106px/0.95 Display; letter-spacing: -0.015em; }
+p { margin: 28px 0 0; font: 600 40px/1.1 Display; color: #d8d1c6; }
 </style></head><body>
 <svg viewBox="40 60 320 280">
-  <polygon points="60,72 340,72 254,144 146,144" fill="#2b2b30"/>
-  <polygon points="48,84 134,156 134,244 48,316" fill="#2b2b30"/>
+  <polygon points="60,72 340,72 254,144 146,144" fill="#f3ede4"/>
+  <polygon points="48,84 134,156 134,244 48,316" fill="#f3ede4"/>
   <polygon points="60,328 340,328 254,256 146,256" fill="#e0543c"/>
   <polygon points="352,84 266,156 266,244 352,316" fill="#e0543c"/>
 </svg>
-<div><h1>Mattebox<br>The modular player<br><em>for HLS and DASH</em></h1>
-<p>Open source · MIT</p></div>
+<div><h1>One engine<br>for HLS and DASH</h1>
+<p>Mattebox, an open source video player</p></div>
 </body></html>`;
 
 const browser = await chromium.launch();

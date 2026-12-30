@@ -1,0 +1,19 @@
+---
+/**
+ * One icon of the site, in the colour of the text around it. It is decoration: the words next to
+ * it say the same.
+ */
+import { type IconName, icons } from '../data/icons.ts';
+
+interface Props {
+  name: IconName;
+  /** The width and height, in pixels. */
+  size?: number;
+}
+
+const { name, size = 32 } = Astro.props;
+---
+
+<svg class="icon" viewBox="0 0 32 32" width={size} height={size} fill="currentColor" aria-hidden="true">
+  <path fill-rule="evenodd" d={icons[name]}></path>
+</svg>

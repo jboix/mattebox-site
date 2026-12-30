@@ -80,11 +80,10 @@ const pages = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--color-ground) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--color-border);
+    background: var(--color-ground);
   }
 
+  /* The slides of the home page start under these 64 pixels. */
   .bar {
     display: flex;
     align-items: center;
@@ -99,8 +98,7 @@ const pages = [
     gap: 10px;
     color: var(--color-ink);
     text-decoration: none;
-    font: 600 1.5rem / 1 var(--font-display);
-    letter-spacing: 0.01em;
+    font: 600 1.625rem / 1 var(--font-display);
   }
 
   .pages {
@@ -111,18 +109,17 @@ const pages = [
 
   .pages a {
     padding: 8px 12px;
-    color: var(--color-ink-secondary);
+    color: var(--color-ink);
     text-decoration: none;
     font-weight: 500;
-    border-bottom: 2px solid transparent;
+    border-bottom: 3px solid transparent;
   }
 
   .pages a:hover {
-    color: var(--color-ink);
+    border-bottom-color: currentColor;
   }
 
   .pages a[aria-current="page"] {
-    color: var(--color-ink);
     border-bottom-color: var(--color-vermilion);
   }
 
@@ -142,15 +139,14 @@ const pages = [
     place-items: center;
     width: 40px;
     height: 40px;
-    border: 1px solid var(--color-border);
+    border: 0;
     border-radius: var(--radius-control);
-    background: var(--color-surface);
-    color: var(--color-ink-secondary);
+    background: none;
+    color: var(--color-ink);
   }
 
   .tool:hover {
-    color: var(--color-ink);
-    border-color: var(--color-border-control);
+    background: var(--color-surface-muted);
   }
 
   .search-toggle {
@@ -178,15 +174,8 @@ const pages = [
   }
 
   @media (max-width: 720px) {
-    /* Two rows of header over a page that scrolls under it: opaque, so no text shows through. */
-    .site-header {
-      background: var(--color-ground);
-      backdrop-filter: none;
-    }
-
     .bar {
       gap: 0 12px;
-      padding-top: 10px;
     }
 
     /* The menu holds the repository, so the name and the buttons fit a phone's width. */

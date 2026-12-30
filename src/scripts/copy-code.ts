@@ -27,6 +27,16 @@ async function copyWithConfirmation(button: HTMLButtonElement, text: string): Pr
 }
 
 /**
+ * Makes a button copy a text.
+ *
+ * @param button - The button.
+ * @param text - The text.
+ */
+export function copyOnPress(button: HTMLButtonElement, text: string): void {
+  button.addEventListener('click', () => void copyWithConfirmation(button, text));
+}
+
+/**
  * Adds a copy button to each code block.
  *
  * @param blocks - The `pre` elements.

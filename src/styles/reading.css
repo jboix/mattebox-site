@@ -1,16 +1,12 @@
-/* A page to read: one index on the left, and the text on all the rest of a page that is wider
-   than the others. The header and the footer take the same width, so their edges line up. */
-body:has(.reading) .container {
-  max-width: 1400px;
-}
+/* A page to read: one index on the left, and the text on all the rest. */
 
 .reading {
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
   align-items: start;
-  padding-top: 32px;
-  padding-bottom: 64px;
+  padding-top: 40px;
+  padding-bottom: 96px;
 }
 
 /* The rail does not scroll as a whole: its list does, so the open list of a menu above it
@@ -25,12 +21,12 @@ body:has(.reading) .container {
 
 .reading .prose {
   max-width: none;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 /* A table takes the width of the text, and still scrolls in its own box when it needs more. */
 .reading .prose table {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .reading .prose pre {

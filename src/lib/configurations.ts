@@ -23,7 +23,7 @@ export interface PlayerSizes {
  * @param text - The end of the label or of the detail.
  * @returns The size in kilobytes.
  */
-function sizeOf(chart: SizeChart, text: string): number {
+export function sizeOf(chart: SizeChart, text: string): number {
   const row = chart.rows.find((each) => each.label === text || each.detail.endsWith(text));
   if (row === undefined) throw new Error(`${chart.title} has no row "${text}".`);
   return row.kilobytes;

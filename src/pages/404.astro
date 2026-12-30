@@ -1,14 +1,15 @@
 ---
 /** The page a missing address answers with. */
+import PageHead from '../components/page-head.astro';
 import Base from '../layouts/base.astro';
 import { link } from '../lib/url.ts';
 ---
 
 <Base title="Not found" description="This page does not exist." servedAt="404.html">
+  <PageHead title="Page not found">
+    <p>This address has no page. A doc may have moved between versions.</p>
+  </PageHead>
   <div class="container section">
-    <p class="eyebrow">404</p>
-    <h1 class="section-title">Page not found</h1>
-    <p class="lede">This address has no page. A doc may have moved between versions.</p>
     <p>
       <a class="button button-primary" href={link('docs/')}>Go to the docs</a>
       <a class="button button-secondary" href={link()}>Home</a>

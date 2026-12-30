@@ -15,8 +15,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.5;
   color: var(--color-ink);
   background: var(--color-ground);
   -webkit-font-smoothing: antialiased;
@@ -28,9 +28,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  line-height: 1.05;
+  line-height: 1;
   font-weight: 600;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.01em;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
@@ -68,16 +68,16 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1692px;
   margin: 0 auto;
   /* The inline axis only, so an element can be a container and a section at once. */
-  padding-inline: 24px;
+  padding-inline: var(--margin);
 }
 
 /* A picture or a logo drawn for one colour scheme shows on that scheme alone. */
@@ -90,59 +90,87 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  padding: 0.7em 1.3em;
-  border: 1px solid transparent;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-control);
-  font: 600 1.0625rem / 1.2 var(--font-display);
-  letter-spacing: 0.02em;
+  font: 600 1.125rem / 1 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
 }
 
-/* The one call to action of a page: vermilion, with black text. Charcoal is 4.45:1 on
-   vermilion, under the 4.5:1 of WCAG AA; black is 5.5:1. */
 .button-primary {
-  background: var(--color-vermilion);
-  color: #000;
-}
-
-.button-primary:hover {
-  background: #ec6a53;
-  color: #000;
+  background: var(--color-ink);
+  color: var(--color-ink-inverse);
 }
 
 .button-secondary {
-  border-color: var(--color-border-control);
-  color: var(--color-ink);
   background: transparent;
-}
-
-.button-secondary:hover {
-  border-color: var(--color-ink);
   color: var(--color-ink);
 }
 
-/* A small label over a heading, in the mono face. */
-.eyebrow {
-  margin: 0 0 0.75rem;
-  font: 500 0.8125rem / 1.2 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.lede {
-  font-size: 1.1875rem;
-  color: var(--color-ink-secondary);
-  max-width: 62ch;
+.button:hover {
+  background: var(--color-vermilion);
+  border-color: var(--color-vermilion);
+  color: var(--color-on-vermilion);
 }
 
 .section {
-  padding-block: 88px;
+  padding-block: clamp(56px, 9vh, 104px);
 }
 
-.section-title {
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
+/* A part of a page under its own large title. */
+.block + .block {
+  margin-top: clamp(72px, 12vh, 128px);
+}
+
+.block > h2,
+.block > header > h2 {
+  max-width: 22ch;
+  margin-bottom: 0.3em;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+}
+
+.block > p {
+  max-width: 68ch;
+}
+
+/* A list of things to open, one row each: the name, what it is, and where it leads. */
+.rows {
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--color-ink);
+  list-style: none;
+}
+
+.rows > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) minmax(0, 3fr);
+  gap: 12px clamp(24px, 4vw, 64px);
+  align-items: baseline;
+  padding: clamp(20px, 3vh, 32px) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rows :is(h2, h3) {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+}
+
+.rows :is(h2, h3) a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-decoration-color: transparent;
+}
+
+.rows :is(h2, h3) a:hover {
+  text-decoration-color: var(--color-vermilion);
+}
+
+.rows p {
+  max-width: 58ch;
+  margin: 0;
 }
 
 .mono {
@@ -153,20 +181,13 @@ svg {
   font-variant-numeric: tabular-nums;
 }
 
-.card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-}
-
 .pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.15em 0.6em;
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius-pill);
-  font: 500 0.75rem / 1.4 var(--font-mono);
-  color: var(--color-ink-secondary);
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-muted);
+  font: 500 0.875rem / 1.4 var(--font-sans);
+  color: var(--color-ink);
 }
 
 .skip-link {
@@ -191,12 +212,51 @@ svg {
   white-space: nowrap;
 }
 
-@media (max-width: 720px) {
-  .section {
-    padding-block: 56px;
+@media (max-width: 860px) {
+  .rows > li {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .container {
-    padding-inline: 18px;
-  }
+/* A part of a page on its own ground, as wide as the window. */
+.band {
+  padding-block: clamp(52px, 10vh, 116px);
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+.band h2 {
+  max-width: 18ch;
+  margin-bottom: 0.25em;
+  font-size: clamp(2.5rem, 5.4vw, 5.25rem);
+  line-height: 0.95;
+}
+
+.band.night {
+  --color-ground: var(--color-night);
+  --color-surface: #2b2b30;
+  --color-surface-muted: #35353b;
+  --color-border: #43434b;
+  --color-border-control: #5a5a63;
+  --color-ink: #f3ede4;
+  --color-ink-secondary: #c2bbaf;
+  --color-ink-inverse: #1c1d1e;
+  --color-accent: #ff9d88;
+  --color-accent-hover: #ffb9a9;
+  --color-ok-ink: #9fd3ad;
+}
+
+/* On the dark theme the page is dark too, so the band is one step lighter. */
+:root[data-theme="dark"] .band.night {
+  --color-ground: #26262a;
+}
+
+.band.vermilion {
+  --color-ground: var(--color-vermilion);
+  --color-border: rgba(23, 23, 26, 0.35);
+  --color-ink: var(--color-on-vermilion);
+  --color-ink-secondary: var(--color-on-vermilion);
+  --color-ink-inverse: var(--color-paper);
+  --color-accent: var(--color-on-vermilion);
+  --color-accent-hover: var(--color-on-vermilion);
 }

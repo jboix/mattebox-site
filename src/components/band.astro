@@ -1,0 +1,17 @@
+---
+/**
+ * A part of a page on a ground as wide as the window. A night band has the colours of the dark
+ * theme in both themes, so whatever is in it stays readable.
+ */
+interface Props {
+  id?: string;
+  /** The ground: the page's own, the dark one, or vermilion. */
+  tone?: 'page' | 'night' | 'vermilion';
+}
+
+const { id, tone = 'page' } = Astro.props;
+---
+
+<section class:list={['band', tone]} id={id}>
+  <div class="container"><slot /></div>
+</section>
