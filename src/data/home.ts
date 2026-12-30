@@ -11,21 +11,6 @@ export const levels = [
   ['240p', 0.28],
 ] as const;
 
-/**
- * The states of each slide that the button to the next point stops at, in screens from the start
- * of the slide. Each is a moment where the words and the picture of a step are both complete.
- */
-export const slidePoints: Readonly<Record<string, readonly number[]>> = {
-  box: [0, 1.6, 5.2, 8.3],
-  engine: [0.3, 1.1, 2.2, 3.2, 4.4],
-  screens: [0.3, 1.35, 2.5],
-  controls: [0.2],
-  connect: [0.2, 1.4, 3.4],
-  play: [0.6, 2.2, 3, 3.7],
-  tv: [1.4, 2.6, 4.1],
-  look: [1.4, 3],
-};
-
 /** One segment of the network example. */
 export interface Segment {
   /** The quality, as an index in {@link levels}. */

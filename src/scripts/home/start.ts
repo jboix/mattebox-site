@@ -9,8 +9,8 @@ import { startCards } from './cards.ts';
 import { createExample } from './code.ts';
 import { createFilm } from './film.ts';
 import { createWay } from './glide.ts';
+import { startHint } from './hint.ts';
 import { clamp, easeOut, mix, progress } from './math.ts';
-import { startNext } from './next.ts';
 import type { Page, SceneName } from './page.ts';
 import { all, createPage, headerHeight, measure, one, write } from './page.ts';
 import { boxScene } from './scene-box.ts';
@@ -204,7 +204,7 @@ export function startHome(root: HTMLElement): void {
     copyOnPress(button, button.dataset.copy ?? '');
   }
   one(root, '[data-again]').addEventListener('click', way.rewind);
-  startNext(page);
+  startHint(page);
   startCards(one(root, '[data-view="cards"]'), page.still);
   setInterval(() => {
     const video = film.video();

@@ -935,79 +935,41 @@ body:has(.home) .container {
   }
 }
 
-/* The button to the next point */
-.home .next {
+/* The hint on the first slide that the page scrolls */
+.home .hint {
   position: fixed;
   z-index: 16;
-  right: 20px;
-  bottom: calc(20px + var(--lift, 0px));
+  bottom: 8px;
+  left: 50%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 2px solid var(--color-night);
-  border-radius: 2px;
-  background: var(--color-paper);
-  color: var(--color-night);
-  font: 600 17px / 1 var(--font-sans);
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--color-paper);
+  font: 500 15px / 1 var(--font-sans);
   cursor: pointer;
-  touch-action: manipulation;
+  transform: translateX(-50%);
   transition:
-    opacity 0.25s,
-    bottom 0.3s;
+    opacity 0.3s,
+    visibility 0.3s;
 }
 
-.home .next[hidden],
-.home .next:not(.first) > span:first-child {
+.home .hint[hidden] {
   display: none;
 }
 
-@media (hover: hover) {
-  .home .next:hover {
-    background: var(--color-night);
-    color: var(--color-paper);
-    border-color: var(--color-paper);
-  }
-}
-
-.home .next:focus-visible {
-  outline-color: var(--color-vermilion);
-}
-
-.home .next.away:not(:focus-visible) {
+.home .hint.gone {
+  visibility: hidden;
   opacity: 0;
-  pointer-events: none;
 }
 
-/* On the first slide it is in the middle, and says that the page scrolls. */
-.home .next.first {
-  right: 50%;
-  width: auto;
-  padding: 0 14px 0 18px;
-  transform: translateX(50%);
-}
-
-.home .next.first svg {
-  animation: next-down 1.8s ease-in-out infinite;
-}
-
-@keyframes next-down {
-  50% {
-    transform: translateY(5px);
-  }
-}
-
+/* The words of the first slide leave the hint its place. */
 @media (max-width: 1000px) {
-  .home .next {
-    right: 14px;
-    bottom: calc(14px + var(--lift, 0px));
-  }
-
   .home [data-k="live"] {
-    --low: 84px;
+    --low: 68px;
   }
 }
 

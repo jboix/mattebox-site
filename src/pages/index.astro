@@ -8,7 +8,6 @@ import FeatureCards from '../components/home/feature-cards.astro';
 import FeatureList from '../components/home/feature-list.astro';
 import FilmLane from '../components/home/film-lane.astro';
 import GetStarted from '../components/home/get-started.astro';
-import NextButton from '../components/home/next-button.astro';
 import SceneBox from '../components/home/scene-box.astro';
 import SceneCast from '../components/home/scene-cast.astro';
 import SceneConnect from '../components/home/scene-connect.astro';
@@ -17,6 +16,7 @@ import SceneEngine from '../components/home/scene-engine.astro';
 import SceneLook from '../components/home/scene-look.astro';
 import SceneReels from '../components/home/scene-reels.astro';
 import SceneScreens from '../components/home/scene-screens.astro';
+import ScrollHint from '../components/home/scroll-hint.astro';
 import Base from '../layouts/base.astro';
 import { dashPlayerSize, playerParts } from '../lib/player-parts.ts';
 import { siteDescription } from '../lib/site.ts';
@@ -30,7 +30,7 @@ const sizes = readSizes();
 <Base tagline="open source HLS and DASH video player" description={siteDescription}>
   <div class="home" data-home data-film={link('film/')} data-poster={link('home/poster.jpg')}>
     <FilmLane />
-    <NextButton />
+    <ScrollHint />
     <SceneBox parts={playerParts(sizes.stacks)} dash={dashPlayerSize(sizes.stacks)} />
     <SceneEngine />
     <SceneScreens />
