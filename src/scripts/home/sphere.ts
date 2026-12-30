@@ -41,6 +41,12 @@ void main() {
   gl_FragColor = vec4(c * mix(1., .32 + .68 * clamp(nn.z, 0., 1.), shade), 1.);
 }`;
 
+/**
+ * How far the sphere turns before the reader is inside, in radians. Its seam is behind the reader
+ * then: a smaller turn shows it at the side of a wide window.
+ */
+const turn = Math.PI * 0.62;
+
 /** The columns and rows of the surface. */
 const columns = 96;
 const rows = 48;
@@ -194,6 +200,10 @@ export function createSphere(
       const focal = 1 / Math.tan(mix(0.7, small ? 1.85 : 1.5, inside) / 2);
       const half = far / focal;
       const outside = closed * (1 - inside);
+      // One slow turn that ends before the reader goes inside, so the way in is straight.
+      const spin =
+        (0.15 * progress(u, 3.9, 4.5) ** 2 + 0.85 * (1 - (1 - progress(u, 4.5, 5.1)) ** 1.5)) *
+        turn;
       if (!held) drift += 0.0035;
       if (u < 5) {
         held = false;
@@ -212,7 +222,7 @@ export function createSphere(
       gl.uniform1f(uniform('ar'), ratio);
       gl.uniform1f(
         uniform('yaw'),
-        Math.sin(drift * 1.6) * 0.45 * closed * (1 - inside * 0.45) + yaw + inside * Math.PI,
+        Math.sin(drift * 1.6) * 0.45 * closed * (1 - inside * 0.8) + yaw + spin,
       );
       gl.uniform1f(uniform('pitch'), 0.16 * outside + pitch * inside);
       gl.uniform1f(uniform('kx'), 3 / shape);

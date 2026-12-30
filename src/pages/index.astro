@@ -17,6 +17,7 @@ import SceneLook from '../components/home/scene-look.astro';
 import SceneReels from '../components/home/scene-reels.astro';
 import SceneScreens from '../components/home/scene-screens.astro';
 import ScrollHint from '../components/home/scroll-hint.astro';
+import StepGuide from '../components/home/step-guide.astro';
 import Base from '../layouts/base.astro';
 import { dashPlayerSize, playerParts } from '../lib/player-parts.ts';
 import { siteDescription } from '../lib/site.ts';
@@ -31,6 +32,7 @@ const sizes = readSizes();
   <div class="home" data-home data-film={link('film/')} data-poster={link('home/poster.jpg')}>
     <FilmLane />
     <ScrollHint />
+    <StepGuide />
     <SceneBox parts={playerParts(sizes.stacks)} dash={dashPlayerSize(sizes.stacks)} />
     <SceneEngine />
     <SceneScreens />

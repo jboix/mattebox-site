@@ -2,13 +2,14 @@
 /**
  * The film in a browser, on a phone and on a TV.
  */
+import { sceneSteps } from '../../data/home-steps.ts';
 ---
 
 <section
   class="scene"
   data-scene="screens"
   aria-label="The screens"
-  style="--len: 3.6; color: var(--color-night)"
+  style={`--len: ${sceneSteps.screens.length}; color: var(--color-night)`}
 >
   <div class="ground" style="background: var(--color-paper)" aria-hidden="true"></div>
   <div class="under">

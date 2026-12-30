@@ -2,7 +2,7 @@
 import { gapSegment, levels, lostSegment, networkLine, segments } from '../../data/home.ts';
 import { clamp, easeOut, progress } from './math.ts';
 import type { Page } from './page.ts';
-import { all, child, frameOf, one, px, showSteps, write } from './page.ts';
+import { all, child, frameOf, hintRoom, one, px, showSteps, write } from './page.ts';
 
 /** The width of one segment, in percent of the plot. */
 const slot = 100 / segments.length;
@@ -49,10 +49,10 @@ export function engineScene(page: Page, scene: HTMLElement) {
     if (small) stats.gap = '0px';
     const plot = part('plot').style;
     plot.left = px(pad + (small ? 44 : 62));
-    plot.bottom = small ? '28px' : '84px';
+    plot.bottom = small ? px(16 + hintRoom) : '84px';
     // The network's line rises a quarter over the plot. In a low window it stays under the figures.
     const under = (H - 84 - (filmY + filmH + 78)) / 1.25;
-    plot.height = px(small ? H * 0.38 : Math.min(H * 0.44, under));
+    plot.height = px(small ? H * 0.38 - hintRoom / 2 : Math.min(H * 0.44, under));
     const text = part('etext').style;
     text.left = px(small ? 20 : pad + filmW + 36);
     text.right = px(pad);

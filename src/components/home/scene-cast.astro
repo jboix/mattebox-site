@@ -2,6 +2,7 @@
 /**
  * The film goes from the phone to the TV, and the page on the TV is yours.
  */
+import { sceneSteps } from '../../data/home-steps.ts';
 import { link } from "../../lib/url.ts";
 ---
 
@@ -9,7 +10,7 @@ import { link } from "../../lib/url.ts";
   class="scene"
   data-scene="tv"
   aria-label="Chromecast and the receiver"
-  style="--len: 5.2; color: var(--color-paper)"
+  style={`--len: ${sceneSteps.tv.length}; color: var(--color-paper)`}
 >
   <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
   <div class="under">
@@ -103,9 +104,7 @@ import { link } from "../../lib/url.ts";
               </span>
               Living room TV
             </span>
-            <div style="height: 1.8cqw; border-radius: 1cqw; background: #4a4a53">
-              <i data-k="remotebar" style="display: block; height: 100%; width: 34%; border-radius: inherit; background: var(--color-paper)"></i>
-            </div>
+            <div class="remotebar"><mbx-seek-bar for="mattebox-list-film"></mbx-seek-bar></div>
             <div style="display: flex; align-items: center; justify-content: space-between">
               <span style="width: 16cqw">
                 <svg

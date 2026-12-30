@@ -2,7 +2,18 @@
 import type { Film } from './film.ts';
 import { clamp, ease, mix, progress } from './math.ts';
 import type { Page, Slot } from './page.ts';
-import { all, carry, child, fade, one, phoneWidth, px, showSteps, write } from './page.ts';
+import {
+  all,
+  carry,
+  child,
+  fade,
+  hintRoom,
+  one,
+  phoneWidth,
+  px,
+  showSteps,
+  write,
+} from './page.ts';
 
 /** The space between two reels. */
 const reelGap = 30;
@@ -21,7 +32,7 @@ export const feedStart = 1.45;
 export function phoneBox(page: Page, W: number, small: boolean): Slot {
   const text = page.part('ptext');
   const under = text.offsetTop + child(text, 1).offsetHeight;
-  const h = small ? page.tall - under - 110 : page.tall * 0.76;
+  const h = small ? page.tall - under - 104 - hintRoom : page.tall * 0.76;
   const w = (h * 9) / 18.5;
   return {
     x: small ? (W - w) / 2 : W * 0.66 - w / 2,
@@ -170,7 +181,7 @@ export function reelsScene(page: Page, scene: HTMLElement, film: Film) {
       small ? pad : (beside ? column : x + w + 14) + toPhone * 120,
       listY + under + (small ? toPhone * 80 : 0),
       beside ? W - pad - column : listW,
-      small ? wholeRows(list, H - listY - 14) : h - under,
+      small ? wholeRows(list, H - listY - 8 - hintRoom) : h - under,
     );
     fade(list, 1 - progress(toPhone, 0, 0.45));
     showSteps(texts, u - 0.75, [0.9]);

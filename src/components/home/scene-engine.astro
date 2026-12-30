@@ -2,7 +2,9 @@
 /**
  * What the engine does when the network changes, a segment fails, or the stream has a gap.
  */
+
 import { gapSegment, levels, pins, segments } from "../../data/home.ts";
+import { sceneSteps } from '../../data/home-steps.ts';
 
 /** The width of one segment on the plot, in percent. */
 const slot = 100 / segments.length;
@@ -22,7 +24,7 @@ const bars = segments.map((segment, index) => {
   class="scene"
   data-scene="engine"
   aria-label="The engine"
-  style="--len: 5.5; color: var(--color-night)"
+  style={`--len: ${sceneSteps.engine.length}; color: var(--color-night)`}
 >
   <div class="ground" style="background: var(--color-paper)" aria-hidden="true"></div>
   <div class="stage">

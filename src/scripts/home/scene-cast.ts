@@ -1,7 +1,7 @@
 /** The slide of the Chromecast: the film goes from the phone to the TV, then the TV is a page. */
 import { clamp, ease, mix, progress } from './math.ts';
 import type { Page } from './page.ts';
-import { all, frameOf, one, place, px, showSteps } from './page.ts';
+import { all, frameOf, hintRoom, one, place, px, showSteps } from './page.ts';
 import { phoneBox } from './scene-reels.ts';
 
 /** When the film leaves the phone. Before it, a finger presses the cast button. */
@@ -28,15 +28,19 @@ export function castScene(page: Page, scene: HTMLElement) {
 
   return (u: number): void => {
     const { W, H, small, pad, room } = frameOf(page, scene);
-    const top = small ? Math.max(232, H * 0.33) : clamp(H * 0.075, 36, 70);
+    const text = part('tvtext');
+    text.style.top = px(small ? clamp(page.height * 0.05, 16, 52) : H * 0.2);
+    const under = text.offsetTop + Math.max(...texts.map((each) => each.offsetHeight));
+    const top = small ? Math.max(under + 14, H * 0.33) : clamp(H * 0.075, 36, 70);
+    // On a phone the remote shows down to its seek bar, also under the browser window at the end.
+    const smallRemote = Math.min(W * 0.78, 330);
+    const remoteTop = smallRemote * 0.45 + 62 + hintRoom;
     const tvW = small
-      ? Math.min(W - 16, (H - top - 130) * 1.78)
+      ? Math.min(W - 16, Math.max(W * 0.62, (H - top - remoteTop) * 1.78))
       : Math.min(room * 0.66, (H - top - 190) * 1.78);
     const tvH = tvW / 1.78;
     const tvX = small ? (W - tvW) / 2 : W - pad - tvW;
-    const words = part('tvtext').style;
-    words.right = small ? '20px' : px(W - tvX + 36);
-    words.top = px(small ? clamp(page.height * 0.05, 16, 52) : H * 0.2);
+    text.style.right = small ? '20px' : px(W - tvX + 36);
 
     // At the end the TV turns into a browser window.
     const web = ease(progress(u, 3.2, 3.7));
@@ -68,7 +72,7 @@ export function castScene(page: Page, scene: HTMLElement) {
     // The phone drops under the TV and becomes the remote.
     const start = phoneBox(page, W, small);
     const drop = ease(progress(u, takeOff, 1.05));
-    const remoteW = small ? Math.min(W * 0.78, 330) : Math.min(tvW * 0.5, 430);
+    const remoteW = small ? smallRemote : Math.min(tvW * 0.5, 430);
     const phoneW = mix(start.w + reelRim * 2, remoteW, drop);
     const rim = mix(reelRim, remoteW * 0.03, drop);
     const phoneX = mix(start.x - reelRim, tvX + tvW / 2 - remoteW / 2, drop);
@@ -92,7 +96,10 @@ export function castScene(page: Page, scene: HTMLElement) {
       notch: 1 - progress(u, takeOff, takeOff + 0.1),
     };
     part('pi').style.opacity = (1 - web).toFixed(3);
-    part('pb').style.opacity = progress(u, 0.6, 0.9).toFixed(3);
+    const remote = part('pb').style;
+    remote.opacity = progress(u, 0.6, 0.9).toFixed(3);
+    // Without the notch the remote needs less room at its top.
+    remote.paddingTop = `${mix(15, 7.5, web).toFixed(2)}cqw`;
 
     // The film itself leaves the phone and lands on the TV.
     const fly = ease(progress(u, takeOff, 1.08));

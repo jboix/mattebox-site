@@ -1,14 +1,9 @@
 /** The first slide: the film, the two formats around the engine, and the player as a stack. */
 
+import { partStep, stackStart } from '../../data/home-steps.ts';
 import { clamp, ease, easeOut, mix, progress } from './math.ts';
 import type { Page, Protocol } from './page.ts';
-import { all, child, fade, frameOf, place, px, write } from './page.ts';
-
-/** The scroll distance between two parts of the stack. */
-const partStep = 0.46;
-
-/** Where the first part of the stack comes. */
-const stackStart = 3.55;
+import { all, child, fade, frameOf, hintRoom, place, px, write } from './page.ts';
 
 /** On a phone the two formats, the engine and the film stand under the words, one after the other. */
 const phoneFormat = 48;
@@ -26,7 +21,7 @@ const phoneCaption = 52;
  * @returns The top of the formats, the space between two parts, and the height of the film.
  */
 function phoneColumn(under: number, H: number, room: number) {
-  const free = H - under - 20 - phoneFormat - phoneEngine - phoneCaption;
+  const free = H - under - 20 - phoneFormat - phoneEngine - phoneCaption - hintRoom;
   const filmH = clamp(free - 36, 70, room / 1.95);
   const between = clamp((free - filmH) / 2, 18, 36);
   const over = Math.max(0, free - filmH - between * 2);
@@ -57,7 +52,7 @@ export function boxScene(page: Page, choose: (protocol: Protocol) => void) {
     const live = 1 - progress(u, 0.5, 0.75);
     fade(part('live'), live);
     part('filmshade').style.opacity = live.toFixed(3);
-    // Scrolling through the middle of this part changes the format once. The buttons do the same.
+    // The middle of this part changes the format once. The buttons do the same.
     const late = u > 2.05;
     if (side !== undefined && late !== side) choose(late ? 'dash' : 'hls');
     side = late;

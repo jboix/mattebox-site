@@ -2,6 +2,7 @@
 /**
  * The film on a sphere.
  */
+import { sceneSteps } from '../../data/home-steps.ts';
 import { link } from "../../lib/url.ts";
 ---
 
@@ -9,7 +10,7 @@ import { link } from "../../lib/url.ts";
   class="scene"
   data-scene="look"
   aria-label="360° video"
-  style="--len: 4.7; color: var(--color-paper)"
+  style={`--len: ${sceneSteps.look.length}; color: var(--color-paper)`}
 >
   <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
   <div class="stage">

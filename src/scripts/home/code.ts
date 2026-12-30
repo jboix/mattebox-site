@@ -3,9 +3,6 @@ import { codeLines, codeSteps, menus } from '../../data/home.ts';
 import type { Page } from './page.ts';
 import { all, one, write } from './page.ts';
 
-/** How long a step stays before the next one comes by itself, in milliseconds. */
-const stepTime = 2600;
-
 /** The height of a line, in ems. */
 const lineHeight = 1.55;
 
@@ -18,21 +15,18 @@ export interface Example {
   step: number;
   /** The lines of the step, by their key. */
   lines: () => readonly string[];
-  /** The film has come to the example: it starts at the step the scroll is at. */
-  arrive: () => void;
-  /** The reader uses the controls, so the example stays where it is. */
-  hold: () => void;
-  /** The scroll goes through the steps too, so a scroll makes it faster. */
-  scrollTo: (u: number) => void;
+  /** Goes to a step. */
+  show: (index: number) => void;
 }
 
 /**
  * Makes the example.
  *
  * @param page - The page.
+ * @param choose - Takes a press on the button of a step.
  * @returns The example.
  */
-export function createExample(page: Page): Example {
+export function createExample(page: Page, choose: (index: number) => void): Example {
   const { root, part } = page;
   const tabs = all(root, '[data-tab]');
   const pan = part('pan').style;
@@ -41,10 +35,6 @@ export function createExample(page: Page): Example {
     indent: line.indent,
     element: one(root, `[data-line="${key}"]`),
   }));
-  const last = codeSteps.length - 1;
-  let auto = true;
-  let turned = 0;
-  let scrolled: number | undefined;
   let before: readonly string[] = codeSteps[0]?.lines ?? [];
 
   const show = (index: number) => {
@@ -79,40 +69,10 @@ export function createExample(page: Page): Example {
   const example: Example = {
     step: 0,
     lines: () => codeSteps[example.step]?.lines ?? [],
-    arrive() {
-      turned = performance.now();
-      auto = true;
-      show(scrolled ?? 0);
-    },
-    hold() {
-      auto = false;
-    },
-    scrollTo(u) {
-      const now = Math.min(last, Math.max(0, Math.floor(u / 0.18)));
-      const was = scrolled;
-      scrolled = now;
-      if (was === undefined || now === was) return;
-      turned = performance.now();
-      show(Math.min(last, Math.max(0, example.step + now - was)));
+    show(index) {
+      if (index !== example.step) show(index);
     },
   };
-
-  for (const [index, tab] of tabs.entries()) {
-    tab.addEventListener('click', () => {
-      auto = false;
-      show(index);
-    });
-  }
-  // It stops at the last step: a loop would take the reader back to the start.
-  setInterval(() => {
-    if (!auto || page.still.matches || page.stop !== 'controls' || example.step >= last) return;
-    if (performance.now() - turned < stepTime) return;
-    turned = performance.now();
-    show(example.step + 1);
-  }, 200);
-  if (page.still.matches) {
-    auto = false;
-    show(last);
-  }
+  for (const [index, tab] of tabs.entries()) tab.addEventListener('click', () => choose(index));
   return example;
 }

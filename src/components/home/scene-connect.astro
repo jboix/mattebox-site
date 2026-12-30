@@ -2,6 +2,7 @@
 /**
  * Connectors and trackers: what comes into the player, and what it sends.
  */
+import { sceneSteps } from '../../data/home-steps.ts';
 import { link } from "../../lib/url.ts";
 ---
 
@@ -9,7 +10,7 @@ import { link } from "../../lib/url.ts";
   class="scene"
   data-scene="connect"
   aria-label="Your content and your analytics"
-  style="--len: 4.6; color: var(--color-paper)"
+  style={`--len: ${sceneSteps.connect.length}; color: var(--color-paper)`}
 >
   <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
   <div class="under">

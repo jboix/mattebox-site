@@ -10,6 +10,9 @@ export const headerHeight = 64;
 /** The width under which a slide takes its layout for a phone. */
 export const phoneWidth = 820;
 
+/** The room the hint to scroll takes at the bottom of a slide on a phone. */
+export const hintRoom = 32;
+
 /** The slides that stay on the screen while the page scrolls. */
 export type SceneName =
   'box' | 'engine' | 'screens' | 'controls' | 'connect' | 'play' | 'tv' | 'look';

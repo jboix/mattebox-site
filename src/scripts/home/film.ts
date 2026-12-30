@@ -63,10 +63,16 @@ export interface Film {
  *
  * @param page - The page.
  * @param example - The code example, which decides the controls of its slide.
+ * @param hold - The reader uses the controls, so the example stays where it is.
  * @param feedStart - The scroll position where the playlist is a feed.
  * @returns The film.
  */
-export function createFilm(page: Page, example: Example, feedStart: number): Film {
+export function createFilm(
+  page: Page,
+  example: Example,
+  hold: () => void,
+  feedStart: number,
+): Film {
   const { part, root } = page;
   const player = part('cp') as MatteboxPlayerElement;
   const box = part('one');
@@ -181,7 +187,7 @@ export function createFilm(page: Page, example: Example, feedStart: number): Fil
     element.muted = true;
     box.addEventListener('pointerdown', () => {
       touched = performance.now();
-      if (page.stop === 'controls') example.hold();
+      if (page.stop === 'controls') hold();
     });
     // A pause the reader made with the controls stays, until the film goes to another slide.
     element.addEventListener('pause', () => {
@@ -207,6 +213,7 @@ export function createFilm(page: Page, example: Example, feedStart: number): Fil
       element.pause();
     });
     const showState = () => {
+      if (player.hasAttribute('scrubbing')) return;
       remote.classList.toggle('paused', element.paused);
       remote.ariaLabel = `${element.paused ? 'Play' : 'Pause'} the film on the TV`;
     };
@@ -233,11 +240,7 @@ export function createFilm(page: Page, example: Example, feedStart: number): Fil
     }
     const bars = all(root, '[data-lab] i');
     element.addEventListener('timeupdate', () => {
-      if (mode !== 'clips') {
-        const share = element.currentTime / (element.duration || 1);
-        part('remotebar').style.width = `${(share * 100).toFixed(1)}%`;
-        return;
-      }
+      if (mode !== 'clips') return;
       // A clip lasts eight seconds, so the card of the next one waits: it would cover all of it.
       box.classList.toggle('late', element.currentTime > 3 && box.clientHeight > 170);
       const played = element.duration > 0 ? element.currentTime / element.duration : 0;
@@ -374,6 +377,8 @@ export function createFilm(page: Page, example: Example, feedStart: number): Fil
       const element = video();
       if (element === null) return;
       if (!ready) setUp(element);
+      // A seek bar pauses the film while a finger holds it, and starts it again.
+      if (player.hasAttribute('scrubbing')) return;
       if (!page.still.matches && element.paused && !pausedByHand) void start(element);
     },
     choose(protocol) {

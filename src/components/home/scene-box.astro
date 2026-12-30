@@ -2,6 +2,7 @@
 /**
  * The first slide: the film alone, then the two formats and the engine, then the parts of the player as a stack.
  */
+import { partCount, sceneSteps } from '../../data/home-steps.ts';
 import type { PlayerPart } from "../../lib/player-parts.ts";
 import { hosted } from "../../lib/site.ts";
 import { link } from "../../lib/url.ts";
@@ -14,6 +15,7 @@ interface Props {
 }
 
 const { parts, dash } = Astro.props;
+if (parts.length !== partCount) throw new Error(`The stack has ${parts.length} parts.`);
 const [first] = parts;
 const last = parts.at(-1);
 if (first === undefined || last === undefined) throw new Error("The player has no parts.");
@@ -22,7 +24,7 @@ const dashText =
   '<MPD type="static">\n  <AdaptationSet>\n    <Representation\n      width="1920" />';
 ---
 
-<section class="scene" data-scene="box" aria-label="Mattebox" style="--len: 9.44">
+<section class="scene" data-scene="box" aria-label="Mattebox" style={`--len: ${sceneSteps.box.length}`}>
   <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
   <div class="under">
     <div class="stage behind">

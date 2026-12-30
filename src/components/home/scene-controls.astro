@@ -2,7 +2,9 @@
 /**
  * The controls beside the code that places them.
  */
+
 import { codeLines, codeSteps } from "../../data/home.ts";
+import { sceneSteps } from '../../data/home-steps.ts';
 
 const [first] = codeSteps;
 if (first === undefined) throw new Error("The example has no steps.");
@@ -12,13 +14,13 @@ if (first === undefined) throw new Error("The example has no steps.");
   class="scene"
   data-scene="controls"
   aria-label="The controls"
-  style="--len: 2.1; color: var(--color-on-vermilion)"
+  style={`--len: ${sceneSteps.controls.length}; color: var(--color-on-vermilion)`}
 >
   <div class="ground" style="background: var(--color-vermilion)" aria-hidden="true"></div>
   <div
     data-k="cstage"
     class="stage"
-    style="box-sizing: border-box; padding: clamp(16px, 3.6vh, 40px) clamp(20px, 6vw, 96px) clamp(16px, 3.6vh, 40px)"
+    style="box-sizing: border-box; padding: clamp(16px, 3.6vh, 40px) clamp(20px, 6vw, 96px) var(--under, clamp(16px, 3.6vh, 40px))"
   >
     <div style="height: 100%; max-width: 1500px; margin: 0 auto; display: flex; flex-direction: column">
       <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 48px">

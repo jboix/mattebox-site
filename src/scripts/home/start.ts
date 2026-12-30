@@ -4,13 +4,16 @@ import '@mattebox/player-playlist';
 import { matteboxHandler } from '@mattebox/player-core';
 import dual from 'mattebox/presets/dual';
 import abr from 'mattebox/stages/abr';
+import { codeSteps } from '../../data/home.ts';
+import { sceneSteps } from '../../data/home-steps.ts';
 import { copyOnPress } from '../copy-code.ts';
 import { startCards } from './cards.ts';
 import { createExample } from './code.ts';
 import { createFilm } from './film.ts';
 import { createWay } from './glide.ts';
-import { startHint } from './hint.ts';
+import { createGuide } from './guide.ts';
 import { clamp, easeOut, mix, progress } from './math.ts';
+import { createPace } from './pace.ts';
 import type { Page, SceneName } from './page.ts';
 import { all, createPage, grow, headerHeight, measure, one, write } from './page.ts';
 import { boxScene } from './scene-box.ts';
@@ -26,7 +29,7 @@ const stillAt: Readonly<Record<SceneName, number>> = {
   box: 0,
   engine: 4.5,
   screens: 0,
-  controls: 0,
+  controls: codeSteps.length - 1,
   connect: 3.3,
   play: 2.2,
   tv: 2.4,
@@ -61,15 +64,19 @@ function slidesOf(
   const slot = one(controls, '[data-slot="controls"]');
   const chart = scene('chart');
   const bars = all(chart, '[data-bar]');
+  let shown = 0;
   const draws: Readonly<Record<string, (u: number) => void>> = {
     box: boxScene(page, film.choose),
     engine: engineScene(page, scene('engine')),
     screens: screensScene(page, scene('screens')),
     controls(u) {
+      // A press on a step stays, also when the slides do not move.
+      const step = Math.round(u);
+      if (step !== shown) example.show(step);
+      shown = step;
       const stage = page.part('cstage').getBoundingClientRect();
       const { left, top, width, height } = slot.getBoundingClientRect();
       page.slots.set('controls', { x: left - stage.left, y: top - stage.top, w: width, h: height });
-      if (!page.flat) example.scrollTo(u);
     },
     connect: connectScene(page, scene('connect')),
     play: reelsScene(page, scene('play'), film),
@@ -133,15 +140,30 @@ export function startHome(root: HTMLElement): void {
   });
   const page = createPage(root);
   measure(page);
-  const example = createExample(page);
-  const film = createFilm(page, example, feedStart);
+  const paces = new Map(
+    Object.entries(sceneSteps).map(([name, steps]) => [name, createPace(steps)]),
+  );
+  const example = createExample(page, (index) => {
+    if (page.flat) example.show(index);
+    else paces.get('controls')?.stay(index);
+    page.tick();
+  });
+  const film = createFilm(page, example, () => paces.get('controls')?.hold(), feedStart);
   const slides = slidesOf(page, film, example);
-  const way = createWay(page, film, example);
+  const way = createWay(page, film);
+  /** The last slide that arrived, and the one that rests on the screen now. */
+  let arrived = '';
+  let resting: string | undefined;
+  const guide = createGuide(
+    page,
+    paces,
+    (ask) => (resting !== undefined && paces.get(resting)?.rush(ask)) || false,
+  );
   let asked = 0;
   let drawn = 0;
 
   /**
-   * The scroll position of a slide.
+   * The scroll position of a slide, in its steps.
    *
    * @param slide - The slide.
    * @param rect - Its box on the screen.
@@ -163,24 +185,37 @@ export function startHome(root: HTMLElement): void {
     // The same speed at 60 and at 120 frames per second.
     const follow = (rate: number) => 1 - (1 - rate) ** (seconds * 60);
     let moving = grow(page, follow(0.16));
+    resting = undefined;
     for (const slide of slides) {
       const rect = slide.element.getBoundingClientRect();
-      const want = positionOf(slide, rect);
+      const place = positionOf(slide, rect);
+      const pace = page.flat ? undefined : paces.get(slide.name);
+      const off = Math.abs(headerHeight - rect.top - place * page.stage);
+      const now = pace?.go(place, off < page.stage * 0.03, seconds);
+      const want = now?.u ?? place;
+      if (now?.playing) moving = true;
+      if (now?.there && off < 2) resting = slide.name;
+      if (now?.there && arrived !== slide.name) {
+        arrived = slide.name;
+        // The slides that left the screen start again the next time.
+        for (const [name, each] of paces) if (name !== arrived) each.reset();
+      }
       const was = page.at.get(slide.name);
       const near = rect.top < page.height * 1.3 && rect.bottom > -page.height * 0.3;
       if (!near && was !== undefined && !page.jump) {
         page.at.set(slide.name, want);
         continue;
       }
-      let now = was === undefined || page.jump ? want : was + (want - was) * follow(0.16);
-      if (Math.abs(want - now) < 0.0006) now = want;
+      let at = was === undefined || page.jump ? want : was + (want - was) * follow(0.16);
+      if (Math.abs(want - at) < 0.0006) at = want;
       else moving = true;
-      page.at.set(slide.name, now);
-      slide.draw(now);
+      page.at.set(slide.name, at);
+      slide.draw(at);
     }
     if (way.move(follow)) moving = true;
     page.jump = false;
     film.keep();
+    guide.show(resting !== undefined);
     if (moving) page.tick();
   };
   page.tick = () => {
@@ -196,15 +231,15 @@ export function startHome(root: HTMLElement): void {
   // The lengths of the texts change when the fonts arrive.
   void document.fonts.ready.then(refit);
   for (const button of all(root, '[data-protocol]')) {
-    button.addEventListener('click', () =>
-      film.choose(button.dataset.protocol === 'dash' ? 'dash' : 'hls'),
-    );
+    button.addEventListener('click', () => {
+      paces.get('box')?.hold();
+      film.choose(button.dataset.protocol === 'dash' ? 'dash' : 'hls');
+    });
   }
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
     copyOnPress(button, button.dataset.copy ?? '');
   }
   one(root, '[data-again]').addEventListener('click', way.rewind);
-  startHint(page);
   startCards(one(root, '[data-view="cards"]'), page.still);
   setInterval(() => {
     const video = film.video();

@@ -1,0 +1,18 @@
+---
+/**
+ * The guide at the side of the slides: one mark for each step. A press goes to the step, and a
+ * press on the current one plays it again. The script shows it, because it does nothing without one.
+ */
+import { guideSteps } from '../../data/home-steps.ts';
+---
+
+<nav data-k="guide" data-on="box" class="guide gone" aria-label="Slides">
+  {
+    guideSteps.map(({ scene, index, name }) => (
+      <button type="button" data-go={`${scene} ${index}`} aria-label={name}>
+        <i />
+        <span aria-hidden="true">{name}</span>
+      </button>
+    ))
+  }
+</nav>

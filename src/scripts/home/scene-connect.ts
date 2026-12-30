@@ -4,7 +4,7 @@
  */
 import { clamp, ease, mix, progress } from './math.ts';
 import type { Page } from './page.ts';
-import { all, frameOf, one, place, px, showSteps } from './page.ts';
+import { all, frameOf, hintRoom, one, place, px, showSteps } from './page.ts';
 
 /** Where each source starts to answer. */
 const answers = [0.1, 0.45, 0.8] as const;
@@ -36,7 +36,7 @@ export function connectScene(page: Page, scene: HTMLElement) {
     const under = column.offsetTop + Math.max(...seen.map((text) => text.offsetHeight));
     const toGraph = ease(progress(u, 1.45, 2));
     const top = under + (small ? 30 : clamp(H * 0.06, 36, 60));
-    const tall = H - top - clamp(H * 0.05, 14, 48);
+    const tall = H - top - (small ? 8 + hintRoom : clamp(H * 0.05, 14, 48));
     const between = small ? 8 : 14;
     const gap = small ? 58 : clamp(W * 0.075, 76, 120);
     const narrowest = clamp(room * 0.26, 220, 340);
@@ -123,7 +123,7 @@ export function connectScene(page: Page, scene: HTMLElement) {
 
     // The seek bar of the player becomes the time line of the graph.
     const graphY = small ? top + h2 + 34 : Math.max(y2 + h2 + 34, H * 0.52);
-    const graphH = H - graphY - (small ? 58 : 74);
+    const graphH = H - graphY - (small ? 52 + hintRoom : 74);
     const margin = w * 0.04;
     const bar = part('cbar');
     place(

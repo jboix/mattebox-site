@@ -2,6 +2,7 @@
 /**
  * A playlist, then a feed of reels on a phone.
  */
+import { sceneSteps } from '../../data/home-steps.ts';
 import { link } from "../../lib/url.ts";
 ---
 
@@ -9,7 +10,7 @@ import { link } from "../../lib/url.ts";
   class="scene"
   data-scene="play"
   aria-label="Playlist and reels"
-  style="--len: 4.75; color: var(--color-paper)"
+  style={`--len: ${sceneSteps.play.length}; color: var(--color-paper)`}
 >
   <div class="ground" style="background: var(--color-night)" aria-hidden="true"></div>
   <div class="under">
