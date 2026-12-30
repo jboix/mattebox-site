@@ -33,7 +33,7 @@ export function lookScene(page: Page, scene: HTMLElement, film: Film) {
 
   return (scroll: number): void => {
     const u = scroll + sphereStart;
-    page.slots.set('look', { x: 0, y: 0, w: scene.clientWidth, h: page.stage });
+    page.slots.set('look', { x: 0, y: 0, w: scene.clientWidth, h: page.tall });
     const { top, bottom } = scene.getBoundingClientRect();
     const near = top < window.innerHeight * 2 && bottom > headerHeight;
     if (sphere === undefined && near) {

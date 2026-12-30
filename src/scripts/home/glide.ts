@@ -162,15 +162,15 @@ export function createWay(page: Page, film: Film, example: Example): Way {
   };
 
   const move = (follow: (rate: number) => number): boolean => {
-    const { stage, flat, hand } = page;
+    const { stage, tall, flat, hand } = page;
     const area = root.getBoundingClientRect();
-    const full: Slot = { x: 0, y: 0, w: area.width, h: stage };
+    const full: Slot = { x: 0, y: 0, w: area.width, h: tall };
     const phone = area.width < phoneWidth;
     const miniW = phone ? 156 : 280;
     const miniGap = phone ? 14 : 28;
     slots.set('mini', {
       x: area.width - miniGap - miniW,
-      y: stage - miniGap - miniW / 1.95,
+      y: tall - miniGap - miniW / 1.95,
       w: miniW,
       h: miniW / 1.95,
       r: 6,
@@ -251,20 +251,13 @@ export function createWay(page: Page, film: Film, example: Example): Way {
       return B === undefined ? a : mix(a, B[key] ?? rest, k);
     };
     const w = now('w');
-    // The phone's browser hid its bar: a film that fills the slide fills the freed strip too.
-    const fills =
-      page.more > 0 &&
-      B === undefined &&
-      here.rect === undefined &&
-      w >= area.width - 1 &&
-      now('h') >= stage - 1;
-    const h = now('h') + (fills ? page.more : 0);
+    const h = now('h');
     const x = now('x') + w / 2;
     const arc = B === undefined ? 0 : Math.sin(k * Math.PI);
     // In a slot of the page itself, the film is part of the page and scrolls with it.
     const docked = B === undefined && here.rect !== undefined;
     const y = docked ? h / 2 : now('y') + h / 2;
-    const middle = docked ? h / 2 : stage / 2;
+    const middle = docked ? h / 2 : tall / 2;
 
     // One phone from the reels to the remote: this frame, in front of the film, holds it from the
     // moment it leaves the reels. The slide of the Chromecast draws the phone when the film lifts.

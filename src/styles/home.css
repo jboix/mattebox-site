@@ -67,7 +67,10 @@ body:has(.home) .container {
 .home .stage {
   position: sticky;
   top: 64px;
-  height: var(--stage);
+  /* The strip that a phone's browser frees when it hides its bar belongs to the slide too. The
+     margin takes it back, so the slide leaves at the same scroll position. */
+  height: calc(var(--stage) + var(--more));
+  margin-bottom: calc(var(--more) * -1);
   overflow: hidden;
 }
 
@@ -122,20 +125,8 @@ body:has(.home) .container {
   display: block;
 }
 
-/* A phone's browser hides its bar while you scroll. The slides keep their height, and what is
-   behind them shows in the freed strip. */
-.home.taller .stage {
-  overflow: visible;
-  overflow-x: clip;
-  clip-path: inset(0 0 calc(var(--more) * -1) 0);
-}
-
 .home [data-k="globe"] {
   height: 100%;
-}
-
-.home.taller [data-k="globe"] {
-  height: calc(100% + var(--more));
 }
 
 /* The film */
@@ -1063,16 +1054,16 @@ body:has(.home) .container {
 
 @media (max-width: 1000px) {
   .home .wide,
-  .home span.narrow {
-    display: inline;
-  }
-
   .home .pass > span {
     display: none;
   }
 
   .home .narrow {
     display: block;
+  }
+
+  .home span.narrow {
+    display: inline;
   }
 
   .home .tab {

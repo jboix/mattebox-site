@@ -25,7 +25,7 @@ export function screensScene(page: Page, scene: HTMLElement) {
 
   return (u: number): void => {
     const W = scene.clientWidth;
-    const H = page.stage;
+    const H = page.tall;
     const small = W < 720;
     const toPhone = ease(progress(u, 0.6, 1.1));
     const toTv = ease(progress(u, 1.6, 2.1));

@@ -47,8 +47,10 @@ export interface Page {
   height: number;
   /** The screen's width at the last measure. */
   width: number;
-  /** The height of a slide. */
+  /** The height of a slide with the browser's bar. The scroll counts in it, so it does not change. */
   stage: number;
+  /** The height a slide has now. It grows into the strip that the browser's bar leaves. */
+  tall: number;
   /** What the browser's bar gives back when it hides. */
   more: number;
   /** The slides do not move: the reader asked for less motion, or the window is very tall. */
@@ -134,6 +136,7 @@ export function createPage(root: HTMLElement): Page {
     height: 0,
     width: 0,
     stage: 800,
+    tall: 800,
     more: 0,
     flat: false,
     still: matchMedia('(prefers-reduced-motion: reduce)'),
@@ -157,8 +160,8 @@ export function createPage(root: HTMLElement): Page {
 }
 
 /**
- * Measures the window. On a phone the browser's bar hides while the page scrolls, and the slides
- * keep their height then, so nothing jumps under the finger.
+ * Measures the window. On a phone the browser's bar hides while the page scrolls. The scroll
+ * positions stay the same then, and {@link grow} gives the slides the freed strip.
  *
  * @param page - The page.
  */
@@ -168,15 +171,40 @@ export function measure(page: Page): void {
     page.hand && page.width === width && height >= page.height && height - page.height <= 160;
   if (!barMoved) page.height = height;
   page.width = width;
-  page.more = height - page.height;
   page.flat = page.height > 1800 || page.still.matches;
   page.stage = page.flat ? 900 : Math.max(480, page.height - headerHeight);
-  const { classList, style } = page.root;
-  classList.toggle('flat', page.flat);
-  classList.toggle('taller', page.more > 0);
-  style.setProperty('--more', `${page.more}px`);
-  style.setProperty('--stage', `${page.stage}px`);
-  if (!barMoved) page.jump = true;
+  page.more = page.flat ? 0 : height - page.height;
+  page.root.classList.toggle('flat', page.flat);
+  page.root.style.setProperty('--stage', `${page.stage}px`);
+  if (barMoved) return;
+  page.jump = true;
+  setTall(page, page.stage + page.more);
+}
+
+/**
+ * Gives the slides a height.
+ *
+ * @param page - The page.
+ * @param tall - The height.
+ */
+function setTall(page: Page, tall: number): void {
+  page.tall = tall;
+  page.root.style.setProperty('--more', `${(tall - page.stage).toFixed(1)}px`);
+}
+
+/**
+ * Takes the slides one step nearer to the height of the window, when the browser's bar moved.
+ *
+ * @param page - The page.
+ * @param part - The part of the way this frame goes.
+ * @returns If there is more to go.
+ */
+export function grow(page: Page, part: number): boolean {
+  const want = page.stage + page.more;
+  if (page.tall === want) return false;
+  const left = (want - page.tall) * (1 - part);
+  setTall(page, Math.abs(left) < 0.5 ? want : want - left);
+  return page.tall !== want;
 }
 
 /**
@@ -190,7 +218,7 @@ export function frameOf(page: Page, scene: HTMLElement) {
   const W = scene.clientWidth;
   const small = W < phoneWidth;
   const pad = small ? 20 : clamp(W * 0.06, 20, 96);
-  return { W, H: page.stage, small, pad, room: W - pad * 2 };
+  return { W, H: page.tall, small, pad, room: W - pad * 2 };
 }
 
 /**

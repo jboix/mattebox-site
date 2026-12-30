@@ -21,14 +21,32 @@ export const feedStart = 1.45;
 export function phoneBox(page: Page, W: number, small: boolean): Slot {
   const text = page.part('ptext');
   const under = text.offsetTop + child(text, 1).offsetHeight;
-  const h = small ? page.stage - under - 110 : page.stage * 0.76;
+  const h = small ? page.tall - under - 110 : page.tall * 0.76;
   const w = (h * 9) / 18.5;
   return {
     x: small ? (W - w) / 2 : W * 0.66 - w / 2,
-    y: small ? under + 28 : page.stage * 0.45 - h / 2,
+    y: small ? under + 28 : page.tall * 0.45 - h / 2,
     w,
     h,
   };
+}
+
+/**
+ * The height of the playlist that ends with a whole row.
+ *
+ * @param list - The place of the playlist.
+ * @param room - The height there is.
+ * @returns The height, at most the room.
+ */
+function wholeRows(list: HTMLElement, room: number): number {
+  const element = list.firstElementChild;
+  const rows = element?.shadowRoot?.querySelector('[part~="list"]');
+  const row = rows?.firstElementChild?.getBoundingClientRect().height ?? 0;
+  if (element === null || rows === null || rows === undefined || row === 0) return room;
+  const edge = Number.parseFloat(getComputedStyle(rows).paddingTop) || 0;
+  const head = rows.getBoundingClientRect().top - element.getBoundingClientRect().top + edge;
+  const count = Math.min(rows.childElementCount, Math.max(1, Math.floor((room - head) / row)));
+  return Math.min(room, head + count * row + (count === rows.childElementCount ? edge : 0));
 }
 
 /**
@@ -52,7 +70,7 @@ export function reelsScene(page: Page, scene: HTMLElement, film: Film) {
 
   return (u: number): void => {
     const W = scene.clientWidth;
-    const H = page.stage;
+    const H = page.tall;
     const small = W < phoneWidth;
     const pad = text.offsetLeft;
     const toPhone = ease(progress(u, feedStart, 2));
@@ -68,7 +86,7 @@ export function reelsScene(page: Page, scene: HTMLElement, film: Film) {
     let y = top;
     let w = small ? W : roomW;
     let h = small
-      ? Math.min(W * 0.5625, Math.max(180, H - top - 120))
+      ? Math.min(W * 0.5625, Math.max(170, H - top - 256))
       : Math.min(H - top - 34, roomW / 1.95);
     if (beside) {
       w = Math.min(W - 2 * pad - columnW - 28, (H - 56) * 1.95);
@@ -152,7 +170,7 @@ export function reelsScene(page: Page, scene: HTMLElement, film: Film) {
       small ? pad : (beside ? column : x + w + 14) + toPhone * 120,
       listY + under + (small ? toPhone * 80 : 0),
       beside ? W - pad - column : listW,
-      small ? H - listY - 14 : h - under,
+      small ? wholeRows(list, H - listY - 14) : h - under,
     );
     fade(list, 1 - progress(toPhone, 0, 0.45));
     showSteps(texts, u - 0.75, [0.9]);

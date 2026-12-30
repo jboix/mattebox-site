@@ -12,7 +12,7 @@ import { createWay } from './glide.ts';
 import { startHint } from './hint.ts';
 import { clamp, easeOut, mix, progress } from './math.ts';
 import type { Page, SceneName } from './page.ts';
-import { all, createPage, headerHeight, measure, one, write } from './page.ts';
+import { all, createPage, grow, headerHeight, measure, one, write } from './page.ts';
 import { boxScene } from './scene-box.ts';
 import { castScene } from './scene-cast.ts';
 import { connectScene } from './scene-connect.ts';
@@ -162,7 +162,7 @@ export function startHome(root: HTMLElement): void {
     drawn = clock;
     // The same speed at 60 and at 120 frames per second.
     const follow = (rate: number) => 1 - (1 - rate) ** (seconds * 60);
-    let moving = false;
+    let moving = grow(page, follow(0.16));
     for (const slide of slides) {
       const rect = slide.element.getBoundingClientRect();
       const want = positionOf(slide, rect);
