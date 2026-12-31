@@ -384,6 +384,23 @@ body:has(.home) .container {
   overscroll-behavior: auto;
 }
 
+/* On a phone the link ends the text, because the playlist needs the height of its line. */
+@media (max-width: 819px) {
+  .home [data-k="ptext"] > [data-step="0"] :is(.say, .more) {
+    display: inline;
+  }
+
+  .home [data-k="ptext"] > [data-step="0"] h2 {
+    margin-bottom: clamp(12px, 2.2vh, 22px);
+  }
+
+  .home [data-k="ptext"] > [data-step="0"] .more {
+    margin-left: 0.3em;
+    padding: 12px 0;
+    white-space: nowrap;
+  }
+}
+
 @media (min-width: 820px) {
   .home mbx-playlist {
     font-size: 15px;

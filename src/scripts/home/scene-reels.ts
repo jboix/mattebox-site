@@ -97,7 +97,7 @@ export function reelsScene(page: Page, scene: HTMLElement, film: Film) {
     let y = top;
     let w = small ? W : roomW;
     let h = small
-      ? Math.min(W * 0.5625, Math.max(170, H - top - 256))
+      ? Math.min(W * 0.5625, Math.max(150, H - top - 256))
       : Math.min(H - top - 34, roomW / 1.95);
     if (beside) {
       w = Math.min(W - 2 * pad - columnW - 28, (H - 56) * 1.95);
