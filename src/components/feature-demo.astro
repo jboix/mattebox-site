@@ -12,8 +12,31 @@ interface Props {
 }
 
 const { name } = Astro.props;
-/** The quality of each segment of the plot, as a height in percent. */
-const plot = [74, 100, 100, 100, 74, 50, 50, 74, 100, 100];
+/** The speed at the top of the plot, in Mb/s. */
+const fastest = 8;
+/** The qualities of the plot, and the speed each one needs, in Mb/s. */
+const qualities = [
+  ['1080p', 5.5],
+  ['720p', 3.5],
+  ['480p', 2],
+] as const;
+/** The network's speed at each segment of the plot, in Mb/s. */
+const speeds = [4.7, 6.9, 7.4, 4.6, 2.6, 2.9, 4.8, 7.2];
+/** Each segment of the plot: the best quality that the network can bring in time. */
+const plot = speeds.map((speed) => {
+  const [quality, needs] = qualities.find((each) => each[1] <= speed) ?? qualities[2];
+  return { speed: `${speed.toFixed(1)} Mb/s`, quality, height: (needs * 100) / fastest };
+});
+/** The network's speed as a line over the plot, in a box of 100 by 100. */
+const speedLine = [speeds[0] ?? 0, ...speeds, speeds.at(-1) ?? 0]
+  .map((speed, index, all) => {
+    const x = index === 0 ? 0 : index === all.length - 1 ? 100 : ((index - 0.5) * 100) / speeds.length;
+    return `${index === 0 ? 'M' : 'L'}${x} ${100 - (speed * 100) / fastest}`;
+  })
+  .join('');
+/** When a figure of the plot shows: from its segment to the next one. The last one stays. */
+const during = (index: number) =>
+  `--from: ${index}; --to: ${index === plot.length - 1 ? plot.length + 1 : index + 1}`;
 /** The height of each line of the sound, in percent. */
 const sound = Array.from({ length: 34 }, (_, index) =>
   Math.round(26 + 70 * Math.abs(Math.sin(index * 1.7) * Math.cos(index * 0.45))),
@@ -61,16 +84,31 @@ const episodes = ['Candlelight', 'The storm', 'The hills', 'The charger'];
   }
   {
     name === 'quality' && (
-      <>
-        <span class="plot">
-          {plot.map((height, index) => (
-            <i style={`--h: ${height}%; --i: ${index}; --x: ${((index + 3) * 100) / 19}%`} />
+      <span class="clock fill">
+        <span class="figures">
+          <span>
+            <em class="net">Network</em>
+            {plot.map(({ speed }, index) => <b style={during(index)}>{speed}</b>)}
+          </span>
+          <span>
+            <em>Quality</em>
+            {plot.map(({ quality }, index) => <b style={during(index)}>{quality}</b>)}
+          </span>
+        </span>
+        <span class="levels">
+          {qualities.map(([quality, needs]) => (
+            <b style={`bottom: ${(needs * 100) / fastest}%`}>{quality}</b>
           ))}
         </span>
-        <svg aria-hidden="true" class="speed" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path pathLength="1" d="M0 40L10 12L25 6L38 14L47 48L58 56L68 34L78 12L100 4" />
-        </svg>
-      </>
+        <span class="plot">
+          {plot.map(({ height }, index) => (
+            <i style={`--h: ${height}%; --i: ${index}; --x: ${((index + 3) * 100) / 19}%`} />
+          ))}
+          <svg aria-hidden="true" class="speed" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d={speedLine} />
+          </svg>
+        </span>
+      </span>
     )
   }
   {
@@ -78,7 +116,15 @@ const episodes = ['Candlelight', 'The storm', 'The hills', 'The charger'];
       <>
         <span class="shot s2 fill" />
         <span class="cover" />
-        <span class="ticket"><Icon name="drm" size={44} /></span>
+        <span class="ticket">
+          <svg aria-hidden="true" viewBox="0 0 32 32">
+            <path
+              class="shackle"
+              d="M9.75 15V11A6.25 6.25 0 0 1 22.25 11V15H19.75V11A3.75 3.75 0 0 0 12.25 11V15z"
+            />
+            <path fill-rule="evenodd" d="M7 14h18v13H7zM14.75 18.5v4.5h2.5v-4.5z" />
+          </svg>
+        </span>
         <span class="systems"><b>Widevine</b><b>PlayReady</b><b>FairPlay</b></span>
       </>
     )
@@ -120,12 +166,15 @@ const episodes = ['Candlelight', 'The storm', 'The hills', 'The charger'];
   }
   {
     name === 'network' && (
-      <span class="requests">
-        {requests.map(([what, answer, from, length], index) => (
-          <span class:list={['request', { failed: answer === '503' }]} style={`--i: ${index}`}>
+      <span class="requests clock">
+        {requests.map(([what, answer, from, length]) => (
+          <span
+            class:list={['request', { failed: answer === '503' }]}
+            style={`--from: ${from}; --long: ${length}`}
+          >
             <b>{what}</b>
             <span>
-              <i style={`left: ${from}%; width: ${length}%`} />
+              <i />
             </span>
             <em>{answer}</em>
           </span>
@@ -176,7 +225,10 @@ const episodes = ['Candlelight', 'The storm', 'The hills', 'The charger'];
         <span class="shade side" />
         <span class="info">Ad 1 of 2</span>
         <span class="head">Charge</span>
-        <span class="skip swap"><b>Skip in 5</b><b>Skip ad</b></span>
+        <span class="skip">
+          {[5, 4, 3, 2, 1].map((left, index) => <b style={`--i: ${index}`}>Skip in {left}</b>)}
+          <b class="ready">Skip ad</b>
+        </span>
         <span class="bar plain bottom"><i /></span>
       </>
     )
@@ -256,7 +308,18 @@ const episodes = ['Candlelight', 'The storm', 'The hills', 'The charger'];
       </span>
     )
   }
-  {name === 'sphere' && <span class="ball" />}
+  {
+    name === 'sphere' && (
+      <>
+        <span class="strap" />
+        <svg aria-hidden="true" class="visor" viewBox="0 0 84 40">
+          <path d="M12 0H72Q84 0 84 12V28Q84 40 72 40H59C51 40 50 30 42 30S33 40 25 40H12Q0 40 0 28V12Q0 0 12 0z" />
+        </svg>
+        <span class="lens" />
+        <span class="lens right" />
+      </>
+    )
+  }
   {
     name === 'receiver' && (
       <>

@@ -15,6 +15,22 @@
   font: 600 3.4cqw / 1.2 var(--font-sans);
 }
 
+/*
+ * One clock for the parts that come one after another: each part reads how far the clock is, so
+ * they all go at the same time and start again from nothing. Without motion the clock is at its end.
+ */
+@property --clock {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --stay {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 /* They move only on the screen, and not when the reader paused them or asked for less motion. */
 .demo * {
   animation-play-state: paused;
@@ -259,9 +275,97 @@
   height: 46%;
 }
 
-/* Quality */
+.demo .clock {
+  --turn: 10s;
+  animation: clock var(--turn) linear infinite;
+}
+
+@keyframes clock {
+  0% {
+    --clock: 0;
+    --stay: 1;
+  }
+
+  70% {
+    --clock: 1;
+  }
+
+  92% {
+    --clock: 1;
+    --stay: 1;
+  }
+
+  97%,
+  100% {
+    --clock: 1;
+    --stay: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo .clock {
+    animation: none;
+  }
+}
+
+/* Quality: the network's speed, and the quality of each segment under it. */
+.demo-quality .clock {
+  --at: calc(var(--clock) * 8);
+}
+
+.demo .figures {
+  position: absolute;
+  left: 17%;
+  top: 7%;
+  display: flex;
+  gap: 7cqw;
+}
+
+.demo .figures > span {
+  display: grid;
+  min-width: 21cqw;
+}
+
+.demo .figures em {
+  font-style: normal;
+}
+
+.demo .figures .net::before {
+  content: "";
+  display: inline-block;
+  width: 4cqw;
+  height: 0.9cqw;
+  margin-right: 1.4cqw;
+  vertical-align: middle;
+  background: var(--color-vermilion);
+}
+
+.demo .figures b {
+  grid-area: 2 / 1;
+  font: 600 7cqw / 1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  opacity: calc(
+    var(--stay) *
+    min(clamp(0, (var(--at) - var(--from)) * 99, 1), clamp(0, (var(--to) - var(--at)) * 99, 1))
+  );
+}
+
+.demo .levels,
 .demo .plot {
-  inset: 26% 6% 9%;
+  position: absolute;
+  inset: 31% 6% 8% 17%;
+}
+
+.demo .levels b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid #5a5a63;
+  font: 600 4.2cqw / 0 var(--font-display);
+  text-indent: -11cqw;
+}
+
+.demo .plot {
   display: flex;
   align-items: flex-end;
   gap: 1cqw;
@@ -271,29 +375,19 @@
 .demo .plot i {
   flex: 1;
   height: var(--h);
-  transform-origin: 0 100%;
-  background: url("/home/frames.jpg") var(--x) 30% / 1900% auto;
-  background-size: auto 100%;
-  animation: grow var(--turn) calc(var(--i) * 0.45s) both infinite;
-}
-
-@keyframes grow {
-  0% {
-    transform: scaleY(0);
-  }
-
-  6%,
-  100% {
-    transform: none;
-  }
+  background: url("/home/frames.jpg") var(--x) 30% / auto 100%;
+  clip-path: inset(calc(100% - clamp(0, (var(--at) - var(--i)) * 2, 1) * 100%) 0 0);
+  opacity: var(--stay);
 }
 
 .demo .speed {
-  left: 6%;
-  top: 10%;
-  width: 88%;
-  height: 60%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
+  clip-path: inset(-10% calc(100% - var(--clock) * 100%) -10% 0);
+  opacity: var(--stay);
 }
 
 .demo .speed path,
@@ -304,7 +398,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* DRM: the licence comes, and the picture opens. */
+/* DRM: the licence comes, the lock opens, then the picture shows. */
 .demo .cover {
   background: rgba(8, 8, 10, 0.94);
   animation: open var(--turn) ease-in-out infinite;
@@ -312,13 +406,13 @@
 
 @keyframes open {
   0%,
-  30%,
+  38%,
   100% {
     opacity: 1;
   }
 
-  40%,
-  90% {
+  50%,
+  92% {
     opacity: 0;
   }
 }
@@ -333,26 +427,34 @@
   margin: -10cqw 0 0 -10cqw;
   background: var(--color-vermilion);
   color: var(--color-on-vermilion);
-  animation: ticket var(--turn) ease-in-out infinite;
+  animation: open var(--turn) ease-in-out infinite;
 }
 
 .demo .ticket svg {
-  width: 60%;
-  height: 60%;
+  width: 86%;
+  height: 86%;
 }
 
-@keyframes ticket {
+/* It turns on its right leg, so the left one comes out of the lock. */
+.demo .shackle {
+  transform-origin: 21px 14px;
+  animation: unlock var(--turn) cubic-bezier(0.3, 0.9, 0.25, 1) infinite;
+}
+
+@keyframes unlock {
   0%,
-  28%,
-  100% {
+  20% {
     transform: none;
-    opacity: 1;
   }
 
-  40%,
-  90% {
-    transform: scale(1.5);
-    opacity: 0;
+  30%,
+  70% {
+    transform: rotate(32deg);
+  }
+
+  71%,
+  100% {
+    transform: none;
   }
 }
 
@@ -581,29 +683,31 @@
   background: #202024;
 }
 
+/* A request shows when it starts, and its answer when it ends. */
+.demo .request b {
+  opacity: calc(var(--stay) * clamp(0, (var(--clock) * 100 - var(--from)) * 99, 1));
+}
+
 .demo .request i {
   position: absolute;
   top: 0;
   bottom: 0;
-  transform-origin: 0 0;
+  left: calc(var(--from) * 1%);
+  width: calc(var(--long) * 1%);
   background: var(--color-paper);
-  animation: ask var(--turn) calc(var(--i) * 0.6s) linear both infinite;
-}
-
-@keyframes ask {
-  0% {
-    transform: scaleX(0);
-  }
-
-  7%,
-  100% {
-    transform: none;
-  }
+  clip-path: inset(
+    0 calc(100% - clamp(0, (var(--clock) * 100 - var(--from)) / var(--long), 1) * 100%) 0 0
+  );
+  opacity: var(--stay);
 }
 
 .demo .request em {
   font-style: normal;
   text-align: right;
+  opacity: calc(
+    var(--stay) *
+    clamp(0, (var(--clock) * 100 - var(--from) - var(--long) + 0.1) * 99, 1)
+  );
 }
 
 .demo .request.failed i {
@@ -726,6 +830,7 @@
 }
 
 .demo .skip {
+  display: grid;
   right: 0;
   bottom: 14%;
 }
@@ -736,9 +841,38 @@
   text-align: center;
 }
 
-.demo .skip b:last-child {
+/* One second for each number, then the button. */
+.demo .skip b {
+  grid-area: 1 / 1;
+  animation: second-left var(--turn) calc((var(--i) - 8) * 1s) step-end infinite;
+}
+
+.demo .skip .ready {
   background: var(--color-paper);
   color: var(--color-on-vermilion);
+  animation: skip-ready var(--turn) step-end infinite;
+}
+
+@keyframes second-left {
+  0% {
+    opacity: 1;
+  }
+
+  12.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes skip-ready {
+  0% {
+    opacity: 0;
+  }
+
+  62.5%,
+  100% {
+    opacity: 1;
+  }
 }
 
 .demo .bar.bottom {
@@ -1060,25 +1194,56 @@
   }
 }
 
-/* The 360 degree video */
-.demo .ball {
-  left: 50%;
-  top: 50%;
-  width: 50cqw;
-  height: 50cqw;
-  margin: -25cqw 0 0 -25cqw;
+/* The 360 degree video in a headset: both lenses turn to the same part of it. */
+.demo-sphere {
+  background: #26262a;
+}
+
+.demo .strap {
+  left: 0;
+  right: 0;
+  top: 23cqw;
+  height: 16cqw;
+  background: var(--color-night);
+}
+
+.demo .visor {
+  left: 8cqw;
+  top: 11cqw;
+  width: 84cqw;
+  overflow: visible;
+  fill: var(--color-device);
+  stroke: #6d6d77;
+  stroke-width: 0.8;
+}
+
+.demo .lens {
+  left: 13.5cqw;
+  top: 14.5cqw;
+  width: 31cqw;
+  height: 31cqw;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 40% 35%, transparent 40%, rgba(0, 0, 0, 0.75) 72%),
-    url("/home/still-02.jpg") 0 50% / auto 130%;
-  animation: turn 16s linear infinite alternate;
+  background: url("/home/still-02.jpg") 0 50% / auto 135%;
+  box-shadow: 0 0 0 1cqw #3a3a42;
+  animation: turn var(--turn) ease-in-out infinite alternate;
+}
+
+.demo .lens.right {
+  left: 55.5cqw;
+}
+
+/* The edge of a lens is darker. */
+.demo .lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 52%, rgba(0, 0, 0, 0.75) 72%);
 }
 
 @keyframes turn {
   to {
-    background-position:
-      0 0,
-      100% 50%;
+    background-position: 100% 50%;
   }
 }
 
